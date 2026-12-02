@@ -51,6 +51,7 @@
         },
         "slide_zXknc4": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "heading_line_1": "BLACK WEBLACK WEEK WELLNESS EVENT",
             "heading_line_2": "",
