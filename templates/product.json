@@ -197,6 +197,17 @@
             "review_name_8": "Tovah L.",
             "review_text_8": "Gentle overnight, flatter by morning. That is the whole review."
           }
+        },
+        "seo_link_internal_linking_autolinks_embed_3HgFdp": {
+          "type": "shopify://apps/seo-link-internal-linking/blocks/autolinks-embed/019c6c09-fb85-7966-88fd-89450ce7145f",
+          "settings": {
+            "prefer_interlinks": true,
+            "show_block": true,
+            "top_spacing": 20,
+            "bottom_spacing": 20,
+            "font_size": 15,
+            "link_color": "#000000"
+          }
         }
       },
       "block_order": [
@@ -223,7 +234,8 @@
         "dropdown_MkwwcT",
         "recommend_widget_X6bNrg",
         "custom_liquid_NmcncR",
-        "video_testimonials_9dcyFw"
+        "video_testimonials_9dcyFw",
+        "seo_link_internal_linking_autolinks_embed_3HgFdp"
       ],
       "custom_css": [
         ".product-info-title {width: 100%; display: flex; align-items: center; justify-content: space-between; background: none; border: 0; padding: 0px 0px; font-size: 14px; font-weight: 500; text-align: left; cursor: pointer; color: inherit;}"
