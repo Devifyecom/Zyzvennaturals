@@ -424,7 +424,8 @@
           alt="{{ s.product_image.alt | default: 'Product lineup' | escape }}"
           width="{{ s.product_image.width }}"
           height="{{ s.product_image.height }}"
-          loading="eager">
+          loading="eager"
+          fetchpriority="high">
       {%- elsif product_default_image != blank -%}
         {{
           product_default_image
@@ -433,7 +434,9 @@
             widths: '352, 704',
             sizes: '(max-width: 749px) 360px, 640px',
             alt: 'Zyzven Naturals product lineup',
-            loading: 'eager'
+            loading: 'eager',
+            fetchpriority: 'high',
+            preload: true
         }}
       {%- else -%}
         <img
@@ -441,7 +444,8 @@
           alt="Zyzven Naturals product lineup"
           width="352"
           height="297"
-          loading="eager">
+          loading="eager"
+          fetchpriority="high">
       {%- endif -%}
     </div>
   </div>
