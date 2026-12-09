@@ -880,9 +880,27 @@ class SlideshowComponent extends SliderComponent {
       this.sliderAutoplayButton.addEventListener('click', this.autoPlayToggle.bind(this));
       this.autoplayButtonIsSetToPlay = true;
       this.play();
+    } else if (this.reducedMotion.matches || this.announcementBarArrowButtonWasClicked) {
+      this.pause();
+    } else if (this.announcementBarSlider && window.matchMedia('(max-width: 749px)').matches) {
+      // Phones: begin rotating on the visitor's first touch/tap/key so the first
+      // screen stays still while the page finishes loading.
+      this.playAfterFirstInteraction();
     } else {
-      this.reducedMotion.matches || this.announcementBarArrowButtonWasClicked ? this.pause() : this.play();
+      this.play();
     }
+  }
+
+  playAfterFirstInteraction() {
+    if (this.waitingForInteraction) return;
+    this.waitingForInteraction = true;
+    const events = ['touchstart', 'pointerdown', 'keydown', 'wheel'];
+    const start = () => {
+      events.forEach((name) => window.removeEventListener(name, start, true));
+      this.waitingForInteraction = false;
+      if (!this.announcementBarArrowButtonWasClicked && !this.reducedMotion.matches) this.play();
+    };
+    events.forEach((name) => window.addEventListener(name, start, { capture: true, passive: true }));
   }
 
   onButtonClick(event) {
