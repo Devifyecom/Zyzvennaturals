@@ -563,11 +563,11 @@
       if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 2000 });
       else setTimeout(start, 200);
     }
-    /* Phones: start on the visitor's first scroll/touch/key so the first screen
+    /* Phones: start on the visitor's first touch/tap/key so the first screen
        settles quickly on slow mobile CPUs and data plans. Desktop: after load. */
     function arm() {
       if (!window.matchMedia('(max-width: 749px)').matches) return whenIdle();
-      var evts = ['scroll', 'touchstart', 'pointerdown', 'keydown', 'wheel'];
+      var evts = ['touchstart', 'pointerdown', 'keydown', 'wheel'];
       var fired = false;
       function go() {
         if (fired) return;
