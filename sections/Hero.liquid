@@ -563,8 +563,22 @@
       if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 2000 });
       else setTimeout(start, 200);
     }
-    if (document.readyState === 'complete') whenIdle();
-    else window.addEventListener('load', whenIdle, { once: true });
+    /* Phones: start on the visitor's first scroll/touch/key so the first screen
+       settles quickly on slow mobile CPUs and data plans. Desktop: after load. */
+    function arm() {
+      if (!window.matchMedia('(max-width: 749px)').matches) return whenIdle();
+      var evts = ['scroll', 'touchstart', 'pointerdown', 'keydown', 'wheel'];
+      var fired = false;
+      function go() {
+        if (fired) return;
+        fired = true;
+        evts.forEach(function (e) { window.removeEventListener(e, go, true); });
+        whenIdle();
+      }
+      evts.forEach(function (e) { window.addEventListener(e, go, { capture: true, passive: true }); });
+    }
+    if (document.readyState === 'complete') arm();
+    else window.addEventListener('load', arm, { once: true });
   })();
 </script>
 {%- endif -%}
