@@ -69,7 +69,7 @@
   font-weight: 400 !important;
   padding: 10px !important;
   font-weight: 600 !important;
-  font-family: "Golos Text", sans-serif;
+  font-family: "Golos Text", "Golos Text Fallback", sans-serif;
 }
 .banner__heading{
   font-family: "jango regular";
@@ -445,7 +445,7 @@ display: none;
 .product__title h1{
   font-size: 40px;
   line-height: 38px;
-  font-family: "Golos Text", sans-serif;
+  font-family: "Golos Text", "Golos Text Fallback", sans-serif;
   font-weight: 600;
   margin-bottom: 5px;
   color: #283613; 
@@ -1160,7 +1160,7 @@ display:none;
   font-family: poppins;
 }
 .footer-block.grid__item.footer-block--menu.scroll-trigger.animate--slide-in{
-  font-family: "Golos Text", sans-serif;
+  font-family: "Golos Text", "Golos Text Fallback", sans-serif;
 }
 
 a.link.link--text.list-menu__item.list-menu__item--link.list-menu__item--active{
@@ -1447,7 +1447,7 @@ a.psbtn:hover {
 
 .pdp-recommend-widget h2 {
   margin: 0;
-  font-family: "Golos Text", sans-serif;
+  font-family: "Golos Text", "Golos Text Fallback", sans-serif;
   font-weight: 600;
 }
 
@@ -1490,12 +1490,12 @@ a.psbtn:hover {
 }
 
 .jdgm-rev-widg__title {
-  font-family: "Golos Text", sans-serif;
+  font-family: "Golos Text", "Golos Text Fallback", sans-serif;
   font-weight: 600;
 }
 
 .jdgm-title {
-  font-family: "Golos Text", sans-serif;
+  font-family: "Golos Text", "Golos Text Fallback", sans-serif;
   font-weight: 600;
 }
 

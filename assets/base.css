@@ -3657,3 +3657,45 @@ details-disclosure > details {
 :where(img[width][height]) {
   height: auto;
 }
+
+/* Swiper core layout (copied from swiper-bundle.min.css 12.2.0). The full
+   Swiper CSS/JS now load on demand (see znLoadSwiper in theme.liquid); these
+   rules keep sliders laid out correctly before that, so nothing shifts. */
+.swiper-wrapper {
+  box-sizing: content-box;
+  display: flex;
+  height: 100%;
+  position: relative;
+  transition-property: transform;
+  width: 100%;
+  z-index: 1;
+}
+.swiper-slide {
+  display: block;
+  flex-shrink: 0;
+  height: 100%;
+  position: relative;
+  transition-property: transform;
+  width: 100%;
+}
+.swiper-button-next,
+.swiper-button-prev {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  height: var(--swiper-navigation-size, 44px);
+  justify-content: center;
+  margin-top: calc(0px - var(--swiper-navigation-size, 44px) / 2);
+  position: absolute;
+  top: var(--swiper-navigation-top-offset, 50%);
+  width: var(--swiper-navigation-size, 44px);
+  z-index: 10;
+}
+.swiper-button-prev {
+  left: var(--swiper-navigation-sides-offset, 4px);
+  right: auto;
+}
+.swiper-button-next {
+  left: auto;
+  right: var(--swiper-navigation-sides-offset, 4px);
+}

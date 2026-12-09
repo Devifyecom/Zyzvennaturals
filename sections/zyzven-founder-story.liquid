@@ -5,9 +5,7 @@
   Chapters, Stats, Spotlights, Flags and CTAs are BLOCKS (add / remove / reorder).
 {% endcomment %}
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{%- comment -%} Golos Text is self-hosted in layout/theme.liquid {%- endcomment -%}
 
 <style>
   #zv-{{ section.id }}{
@@ -22,7 +20,7 @@
     --zv-line:rgba(34,31,26,.14);
     --zv-line-light:rgba(243,238,224,.22);
     --zv-cream:#E7D9BC;
-    font-family:"Golos Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-family:"Golos Text", "Golos Text Fallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     background:var(--zv-parchment);color:var(--zv-ink);font-size:16px;line-height:1.72;
     -webkit-font-smoothing:antialiased;
   }

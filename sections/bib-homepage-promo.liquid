@@ -1,4 +1,6 @@
-{{ 'bib.css' | asset_url | stylesheet_tag }}
+{%- comment -%} Below-the-fold promo on the homepage: load its CSS without blocking render. {%- endcomment -%}
+<link rel="stylesheet" href="{{ 'bib.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'bib.css' | asset_url | stylesheet_tag }}</noscript>
 
 {%- liquid
   assign s = section.settings
@@ -13,7 +15,7 @@
 {%- comment -%} This promo only: Golos Text and a brand-green (#358440) button {%- endcomment -%}
 <style>
   #shopify-section-{{ section.id }} .bib-promo,
-  #shopify-section-{{ section.id }} .bib-promo * { font-family: 'Golos Text', sans-serif !important; }
+  #shopify-section-{{ section.id }} .bib-promo * { font-family: 'Golos Text', 'Golos Text Fallback', sans-serif !important; }
   #shopify-section-{{ section.id }} .bib-promo__cta { background: #358440; border-color: #358440; color: #fff; }
   #shopify-section-{{ section.id }} .bib-promo__cta:hover { background: #2b6b34; border-color: #2b6b34; color: #fff; }
 </style>

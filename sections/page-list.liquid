@@ -245,7 +245,7 @@
 {% endschema %} {% endcomment %}
 
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+{%- comment -%} Swiper CSS/JS load on demand via znLoadSwiper (layout/theme.liquid). {%- endcomment -%}
 
 {% style %}
 /* HEADER */
@@ -391,9 +391,8 @@
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
-
 <script>
+  window.znLoadSwiper().then(function (Swiper) {
   var swiper = new Swiper(".mySwiper", {
     spaceBetween: 12,
     loop: false,
@@ -411,6 +410,7 @@
         spaceBetween: 30
       }
     }
+  });
   });
 </script>
 

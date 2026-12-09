@@ -990,18 +990,24 @@
 
 <script>
   document.addEventListener('DOMContentLoaded', function() {
-    new Swiper('.section-{{ section.id }}-padding .pdp-recommend-product', {
-      slidesPerView: 1.4,
-      spaceBetween: 10,
-      navigation: {
-        nextEl: '.section-{{ section.id }}-padding .swiper-button-next',
-        prevEl: '.section-{{ section.id }}-padding .swiper-button-prev'
-      },
-      breakpoints: {
-        900: {
-          slidesPerView: 2,
-        }
-      }
+    var recEl = document.querySelector('.section-{{ section.id }}-padding .pdp-recommend-product');
+    if (!recEl) return;
+    window.znWhenNear(recEl, function () {
+      window.znLoadSwiper().then(function (Swiper) {
+        new Swiper(recEl, {
+          slidesPerView: 1.4,
+          spaceBetween: 10,
+          navigation: {
+            nextEl: '.section-{{ section.id }}-padding .swiper-button-next',
+            prevEl: '.section-{{ section.id }}-padding .swiper-button-prev'
+          },
+          breakpoints: {
+            900: {
+              slidesPerView: 2,
+            }
+          }
+        });
+      });
     });
   });
 </script>

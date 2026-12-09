@@ -43,9 +43,12 @@
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     {%- endif -%}
 
-    {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
-      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
-    {%- endunless -%}
+    {%- comment -%}
+      Theme fonts (Inter, Marcellus) and Golos Text are served from this store's own
+      /cdn/ path, so no font preconnects are needed. Golos Text is self-hosted
+      (assets/golos-text-*.woff2) instead of loading from Google Fonts.
+    {%- endcomment -%}
+    {{ 'golos-text-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
 
     {%- comment -%} Business in a Box uses its own approved SEO strings. {%- endcomment -%}
     {%- assign bib_page = false -%}
@@ -107,12 +110,41 @@
     <script src="{{ 'details-disclosure.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'details-modal.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'search-form.js' | asset_url }}" defer="defer"></script>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js" defer="defer"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&display=swap" rel="stylesheet">
+    <script>
+      /*
+        Swiper (self-hosted, assets/swiper-bundle.min.*) is loaded on demand by the
+        sections that use it, once, and only when the slider is near the viewport.
+        Core slider layout rules are in base.css so nothing shifts before it loads.
+      */
+      window.znLoadSwiper = function () {
+        if (!window.__znSwiper) {
+          window.__znSwiper = new Promise(function (resolve, reject) {
+            var css = document.createElement('link');
+            css.rel = 'stylesheet';
+            css.href = {{ 'swiper-bundle.min.css' | asset_url | json }};
+            document.head.appendChild(css);
+            if (window.Swiper) return resolve(window.Swiper);
+            var js = document.createElement('script');
+            js.src = {{ 'swiper-bundle.min.js' | asset_url | json }};
+            js.async = true;
+            js.onload = function () { resolve(window.Swiper); };
+            js.onerror = reject;
+            document.head.appendChild(js);
+          });
+        }
+        return window.__znSwiper;
+      };
+      window.znWhenNear = function (el, callback) {
+        if (!el || !('IntersectionObserver' in window)) return callback();
+        var io = new IntersectionObserver(function (entries) {
+          if (entries.some(function (e) { return e.isIntersecting; })) {
+            io.disconnect();
+            callback();
+          }
+        }, { rootMargin: '600px 0px' });
+        io.observe(el);
+      };
+    </script>
 
     {%- if settings.animations_reveal_on_scroll -%}
       <script src="{{ 'animations.js' | asset_url }}" defer="defer"></script>
@@ -127,6 +159,32 @@
     %}
 
     {% style %}
+      @font-face {
+        font-family: 'Golos Text';
+        src: url({{ 'golos-text-latin.woff2' | asset_url }}) format('woff2');
+        font-weight: 400 900;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Golos Text';
+        src: url({{ 'golos-text-latin-ext.woff2' | asset_url }}) format('woff2');
+        font-weight: 400 900;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* Arial tuned to Golos Text metrics, so text does not reflow when the font swaps in. */
+      @font-face {
+        font-family: 'Golos Text Fallback';
+        src: local('Arial'), local('ArialMT'), local('Helvetica');
+        size-adjust: 107.5%;
+        ascent-override: 91.1%;
+        descent-override: 20.5%;
+        line-gap-override: 0%;
+      }
+
       {{ settings.type_body_font | font_face: font_display: 'swap' }}
       {{ body_font_bold | font_face: font_display: 'swap' }}
       {{ body_font_italic | font_face: font_display: 'swap' }}
@@ -342,9 +400,10 @@
     {%- if settings.cart_type == 'drawer' -%}
       {{ 'component-cart-drawer.css' | asset_url | stylesheet_tag }}
       {{ 'component-cart.css' | asset_url | stylesheet_tag }}
-      {{ 'component-totals.css' | asset_url | stylesheet_tag }}
+      {%- comment -%} Only used inside the (closed) cart drawer: load without blocking render. {%- endcomment -%}
+      <link rel="stylesheet" href="{{ 'component-totals.css' | asset_url }}" media="print" onload="this.media='all'">
       {{ 'component-price.css' | asset_url | stylesheet_tag }}
-      {{ 'component-discounts.css' | asset_url | stylesheet_tag }}
+      <link rel="stylesheet" href="{{ 'component-discounts.css' | asset_url }}" media="print" onload="this.media='all'">
     {%- endif -%}
 
     {%- unless settings.type_body_font.system? -%}
@@ -359,7 +418,7 @@
     {%- endunless -%}
 
     {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
-      {{ 'component-localization-form.css' | asset_url | stylesheet_tag: preload: true }}
+      <link rel="stylesheet" href="{{ 'component-localization-form.css' | asset_url }}" media="print" onload="this.media='all'">
       <script src="{{ 'localization-form.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
 
@@ -386,7 +445,7 @@
       {%- endcomment -%}
       <style>
         #MainContent, #MainContent *:not(svg):not(svg *):not([class*="jdgm-star"]) {
-          font-family: 'Golos Text', sans-serif !important;
+          font-family: 'Golos Text', 'Golos Text Fallback', sans-serif !important;
         }
 
         #MainContent .biab {

@@ -12,7 +12,7 @@
       font-size: 40px;
       color: #283613;
       font-weight: 600;
-      font-family: "Golos Text", sans-serif;
+      font-family: "Golos Text", "Golos Text Fallback", sans-serif;
   }
 
   .section-{{ section.id }} .home-slider {
@@ -27,6 +27,26 @@
       height: 306px;
       object-fit: contain;
       object-position: center center;
+  }
+
+  /* Before Swiper loads (on demand), lay the slides out as Swiper will, so the
+     cards do not jump when it initialises. Matches slidesPerView/spaceBetween. */
+  .section-{{ section.id }} .home-slider:not(.swiper-initialized) {
+      overflow: hidden;
+  }
+  .section-{{ section.id }} .home-slider:not(.swiper-initialized) .swiper-slide {
+      width: calc((100% - 20px) / 1.5);
+      margin-right: 20px;
+  }
+  @media screen and (min-width: 900px) {
+      .section-{{ section.id }} .home-slider:not(.swiper-initialized) .swiper-slide {
+          width: calc((100% - 40px) / 3);
+      }
+  }
+  @media screen and (min-width: 1250px) {
+      .section-{{ section.id }} .home-slider:not(.swiper-initialized) .swiper-slide {
+          width: calc((100% - 60px) / 4);
+      }
   }
 
   .home-slider .swiper-button-next svg {
@@ -74,7 +94,7 @@
       border-radius: 999px;
       background-color: #31853C;
       color: #ffffff;
-      font-family: "Golos Text", sans-serif;
+      font-family: "Golos Text", "Golos Text Fallback", sans-serif;
       font-size: 15px;
       font-weight: 600;
       letter-spacing: 0;
@@ -244,7 +264,10 @@
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {
-    new Swiper('.section-{{ section.id }} .home-slider', {
+    var sliderEl = document.querySelector('.section-{{ section.id }} .home-slider');
+    window.znWhenNear(sliderEl, function () {
+      window.znLoadSwiper().then(function (Swiper) {
+    new Swiper(sliderEl, {
       slidesPerView: 1.5,
       spaceBetween: 20,
       navigation: {
@@ -259,6 +282,8 @@
           slidesPerView: 3,
         },
       },
+    });
+      });
     });
 
     // --- Add to Cart handler ---

@@ -54,7 +54,9 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        new Swiper('.section-{{ section.id }} .cw-badges', {
+        var badgesEl = document.querySelector('.section-{{ section.id }} .cw-badges');
+        window.znWhenNear(badgesEl, function () { window.znLoadSwiper().then(function (Swiper) {
+        new Swiper(badgesEl, {
             slidesPerView: 'auto',
             spaceBetween: 30,
             loop: true,
@@ -64,6 +66,7 @@
             },
             speed: 1000,
         });
+        }); });
     });
 </script>
 
