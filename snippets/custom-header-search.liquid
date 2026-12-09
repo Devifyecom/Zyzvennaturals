@@ -34,6 +34,11 @@
     background: transparent;
     border: none;
     cursor: pointer;
+    min-width: 24px;
+    min-height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .reset__button {
@@ -93,7 +98,7 @@ div#predictive-search-results {
     </span>
   </button>
 
-  <button type="submit" class="header__search-button">
+  <button type="submit" class="header__search-button" aria-label="{{ 'general.search.search' | t }}">
     <span class="svg-wrapper">
       {{ 'icon-search.svg' | inline_asset_content }}
     </span>

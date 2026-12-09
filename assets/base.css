@@ -3699,3 +3699,6 @@ details-disclosure > details {
   left: auto;
   right: var(--swiper-navigation-sides-offset, 4px);
 }
+
+/* Judge.me review cards: product-name link at WCAG AA contrast (#7b7b7b on #f9f9f9 was 4.0:1) */
+.jdgm-card .jdgm-product-name a{color:#5e5e5e !important}
