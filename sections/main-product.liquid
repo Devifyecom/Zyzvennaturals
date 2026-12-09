@@ -777,25 +777,25 @@
                 <div class="trust-block">
                   {% if section.settings.trust_icon1 != blank %}
                     <div>
-                      {%- if section.settings.trust_icon1 != blank -%}{{ section.settings.trust_icon1 | image_url: height: 80 | image_tag: loading: 'lazy', alt: '', class: 'img-100' }}{%- endif -%}
+                      {%- if section.settings.trust_icon1 != blank -%}<img src="{{ section.settings.trust_icon1 | image_url: height: 80 }}" alt="" width="{{ 80 | times: section.settings.trust_icon1.aspect_ratio | round }}" height="80" loading="lazy" class="img-100">{%- endif -%}
                       <p>{{ section.settings.trust_text1 }}</p>
                     </div>
                   {% endif %}
                   {% if section.settings.trust_icon2 != blank %}
                     <div>
-                      {%- if section.settings.trust_icon2 != blank -%}{{ section.settings.trust_icon2 | image_url: height: 80 | image_tag: loading: 'lazy', alt: '', class: 'img-100' }}{%- endif -%}
+                      {%- if section.settings.trust_icon2 != blank -%}<img src="{{ section.settings.trust_icon2 | image_url: height: 80 }}" alt="" width="{{ 80 | times: section.settings.trust_icon2.aspect_ratio | round }}" height="80" loading="lazy" class="img-100">{%- endif -%}
                       <p>{{ section.settings.trust_text2 }}</p>
                     </div>
                   {% endif %}
                   {% if section.settings.trust_icon3 != blank %}
                     <div>
-                      {%- if section.settings.trust_icon3 != blank -%}{{ section.settings.trust_icon3 | image_url: height: 80 | image_tag: loading: 'lazy', alt: '', class: 'img-100' }}{%- endif -%}
+                      {%- if section.settings.trust_icon3 != blank -%}<img src="{{ section.settings.trust_icon3 | image_url: height: 80 }}" alt="" width="{{ 80 | times: section.settings.trust_icon3.aspect_ratio | round }}" height="80" loading="lazy" class="img-100">{%- endif -%}
                       <p>{{ section.settings.trust_text3 }}</p>
                     </div>
                   {% endif %}
                   {% if section.settings.trust_icon4 != blank %}
                     <div>
-                      {%- if section.settings.trust_icon4 != blank -%}{{ section.settings.trust_icon4 | image_url: height: 80 | image_tag: loading: 'lazy', alt: '', class: 'img-100' }}{%- endif -%}
+                      {%- if section.settings.trust_icon4 != blank -%}<img src="{{ section.settings.trust_icon4 | image_url: height: 80 }}" alt="" width="{{ 80 | times: section.settings.trust_icon4.aspect_ratio | round }}" height="80" loading="lazy" class="img-100">{%- endif -%}
                       <p>{{ section.settings.trust_text4 }}</p>
                     </div>
                   {% endif %}
