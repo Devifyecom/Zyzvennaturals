@@ -331,7 +331,7 @@ font-size: 12px;
 
             {% if block.settings.icon != blank %}
               <div class="feature-icon">
-                <img
+                <img width="{{ block.settings.icon.width | at_most: 100 }}" height="{{ block.settings.icon.width | at_most: 100 | divided_by: block.settings.icon.aspect_ratio | round }}"
                   src="{{ block.settings.icon | image_url: width: 100 }}"
                   alt="{{ block.settings.title | escape }}"
                   loading="lazy"

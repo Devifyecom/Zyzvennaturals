@@ -318,7 +318,7 @@
     </div>
     <div class="zn-hero__media">
       {%- if section.settings.img_hero != blank -%}
-        <img class="zn-hero__img" src="{{ section.settings.img_hero | image_url: width: 1600 }}" alt="Shawnafi Dynesen, founder of Zyzven Naturals" loading="eager" width="1600">
+        <img width="{{ section.settings.img_hero.width | at_most: 1600 }}" height="{{ section.settings.img_hero.width | at_most: 1600 | divided_by: section.settings.img_hero.aspect_ratio | round }}" class="zn-hero__img" src="{{ section.settings.img_hero | image_url: width: 1600 }}" alt="Shawnafi Dynesen, founder of Zyzven Naturals" loading="eager">
       {%- else -%}
         <div class="zn-ph zn-ph--hero"><span class="zn-ph__leaf">&#10047;</span><span class="zn-ph__tag">image_hero</span><span class="zn-ph__label">Founder portrait &mdash; add a strong current photograph of Shawnafi.</span></div>
       {%- endif -%}
@@ -377,7 +377,7 @@
             <p>As an adult, that early foundation was eventually joined by research and studies in Medical Herbalism. But the motivation to study health more deeply came from something much more personal.</p>
             <figure class="zn-fig">
               {%- if section.settings.img_stthomas != blank -%}
-                <img src="{{ section.settings.img_stthomas | image_url: width: 1400 }}" alt="St. Thomas, Jamaica heritage" loading="lazy" width="1400">
+                <img width="{{ section.settings.img_stthomas.width | at_most: 1400 }}" height="{{ section.settings.img_stthomas.width | at_most: 1400 | divided_by: section.settings.img_stthomas.aspect_ratio | round }}" src="{{ section.settings.img_stthomas | image_url: width: 1400 }}" alt="St. Thomas, Jamaica heritage" loading="lazy">
               {%- else -%}
                 <div class="zn-ph"><span class="zn-ph__leaf">&#10047;</span><span class="zn-ph__tag">image_stthomas</span><span class="zn-ph__label">Authentic founder, family or St. Thomas / Jamaica imagery where available.</span></div>
               {%- endif -%}
@@ -395,7 +395,7 @@
             <p>I hold no formal qualification in food chemistry, and I think transparency about that matters. I develop the original formulation concepts and ingredient combinations using my research, Medical Herbalism knowledge, traditional botanical understanding, lived experience and the needs repeatedly identified within our community. The formulations are then refined with our technical and manufacturing partners before commercial production.</p>
             <p class="zn-inlinequote">I am the person asking: Why is this ingredient here? What is it supposed to contribute? Does the combination make sense? That remains my role in every formulation we develop.</p>
             {%- if section.settings.img_health != blank -%}
-            <figure class="zn-fig"><img src="{{ section.settings.img_health | image_url: width: 1400 }}" alt="Shawnafi's health and formulation journey" loading="lazy" width="1400"></figure>
+            <figure class="zn-fig"><img width="{{ section.settings.img_health.width | at_most: 1400 }}" height="{{ section.settings.img_health.width | at_most: 1400 | divided_by: section.settings.img_health.aspect_ratio | round }}" src="{{ section.settings.img_health | image_url: width: 1400 }}" alt="Shawnafi's health and formulation journey" loading="lazy"></figure>
             {%- endif -%}
           </div>
         </details>
@@ -409,7 +409,7 @@
             <p>And then something happened during a trip to Jamaica that gave us our first product.</p>
             <figure class="zn-fig">
               {%- if section.settings.img_shop2016 != blank -%}
-                <img src="{{ section.settings.img_shop2016 | image_url: width: 1400 }}" alt="The 2016 Zyzven shop in Sweden" loading="lazy" width="1400">
+                <img width="{{ section.settings.img_shop2016.width | at_most: 1400 }}" height="{{ section.settings.img_shop2016.width | at_most: 1400 | divided_by: section.settings.img_shop2016.aspect_ratio | round }}" src="{{ section.settings.img_shop2016 | image_url: width: 1400 }}" alt="The 2016 Zyzven shop in Sweden" loading="lazy">
               {%- else -%}
                 <div class="zn-ph"><span class="zn-ph__leaf">&#10047;</span><span class="zn-ph__tag">image_shop2016</span><span class="zn-ph__label">Any photographs from the original 2016 ethnic shop in Sweden.</span></div>
               {%- endif -%}
@@ -425,7 +425,7 @@
             <p>There was no factory. No large formulation team. No sophisticated packaging operation. Lawrence and I made products ourselves, wrapped them and packed them by hand. Some of the early photographs show products literally being wrapped in cling film. Today those pictures make me smile, but I also treasure them because they represent where the company truly started.</p>
             <figure class="zn-fig">
               {%- if section.settings.img_handmade != blank -%}
-                <img src="{{ section.settings.img_handmade | image_url: width: 1400 }}" alt="Early Zyzven products hand-wrapped in cling film" loading="lazy" width="1400">
+                <img width="{{ section.settings.img_handmade.width | at_most: 1400 }}" height="{{ section.settings.img_handmade.width | at_most: 1400 | divided_by: section.settings.img_handmade.aspect_ratio | round }}" src="{{ section.settings.img_handmade | image_url: width: 1400 }}" alt="Early Zyzven products hand-wrapped in cling film" loading="lazy">
                 <figcaption>Before professional manufacturing and international warehouses, there were products made, wrapped and packed by our own hands.</figcaption>
               {%- else -%}
                 <div class="zn-ph zn-ph--tall"><span class="zn-ph__leaf">&#10047;</span><span class="zn-ph__tag">image_handmade</span><span class="zn-ph__label">Early products wrapped in cling film / hand-packed. Do not over-edit &mdash; the imperfection is the point. Caption: &ldquo;Before professional manufacturing and international warehouses, there were products made, wrapped and packed by our own hands.&rdquo;</span></div>
@@ -433,7 +433,7 @@
             </figure>
             <figure class="zn-fig">
               {%- if section.settings.img_mosquito != blank -%}
-                <img src="{{ section.settings.img_mosquito | image_url: width: 1400 }}" alt="Early mosquito-repellent soap" loading="lazy" width="1400">
+                <img width="{{ section.settings.img_mosquito.width | at_most: 1400 }}" height="{{ section.settings.img_mosquito.width | at_most: 1400 | divided_by: section.settings.img_mosquito.aspect_ratio | round }}" src="{{ section.settings.img_mosquito | image_url: width: 1400 }}" alt="Early mosquito-repellent soap" loading="lazy">
               {%- else -%}
                 <div class="zn-ph"><span class="zn-ph__leaf">&#10047;</span><span class="zn-ph__tag">image_mosquito</span><span class="zn-ph__label">Early mosquito-repellent soap product photograph, if available.</span></div>
               {%- endif -%}
@@ -451,7 +451,7 @@
             <p class="zn-inlinequote">Today, most of our products have transitioned into professional contract manufacturing. The Onion Growth Oil has not. We still make it ourselves &mdash; it remains the product that connects the modern Zyzven Naturals to that small kitchen in Jamaica.</p>
             <figure class="zn-fig">
               {%- if section.settings.img_onion != blank -%}
-                <img src="{{ section.settings.img_onion | image_url: width: 1400 }}" alt="Zyzven Naturals Onion Growth Oil" loading="lazy" width="1400">
+                <img width="{{ section.settings.img_onion.width | at_most: 1400 }}" height="{{ section.settings.img_onion.width | at_most: 1400 | divided_by: section.settings.img_onion.aspect_ratio | round }}" src="{{ section.settings.img_onion | image_url: width: 1400 }}" alt="Zyzven Naturals Onion Growth Oil" loading="lazy">
               {%- else -%}
                 <div class="zn-ph"><span class="zn-ph__leaf">&#10047;</span><span class="zn-ph__tag">image_onion</span><span class="zn-ph__label">Early Onion Growth Oil bottle / Jamaica imagery. A discreet alopecia-progress photo may go here only if the founder is comfortable publishing it.</span></div>
               {%- endif -%}
@@ -470,7 +470,7 @@
             <div class="zn-split">
               <figure class="zn-fig">
                 {%- if section.settings.img_alki_then != blank -%}
-                  <img src="{{ section.settings.img_alki_then | image_url: width: 900 }}" alt="Early Alki Detox" loading="lazy" width="900">
+                  <img width="{{ section.settings.img_alki_then.width | at_most: 900 }}" height="{{ section.settings.img_alki_then.width | at_most: 900 | divided_by: section.settings.img_alki_then.aspect_ratio | round }}" src="{{ section.settings.img_alki_then | image_url: width: 900 }}" alt="Early Alki Detox" loading="lazy">
                   <figcaption>The early Alki Detox</figcaption>
                 {%- else -%}
                   <div class="zn-ph"><span class="zn-ph__leaf">&#10047;</span><span class="zn-ph__tag">image_alki_then</span><span class="zn-ph__label">Early Alki Detox image</span></div>
@@ -478,7 +478,7 @@
               </figure>
               <figure class="zn-fig">
                 {%- if section.settings.img_alki_now != blank -%}
-                  <img src="{{ section.settings.img_alki_now | image_url: width: 900 }}" alt="Current Alki Detox packaging" loading="lazy" width="900">
+                  <img width="{{ section.settings.img_alki_now.width | at_most: 900 }}" height="{{ section.settings.img_alki_now.width | at_most: 900 | divided_by: section.settings.img_alki_now.aspect_ratio | round }}" src="{{ section.settings.img_alki_now | image_url: width: 900 }}" alt="Current Alki Detox packaging" loading="lazy">
                   <figcaption>Today&rsquo;s packaging</figcaption>
                 {%- else -%}
                   <div class="zn-ph"><span class="zn-ph__leaf">&#10047;</span><span class="zn-ph__tag">image_alki_now</span><span class="zn-ph__label">Current Alki Detox packaging</span></div>
@@ -498,7 +498,7 @@
             <p>Zyzven Naturals has never relied on paid advertising to build its customer base. Our growth has come through education, customer recommendations, word of mouth and people sharing their own experiences. Our customers became our strongest ambassadors.</p>
             <figure class="zn-fig">
               {%- if section.settings.img_fblive != blank -%}
-                <img src="{{ section.settings.img_fblive | image_url: width: 1400 }}" alt="Early educational Facebook Live" loading="lazy" width="1400">
+                <img width="{{ section.settings.img_fblive.width | at_most: 1400 }}" height="{{ section.settings.img_fblive.width | at_most: 1400 | divided_by: section.settings.img_fblive.aspect_ratio | round }}" src="{{ section.settings.img_fblive | image_url: width: 1400 }}" alt="Early educational Facebook Live" loading="lazy">
               {%- else -%}
                 <div class="zn-ph"><span class="zn-ph__leaf">&#10047;</span><span class="zn-ph__tag">image_fblive</span><span class="zn-ph__label">Screenshot from an early educational Live &mdash; ensure no private customer information is visible.</span></div>
               {%- endif -%}
@@ -521,7 +521,7 @@
             <div class="zn-split">
               <figure class="zn-fig">
                 {%- if section.settings.img_teas != blank -%}
-                  <img src="{{ section.settings.img_teas | image_url: width: 900 }}" alt="Medicinal loose-leaf teas" loading="lazy" width="900">
+                  <img width="{{ section.settings.img_teas.width | at_most: 900 }}" height="{{ section.settings.img_teas.width | at_most: 900 | divided_by: section.settings.img_teas.aspect_ratio | round }}" src="{{ section.settings.img_teas | image_url: width: 900 }}" alt="Medicinal loose-leaf teas" loading="lazy">
                   <figcaption>Where we came from &mdash; loose-leaf teas</figcaption>
                 {%- else -%}
                   <div class="zn-ph"><span class="zn-ph__leaf">&#10047;</span><span class="zn-ph__tag">image_teas</span><span class="zn-ph__label">Medicinal loose-leaf teas</span></div>
@@ -529,7 +529,7 @@
               </figure>
               <figure class="zn-fig">
                 {%- if section.settings.img_supplements != blank -%}
-                  <img src="{{ section.settings.img_supplements | image_url: width: 900 }}" alt="Modern supplement range" loading="lazy" width="900">
+                  <img width="{{ section.settings.img_supplements.width | at_most: 900 }}" height="{{ section.settings.img_supplements.width | at_most: 900 | divided_by: section.settings.img_supplements.aspect_ratio | round }}" src="{{ section.settings.img_supplements | image_url: width: 900 }}" alt="Modern supplement range" loading="lazy">
                   <figcaption>Where customers asked us to go &mdash; supplements</figcaption>
                 {%- else -%}
                   <div class="zn-ph"><span class="zn-ph__leaf">&#10047;</span><span class="zn-ph__tag">image_supplements</span><span class="zn-ph__label">Modern advanced supplement range</span></div>
@@ -548,7 +548,7 @@
             <p class="zn-inlinequote">We may have started with cling film and a kitchen table. We never intended to stay there.</p>
             <figure class="zn-fig">
               {%- if section.settings.img_manufacturing != blank -%}
-                <img src="{{ section.settings.img_manufacturing | image_url: width: 1400 }}" alt="Current products, testing and manufacturing" loading="lazy" width="1400">
+                <img width="{{ section.settings.img_manufacturing.width | at_most: 1400 }}" height="{{ section.settings.img_manufacturing.width | at_most: 1400 | divided_by: section.settings.img_manufacturing.aspect_ratio | round }}" src="{{ section.settings.img_manufacturing | image_url: width: 1400 }}" alt="Current products, testing and manufacturing" loading="lazy">
               {%- else -%}
                 <div class="zn-ph"><span class="zn-ph__leaf">&#10047;</span><span class="zn-ph__tag">image_manufacturing</span><span class="zn-ph__label">Current products, testing/manufacturing imagery and relevant certification badges. Certifications must only appear where actually applicable.</span></div>
               {%- endif -%}
@@ -565,7 +565,7 @@
             <p>Eventually, our family&rsquo;s journey brought us back to Sweden. This time, however, we were not returning with the same small company that had left. We returned with experience, international customers, stronger formulations, professional manufacturing relationships, better systems and a much clearer understanding of the company we wanted to build.</p>
             <p class="zn-inlinequote">We had built Zyzven Naturals once through instinct. We rebuilt it with experience. And that second foundation is much stronger.</p>
             {%- if section.settings.img_rebuild != blank -%}
-            <figure class="zn-fig"><img src="{{ section.settings.img_rebuild | image_url: width: 1400 }}" alt="Rebuilding Zyzven Naturals across countries" loading="lazy" width="1400"></figure>
+            <figure class="zn-fig"><img width="{{ section.settings.img_rebuild.width | at_most: 1400 }}" height="{{ section.settings.img_rebuild.width | at_most: 1400 | divided_by: section.settings.img_rebuild.aspect_ratio | round }}" src="{{ section.settings.img_rebuild | image_url: width: 1400 }}" alt="Rebuilding Zyzven Naturals across countries" loading="lazy"></figure>
             {%- endif -%}
           </div>
         </details>
@@ -582,7 +582,7 @@
             <div class="zn-split">
               <figure class="zn-fig">
                 {%- if section.settings.img_gambia != blank -%}
-                  <img src="{{ section.settings.img_gambia | image_url: width: 900 }}" alt="Girls' education initiative in The Gambia" loading="lazy" width="900">
+                  <img width="{{ section.settings.img_gambia.width | at_most: 900 }}" height="{{ section.settings.img_gambia.width | at_most: 900 | divided_by: section.settings.img_gambia.aspect_ratio | round }}" src="{{ section.settings.img_gambia | image_url: width: 900 }}" alt="Girls' education initiative in The Gambia" loading="lazy">
                   <figcaption>The girls&rsquo; education initiative, The Gambia</figcaption>
                 {%- else -%}
                   <div class="zn-ph"><span class="zn-ph__leaf">&#10047;</span><span class="zn-ph__tag">image_gambia</span><span class="zn-ph__label">Authentic images from the girls&rsquo; education / school initiative, if available.</span></div>
@@ -590,7 +590,7 @@
               </figure>
               <figure class="zn-fig">
                 {%- if section.settings.img_family != blank -%}
-                  <img src="{{ section.settings.img_family | image_url: width: 900 }}" alt="Shawnafi and Lawrence" loading="lazy" width="900">
+                  <img width="{{ section.settings.img_family.width | at_most: 900 }}" height="{{ section.settings.img_family.width | at_most: 900 | divided_by: section.settings.img_family.aspect_ratio | round }}" src="{{ section.settings.img_family | image_url: width: 900 }}" alt="Shawnafi and Lawrence" loading="lazy">
                   <figcaption>Shawnafi &amp; Lawrence</figcaption>
                 {%- else -%}
                   <div class="zn-ph"><span class="zn-ph__leaf">&#10047;</span><span class="zn-ph__tag">image_family</span><span class="zn-ph__label">A second image of Shawnafi and Lawrence for the family / legacy section.</span></div>
@@ -609,7 +609,7 @@
             <p>We moved from handmade production to professional manufacturing, from one physical shop to international e-commerce, from local packing to multiple fulfilment locations, and from informal word-of-mouth sales to a growing international retailer and distribution network. We did not suddenly decide to become international because the business became bigger. International was always part of the vision.</p>
             <figure class="zn-fig">
               {%- if section.settings.img_international != blank -%}
-                <img src="{{ section.settings.img_international | image_url: width: 1400 }}" alt="International warehousing and fulfilment" loading="lazy" width="1400">
+                <img width="{{ section.settings.img_international.width | at_most: 1400 }}" height="{{ section.settings.img_international.width | at_most: 1400 | divided_by: section.settings.img_international.aspect_ratio | round }}" src="{{ section.settings.img_international | image_url: width: 1400 }}" alt="International warehousing and fulfilment" loading="lazy">
               {%- else -%}
                 <div class="zn-ph"><span class="zn-ph__leaf">&#10047;</span><span class="zn-ph__tag">image_international</span><span class="zn-ph__label">Product cartons, warehouse stock or fulfilment imagery.</span></div>
               {%- endif -%}
@@ -669,7 +669,7 @@
       </div>
       <figure class="zn-fig">
         {%- if section.settings.img_final != blank -%}
-          <img src="{{ section.settings.img_final | image_url: width: 1600 }}" alt="The Zyzven Naturals product range" loading="lazy" width="1600">
+          <img width="{{ section.settings.img_final.width | at_most: 1600 }}" height="{{ section.settings.img_final.width | at_most: 1600 | divided_by: section.settings.img_final.aspect_ratio | round }}" src="{{ section.settings.img_final | image_url: width: 1600 }}" alt="The Zyzven Naturals product range" loading="lazy">
         {%- else -%}
           <div class="zn-ph zn-ph--tall"><span class="zn-ph__leaf">&#10047;</span><span class="zn-ph__tag">image_final</span><span class="zn-ph__label">Strong modern group shot of the full Zyzven Naturals range.</span></div>
         {%- endif -%}

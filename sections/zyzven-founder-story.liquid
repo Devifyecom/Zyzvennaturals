@@ -365,7 +365,7 @@
             <div class="zv-tn">
               <div class="zv-img{% if block.settings.then_image %} has-img{% endif %}">
                 {% if block.settings.then_image %}
-                  <img src="{{ block.settings.then_image | image_url: width: 800 }}" alt="{{ block.settings.then_image.alt | escape }}" loading="lazy">
+                  <img width="{{ block.settings.then_image.width | at_most: 800 }}" height="{{ block.settings.then_image.width | at_most: 800 | divided_by: block.settings.then_image.aspect_ratio | round }}" src="{{ block.settings.then_image | image_url: width: 800 }}" alt="{{ block.settings.then_image.alt | escape }}" loading="lazy">
                 {% else %}
                   <div class="zv-ph"><span class="zv-leaf">&#127793;</span><span class="zv-desc">{{ block.settings.then_caption }}</span></div>
                 {% endif %}
@@ -373,7 +373,7 @@
               </div>
               <div class="zv-img{% if block.settings.now_image %} has-img{% endif %}">
                 {% if block.settings.now_image %}
-                  <img src="{{ block.settings.now_image | image_url: width: 800 }}" alt="{{ block.settings.now_image.alt | escape }}" loading="lazy">
+                  <img width="{{ block.settings.now_image.width | at_most: 800 }}" height="{{ block.settings.now_image.width | at_most: 800 | divided_by: block.settings.now_image.aspect_ratio | round }}" src="{{ block.settings.now_image | image_url: width: 800 }}" alt="{{ block.settings.now_image.alt | escape }}" loading="lazy">
                 {% else %}
                   <div class="zv-ph"><span class="zv-leaf">&#128230;</span><span class="zv-desc">{{ block.settings.now_caption }}</span></div>
                 {% endif %}
@@ -422,7 +422,7 @@
             {% if block.settings.video_url != blank %}
               <a class="zv-spot-media" href="{{ block.settings.video_url }}" target="_blank" rel="noopener" aria-label="Watch {{ block.settings.name | escape }}'s story">
                 {% if block.settings.image %}
-                  <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.image.alt | escape | default: block.settings.name }}" loading="lazy">
+                  <img width="{{ block.settings.image.width | at_most: 800 }}" height="{{ block.settings.image.width | at_most: 800 | divided_by: block.settings.image.aspect_ratio | round }}" src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.image.alt | escape | default: block.settings.name }}" loading="lazy">
                 {% else %}
                   <span class="zv-leaf">&#127807;</span>
                 {% endif %}
@@ -432,7 +432,7 @@
             {% else %}
               <div class="zv-spot-media">
                 {% if block.settings.image %}
-                  <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.image.alt | escape | default: block.settings.name }}" loading="lazy">
+                  <img width="{{ block.settings.image.width | at_most: 800 }}" height="{{ block.settings.image.width | at_most: 800 | divided_by: block.settings.image.aspect_ratio | round }}" src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.image.alt | escape | default: block.settings.name }}" loading="lazy">
                 {% else %}
                   <span class="zv-leaf">&#127807;</span>
                 {% endif %}
@@ -470,7 +470,7 @@
         {% for block in flags %}
           <div class="zv-flag" {{ block.shopify_attributes }}>
             {% if block.settings.image %}
-              <div class="fl"><img src="{{ block.settings.image | image_url: width: 200 }}" alt="{{ block.settings.image.alt | escape | default: block.settings.label }}" loading="lazy"></div>
+              <div class="fl"><img width="{{ block.settings.image.width | at_most: 200 }}" height="{{ block.settings.image.width | at_most: 200 | divided_by: block.settings.image.aspect_ratio | round }}" src="{{ block.settings.image | image_url: width: 200 }}" alt="{{ block.settings.image.alt | escape | default: block.settings.label }}" loading="lazy"></div>
             {% else %}
               <div class="fl">{{ block.settings.emoji }}</div>
             {% endif %}
@@ -481,7 +481,7 @@
       {% endif %}
       {% if section.settings.intl_image %}
       <div class="zv-img has-img" style="margin-top:26px">
-        <img src="{{ section.settings.intl_image | image_url: width: 1400 }}" alt="{{ section.settings.intl_image.alt | escape }}" loading="lazy">
+        <img width="{{ section.settings.intl_image.width | at_most: 1400 }}" height="{{ section.settings.intl_image.width | at_most: 1400 | divided_by: section.settings.intl_image.aspect_ratio | round }}" src="{{ section.settings.intl_image | image_url: width: 1400 }}" alt="{{ section.settings.intl_image.alt | escape }}" loading="lazy">
       </div>
       {% elsif section.settings.intl_image_note != blank %}
       <div class="zv-img" style="margin-top:26px"><span class="zv-tag">Current &middot; international growth</span><div class="zv-ph"><span class="zv-leaf">&#128230;</span><span class="zv-desc">{{ section.settings.intl_image_note }}</span></div></div>

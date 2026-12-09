@@ -21,7 +21,7 @@
     {%- if section.settings.image != blank -%}
       {{ section.settings.image | image_url: width: 2400 | image_tag: class: 'zcb__img', loading: 'eager', sizes: '100vw', widths: '600, 900, 1200, 1800, 2400', alt: c.title }}
     {%- else -%}
-      <img class="zcb__img" src="{{ default_bg }}" alt="{{ c.title | escape }}" loading="eager">
+      <img width="1254" height="1254" class="zcb__img" src="{{ default_bg }}" alt="{{ c.title | escape }}" loading="eager">
     {%- endif -%}
     <div class="zcb__overlay zcb__overlay--{{ section.settings.overlay_style }}" style="--zcb-ov-color: {{ section.settings.overlay_color }}; opacity: {{ overlay_opacity }};"></div>
     <div class="zcb__content zcb__content--{{ section.settings.align }}">

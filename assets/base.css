@@ -3643,3 +3643,17 @@ details-disclosure > details {
         display: inline-flex !important;
     }
 }
+/* Images that used width="100%" height="100%" attributes now carry their real
+   pixel size (for CLS/aspect-ratio). This zero-specificity rule reproduces the
+   old sizing; any section CSS still overrides it. */
+:where(img.img-100) {
+  width: 100%;
+  height: 100%;
+}
+
+/* Every <img> now carries its real width/height so the browser can reserve
+   space before it loads (CLS). Keep the natural aspect ratio unless a
+   section's own CSS sets a height (zero specificity: any rule wins). */
+:where(img[width][height]) {
+  height: auto;
+}

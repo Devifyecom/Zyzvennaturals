@@ -93,7 +93,7 @@
             <div class="protocol-card">
               {% if block.settings.image != blank %}
                 <div class="protocol-card__image">
-                  <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.title }}">
+                  <img width="{{ block.settings.image.width | at_most: 600 }}" height="{{ block.settings.image.width | at_most: 600 | divided_by: block.settings.image.aspect_ratio | round }}" src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.title }}">
                 </div>
               {% endif %}
 

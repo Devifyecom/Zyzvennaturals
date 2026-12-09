@@ -32,7 +32,13 @@
         gap: 30px;
     }
 
+    .section-{{ section.id }} .image-content > img {
+        width: 100%;
+        height: auto;
+    }
+
     .section-{{ section.id }} .image-text > img {
+        height: auto;
         width: 40%;
     }
 
@@ -113,14 +119,20 @@
             <div class="image-blocks">
                 {% for block in section.blocks %}
                     <div class="image-block">
-                        <img src="{{ section.settings.icon | img_url: 'master' }}" width="100%" height="100%" alt="{{ section.settings.icon.alt }}">
+                        {%- if section.settings.icon != blank -%}{{ section.settings.icon | image_url: width: 140 | image_tag: widths: '70, 140', sizes: '70px', loading: 'lazy', alt: '' }}{%- endif -%}
                         <p>{{ block.settings.info }}</p>
                     </div>
                 {% endfor %}
             </div>
-            <img src="{{ section.settings.marks | img_url: 'master' }}" width="100%" height="100%" alt="{{ section.settings.marks.alt }}">
+            {%- if section.settings.marks != blank -%}
+              {%- assign marks_alt = section.settings.marks.alt | default: 'Quality and manufacturing certification marks' -%}
+              {{ section.settings.marks | image_url: width: 1400 | image_tag: widths: '400, 700, 1000, 1400', sizes: '(min-width: 750px) 55vw, 100vw', loading: 'lazy', alt: marks_alt }}
+            {%- endif -%}
         </div>
-        <img src="{{ section.settings.image | img_url: 'master' }}" width="100%" height="100%" alt="{{ section.settings.image.alt }}" class="desktop">
+        {%- if section.settings.image != blank -%}
+          {%- assign side_alt = section.settings.image.alt | default: section.settings.heading -%}
+          {{ section.settings.image | image_url: width: 1100 | image_tag: widths: '400, 600, 800, 1100', sizes: '40vw', loading: 'lazy', alt: side_alt, class: 'desktop' }}
+        {%- endif -%}
     </div>
 </div>
 

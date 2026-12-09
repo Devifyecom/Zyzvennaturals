@@ -117,14 +117,14 @@
               <source src="{% if mp4 != '' %}{{ mp4 }}{% else %}{{ ext }}{% endif %}" type="video/mp4">
             </video>
           {%- elsif block.settings.poster != blank -%}
-            <img src="{{ block.settings.poster | image_url: width: 420 }}" alt="{{ block.settings.handle | escape }}" loading="lazy">
+            <img width="{{ block.settings.poster.width | at_most: 420 }}" height="{{ block.settings.poster.width | at_most: 420 | divided_by: block.settings.poster.aspect_ratio | round }}" src="{{ block.settings.poster | image_url: width: 420 }}" alt="{{ block.settings.handle | escape }}" loading="lazy">
             <span class="ugc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
           {%- endif -%}
 
           {%- if block.settings.handle != blank -%}<span class="ugc-handle">{{ block.settings.handle }}</span>{%- endif -%}
           {%- if block.settings.tag_label != blank -%}
             <a class="ugc-tag" href="{{ block.settings.tag_link | default: '#' }}" onclick="event.stopPropagation();">
-              {%- if block.settings.tag_image != blank -%}<img class="ti" src="{{ block.settings.tag_image | image_url: width: 44 }}" alt="" loading="lazy">{%- endif -%}
+              {%- if block.settings.tag_image != blank -%}<img width="{{ block.settings.tag_image.width | at_most: 44 }}" height="{{ block.settings.tag_image.width | at_most: 44 | divided_by: block.settings.tag_image.aspect_ratio | round }}" class="ti" src="{{ block.settings.tag_image | image_url: width: 44 }}" alt="" loading="lazy">{%- endif -%}
               <span class="tx">{{ block.settings.tag_label }}</span>
             </a>
           {%- endif -%}

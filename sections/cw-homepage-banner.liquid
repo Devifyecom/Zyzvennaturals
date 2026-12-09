@@ -160,15 +160,25 @@
             {% if section.settings.bg_type == 'video' %}
                 <video playsinline autoplay muted loop class="auto-video" poster="{{ section.settings.video.preview_image | image_url: width: 1100 }}">
                     <source src="{{ section.settings.video.sources[1].url }}" type="video/mp4">
-                    <img src="{{ section.settings.video.preview_image | image_url: width: 1100 }}" alt="{{ section.settings.video.alt | default: 'Promotional video' }}" width="100%" height="100%">
+                    {%- assign video_alt = section.settings.video.alt | default: 'Promotional video' -%}{{ section.settings.video.preview_image | image_url: width: 1100 | image_tag: alt: video_alt, class: 'img-100' }}
                 </video>
             {% else %}
-                <img src="{{ section.settings.image | img_url: '1100px' }}" width="100%" height="100%" alt="{{ section.settings.image.alt }}">
+                {%- if section.settings.image != blank -%}{{ section.settings.image | image_url: width: 2000 | image_tag: widths: '750, 1100, 1500, 2000', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: section.settings.image.alt, class: 'img-100' }}{%- endif -%}
             {% endif %}
         </div>
-        <img src="{{ section.settings.product_image | img_url: 'master' }}" width="100%" height="100%" alt="{{ section.settings.product_image }}" class="cw-product-image{% if section.settings.product_image_mobile != blank %} desktop{% endif %}">
+        {%- if section.settings.product_image != blank -%}
+          {%- liquid
+            assign cw_prod_class = 'cw-product-image img-100'
+            if section.settings.product_image_mobile != blank
+              assign cw_prod_class = cw_prod_class | append: ' desktop'
+            endif
+            assign cw_prod_alt = section.settings.product_image.alt | default: shop.name
+          -%}
+          {{ section.settings.product_image | image_url: width: 1400 | image_tag: widths: '500, 800, 1100, 1400', sizes: '(min-width: 750px) 50vw, 100vw', loading: 'eager', alt: cw_prod_alt, class: cw_prod_class }}
+        {%- endif -%}
         {% if section.settings.product_image_mobile != blank %}
-            <img src="{{ section.settings.product_image_mobile | img_url: 'master' }}" width="100%" height="100%" alt="{{ section.settings.product_image_mobile.alt }}" class="cw-product-image mobile">
+            {%- assign cw_mob_alt = section.settings.product_image_mobile.alt | default: shop.name -%}
+            {{ section.settings.product_image_mobile | image_url: width: 1100 | image_tag: widths: '375, 550, 750, 1100', sizes: '100vw', loading: 'eager', alt: cw_mob_alt, class: 'cw-product-image img-100 mobile' }}
         {% endif %}
         <div class="cw-content">
             <h2>{{ section.settings.heading }}</h2>

@@ -37,13 +37,14 @@
         <div class="swiper-wrapper">
             {% for block in section.blocks %}
                 <div class="swiper-slide">
-                    <img src="{{ block.settings.badge | img_url: 'master' }}" width="auto" height="120px" alt="{{ block.settings.badge.alt }}">
+                    {%- assign badge_alt = block.settings.badge.alt | default: block.settings.label | default: 'Zyzven Naturals quality badge' -%}
+                    {%- if block.settings.badge != blank -%}{{ block.settings.badge | image_url: height: 240 | image_tag: heights: '140, 240', sizes: '(max-width: 749px) 90px, 150px', loading: 'lazy', alt: badge_alt }}{%- endif -%}
                     <p>{{ block.settings.label }}</p>
                 </div>
             {% endfor %}
             {% for block in section.blocks %}
                 <div class="swiper-slide">
-                    <img src="{{ block.settings.badge | img_url: 'master' }}" width="auto" height="120px" alt="{{ block.settings.badge.alt }}">
+                    {%- if block.settings.badge != blank -%}{{ block.settings.badge | image_url: height: 240 | image_tag: heights: '140, 240', sizes: '(max-width: 749px) 90px, 150px', loading: 'lazy', alt: '' }}{%- endif -%}
                     <p>{{ block.settings.label }}</p>
                 </div>
             {% endfor %}

@@ -325,7 +325,7 @@
               alt: hgp_image_alt
           }}
         {%- elsif section.settings.image_url != blank -%}
-          <img src="{{ section.settings.image_url }}"
+          <img width="880" height="880" src="{{ section.settings.image_url }}"
                alt="{{ hgp_image_alt | escape }}"
                loading="lazy" decoding="async">
         {%- endif -%}

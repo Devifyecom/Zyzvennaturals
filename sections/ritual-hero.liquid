@@ -140,7 +140,7 @@
         <source src="{{ section.settings.video_url }}" type="video/mp4">
       </video>
     {%- elsif section.settings.poster != blank -%}
-      <img class="r-poster" src="{{ section.settings.poster | image_url: width: 1600 }}" alt="{{ section.settings.heading | strip_newlines | escape }}" loading="lazy">
+      <img width="{{ section.settings.poster.width | at_most: 1600 }}" height="{{ section.settings.poster.width | at_most: 1600 | divided_by: section.settings.poster.aspect_ratio | round }}" class="r-poster" src="{{ section.settings.poster | image_url: width: 1600 }}" alt="{{ section.settings.heading | strip_newlines | escape }}" loading="lazy">
     {%- endif -%}
   </div>
 

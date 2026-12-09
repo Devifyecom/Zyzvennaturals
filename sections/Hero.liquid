@@ -17,12 +17,44 @@
   assign default_video = 'https://cdn.shopify.com/videos/c/o/v/55541bdbfb73429bb3d94bd4356e076c.mp4'
 
   comment
-    Resolve poster (image shown behind/while the video loads).
+    Background texture as a real <img> (LCP element). Prefer the picked image,
+    else the uploaded Files image the default URL points to, else the raw URL.
   endcomment
-  if s.background_image != blank
-    assign poster_url = s.background_image | image_url: width: 2400
-  else
-    assign poster_url = default_bg
+  assign bg_image = s.background_image
+  if bg_image == blank
+    assign bg_image = images['Background_Texture.png']
+  endif
+  assign product_default_image = images['mobile-header_2_1.png']
+
+  comment
+    Uploaded video: pick a 1080p-max MP4 for desktop and a 720p-max MP4 for
+    mobile, so phones never download the full HD file.
+  endcomment
+  assign video_src = ''
+  assign video_src_mobile = ''
+  if s.background_video != blank
+    assign best_h = 0
+    assign best_m = 0
+    for source in s.background_video.sources
+      if source.format == 'mp4'
+        if source.height <= 1080 and source.height > best_h
+          assign best_h = source.height
+          assign video_src = source.url
+        endif
+        if source.height <= 720 and source.height > best_m
+          assign best_m = source.height
+          assign video_src_mobile = source.url
+        endif
+      endif
+    endfor
+    if video_src == blank
+      for source in s.background_video.sources
+        if source.format == 'mp4'
+          assign video_src = source.url
+          break
+        endif
+      endfor
+    endif
   endif
 
   comment
@@ -57,10 +89,18 @@
     position: relative;
     overflow: hidden;
     background-color: {{ s.bg_fallback }};
-    background-image: url({% if s.background_image != blank %}{{ s.background_image | image_url: width: 2400 }}{% else %}{{ default_bg }}{% endif %});
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+  }
+
+  /* Background texture: a real <img> so the browser finds it in the HTML (LCP). */
+  #zn-hero-{{ uid }} .zn-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+    pointer-events: none;
   }
 
   /* ---------- Animated background video ---------- */
@@ -74,7 +114,10 @@
     z-index: 0;
     pointer-events: none;
     border: 0;
+    opacity: 0;
+    transition: opacity .6s ease;
   }
+  #zn-hero-{{ uid }} .zn-video.is-playing { opacity: 1; }
   {%- if s.video_overlay_opacity > 0 -%}
   #zn-hero-{{ uid }} .zn-video-overlay {
     position: absolute;
@@ -272,50 +315,62 @@
   @media (prefers-reduced-motion: reduce) {
     #zn-hero-{{ uid }} .zn-track { transition: none; }
     #zn-hero-{{ uid }} .zn-btn { transition: none; }
-    /* Do not autoplay motion: hide the video so the poster image shows. */
+    /* Do not autoplay motion: hide the video so the texture image shows. */
     #zn-hero-{{ uid }} .zn-video { display: none; }
   }
 </style>
 
 <section id="zn-hero-{{ uid }}" class="zn-hero">
+  {%- if bg_image != blank -%}
+    {{
+      bg_image
+      | image_url: width: 2400
+      | image_tag:
+        class: 'zn-bg',
+        widths: '750, 1100, 1500, 1800, 2400',
+        sizes: '(max-width: 749px) 200vw, 100vw',
+        alt: '',
+        loading: 'eager',
+        fetchpriority: 'high',
+        preload: true
+    }}
+  {%- else -%}
+    <img
+      class="zn-bg"
+      src="{{ default_bg }}&width=1800"
+      srcset="{{ default_bg }}&width=750 750w, {{ default_bg }}&width=1100 1100w, {{ default_bg }}&width=1500 1500w, {{ default_bg }}&width=1800 1800w, {{ default_bg }}&width=2400 2400w"
+      sizes="(max-width: 749px) 200vw, 100vw"
+      width="2878"
+      height="1422"
+      alt=""
+      loading="eager"
+      fetchpriority="high">
+  {%- endif -%}
+
   {%- if s.show_video -%}
-    {%- if s.background_video != blank -%}
-      {%- comment -%} Uploaded Shopify-hosted video (highest priority). {%- endcomment -%}
-      <video
-        class="zn-video"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="auto"
-        poster="{{ poster_url }}"
-        aria-hidden="true"
-        tabindex="-1"
-        disableremoteplayback
-      >
-        {%- for source in s.background_video.sources -%}
-          {%- if source.format == 'mp4' -%}
-            <source src="{{ source.url }}" type="video/mp4">
-          {%- endif -%}
-        {%- endfor -%}
-      </video>
-    {%- else -%}
-      {%- comment -%} External MP4 URL (manual override or default). {%- endcomment -%}
-      <video
-        class="zn-video"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="auto"
-        poster="{{ poster_url }}"
-        aria-hidden="true"
-        tabindex="-1"
-        disableremoteplayback
-      >
-        <source src="{{ external_video_url }}" type="video/mp4">
-      </video>
-    {%- endif -%}
+    {%- comment -%}
+      The video starts only after the page has loaded (see script below), so it
+      never competes with the hero image, fonts or CSS. The texture image shows
+      until the first frame plays, then the video fades in.
+    {%- endcomment -%}
+    {%- liquid
+      if video_src == blank
+        assign video_src = external_video_url
+      endif
+    -%}
+    <video
+      class="zn-video"
+      muted
+      loop
+      playsinline
+      preload="none"
+      aria-hidden="true"
+      tabindex="-1"
+      disableremoteplayback
+      data-zn-video
+      data-src="{{ video_src }}"
+      {%- if video_src_mobile != blank %} data-src-mobile="{{ video_src_mobile }}"{% endif %}
+    ></video>
     {%- if s.video_overlay_opacity > 0 -%}
       <div class="zn-video-overlay"></div>
     {%- endif -%}
@@ -370,10 +425,22 @@
           width="{{ s.product_image.width }}"
           height="{{ s.product_image.height }}"
           loading="eager">
+      {%- elsif product_default_image != blank -%}
+        {{
+          product_default_image
+          | image_url: width: 704
+          | image_tag:
+            widths: '352, 704',
+            sizes: '(max-width: 749px) 360px, 640px',
+            alt: 'Zyzven Naturals product lineup',
+            loading: 'eager'
+        }}
       {%- else -%}
         <img
           src="{{ default_product }}"
-          alt="Product lineup"
+          alt="Zyzven Naturals product lineup"
+          width="352"
+          height="297"
           loading="eager">
       {%- endif -%}
     </div>
@@ -444,7 +511,9 @@
             {%- else -%}
               <img
                 src="{{ default_product }}"
-                alt="Product lineup"
+                alt="Zyzven Naturals product lineup"
+                width="352"
+                height="297"
                 loading="lazy">
             {%- endif -%}
           </div>
@@ -472,6 +541,33 @@
   </div>
   {%- endif -%}
 </section>
+
+{%- if s.show_video -%}
+<script>
+  (function () {
+    var video = document.querySelector('#zn-hero-{{ uid }} [data-zn-video]');
+    if (!video) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    function start() {
+      var mobile = window.matchMedia('(max-width: 749px)').matches;
+      var src = (mobile && video.dataset.srcMobile) || video.dataset.src;
+      if (!src) return;
+      video.addEventListener('playing', function () { video.classList.add('is-playing'); }, { once: true });
+      video.src = src;
+      video.preload = 'auto';
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    function whenIdle() {
+      if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 2000 });
+      else setTimeout(start, 200);
+    }
+    if (document.readyState === 'complete') whenIdle();
+    else window.addEventListener('load', whenIdle, { once: true });
+  })();
+</script>
+{%- endif -%}
 
 {%- if is_slider -%}
 <script>

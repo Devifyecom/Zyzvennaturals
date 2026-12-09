@@ -83,7 +83,7 @@
     <h2 class="tb-h-d">{{ section.settings.heading }}</h2>
     <div>{{ section.settings.body }}</div>
     {%- if section.settings.badges != blank -%}
-      <img class="tb-badges"
+      <img width="{{ section.settings.badges.width | at_most: 1120 }}" height="{{ section.settings.badges.width | at_most: 1120 | divided_by: section.settings.badges.aspect_ratio | round }}" class="tb-badges"
            src="{{ section.settings.badges | image_url: width: 1120 }}"
            alt="{{ section.settings.badges.alt | escape }}"
            loading="lazy">

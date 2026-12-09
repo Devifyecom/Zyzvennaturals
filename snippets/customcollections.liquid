@@ -19,9 +19,9 @@
         
         <div class="skincare-image">
           {% if collection.image %}
-            <img src="{{ collection.image | img_url: 'medium' }}" alt="{{ collection.title }}" />
+            {{ collection.image | image_url: width: 480 | image_tag: widths: '240, 480', sizes: '240px', loading: 'lazy', alt: collection.title }}
           {% else %}
-            <img src="https://via.placeholder.com/300x400?text=No+Image" alt="No image available" />
+            <img width="300" height="400" src="https://via.placeholder.com/300x400?text=No+Image" alt="No image available" />
           {% endif %}
         </div>
       </div>

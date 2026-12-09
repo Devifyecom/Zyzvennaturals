@@ -23,6 +23,7 @@
       border-radius: 26px;
       display: block;
       cursor: pointer;
+      width: 100%;
       height: 306px;
       object-fit: contain;
       object-position: center center;
@@ -107,6 +108,13 @@
       border-bottom-right-radius: 26px;
   }
 
+  /* Links injected into card titles (e.g. by an internal-linking app) keep the
+     card's white text instead of the green theme link colour on green. */
+  .section-{{ section.id }} .collection-info a,
+  .section-{{ section.id }} .collection-info a:visited {
+      color: inherit;
+  }
+
   .section-{{ section.id }} .collection-info p {
       margin: 0;
       line-height: 41px;
@@ -136,25 +144,23 @@
       {% for block in section.blocks %}
         {% if block.type == 'product' %}
           <div class="swiper-slide">
-            {% if block.settings.image != blank %}
-              <img
-                src="{{ block.settings.image | img_url: 'master' }}"
-                width="100%"
-                height="auto"
-                alt="{{ block.settings.product.title }}"
-                style="background: #fcfbfc;"
-                onclick="location.href='{{ block.settings.product.url }}'"
-              >
-            {% else %}
-              <img
-                src="{{ block.settings.product.featured_image | img_url: 'master' }}"
-                width="100%"
-                height="auto"
-                alt="{{ block.settings.product.title }}"
-                style="background: #fcfbfc;"
-                onclick="location.href='{{ block.settings.product.url }}'"
-              >
-            {% endif %}
+            {%- liquid
+              assign card_image = block.settings.image | default: block.settings.product.featured_image
+              assign card_click = 'location.href=' | append: "'" | append: block.settings.product.url | append: "'"
+            -%}
+            {%- if card_image != blank -%}
+              {{
+                card_image
+                | image_url: width: 800
+                | image_tag:
+                  widths: '300, 450, 600, 800',
+                  sizes: '(min-width: 1250px) 300px, (min-width: 900px) 33vw, 66vw',
+                  loading: 'lazy',
+                  alt: block.settings.product.title,
+                  style: 'background: #fcfbfc;',
+                  onclick: card_click
+              }}
+            {%- endif -%}
             <div class="product-info">
               {% comment %} {% if block.settings.title != blank %}
                 <p>{{ block.settings.title }}</p>
@@ -196,25 +202,24 @@
           </div>
         {% else %}
           <div class="swiper-slide">
-            {% if block.settings.image != blank %}
-              <img
-                src="{{ block.settings.image | img_url: 'master' }}"
-                width="100%"
-                height="auto"
-                alt="{{ block.settings.collection.title }}"
-                style="border-bottom-left-radius: 0; border-bottom-right-radius: 0;"
-                onclick="location.href='{{ block.settings.collection.url }}'"
-              >
-            {% else %}
-              <img
-                src="{{ block.settings.collection.featured_image | img_url: 'master' }}"
-                width="100%"
-                height="auto"
-                alt="{{ block.settings.collection.title }}"
-                style="border-bottom-left-radius: 0; border-bottom-right-radius: 0;"
-                onclick="location.href='{{ block.settings.collection.url }}'"
-              >
-            {% endif %}
+            {%- liquid
+              assign card_image = block.settings.image | default: block.settings.collection.featured_image
+              assign card_click = 'location.href=' | append: "'" | append: block.settings.collection.url | append: "'"
+              assign card_alt = block.settings.title | default: block.settings.collection.title
+            -%}
+            {%- if card_image != blank -%}
+              {{
+                card_image
+                | image_url: width: 800
+                | image_tag:
+                  widths: '300, 450, 600, 800',
+                  sizes: '(min-width: 1250px) 300px, (min-width: 900px) 33vw, 66vw',
+                  loading: 'lazy',
+                  alt: card_alt,
+                  style: 'border-bottom-left-radius: 0; border-bottom-right-radius: 0;',
+                  onclick: card_click
+              }}
+            {%- endif -%}
             <div class="collection-info">
               <p>{{ block.settings.title }}</p>
             </div>

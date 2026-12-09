@@ -139,7 +139,7 @@
         endif
       -%}
       {%- if section.settings.image != blank -%}
-        <img
+        <img alt="" width="{{ section.settings.image.width | at_most: 3840 }}" height="{{ section.settings.image.width | at_most: 3840 | divided_by: section.settings.image.aspect_ratio | round }}"
           src="{{ section.settings.image | image_url: width: 3840 }}"
           class="banner-img desktop-img"
           loading="lazy"
@@ -147,7 +147,7 @@
       {%- endif -%}
 
       {%- if section.settings.mobile_image != blank -%}
-        <img
+        <img alt="" width="{{ section.settings.mobile_image.width | at_most: 750 }}" height="{{ section.settings.mobile_image.width | at_most: 750 | divided_by: section.settings.mobile_image.aspect_ratio | round }}"
           src="{{ section.settings.mobile_image | image_url: width: 750 }}"
           class="banner-img mobile-img"
           loading="lazy"

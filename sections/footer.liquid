@@ -273,7 +273,11 @@
               {%- for block in section.blocks -%}
                 {% if block.type == 'payment' %}
                   <li class="list-payment__item">
-                    <img src="{{ block.settings.icon | img_url: 'master' }}" width="100%" height="100%" alt="{{ block.settings.icon.alt }}">
+                    {%- if block.settings.icon != blank -%}
+                      {%- assign pay_alt = block.settings.icon.alt | default: 'Payment method' -%}
+                      {%- assign pay_w = block.settings.icon.width | at_most: 160 -%}
+                      {{ block.settings.icon | image_url: width: pay_w | image_tag: loading: 'lazy', alt: pay_alt, class: 'img-100' }}
+                    {%- endif -%}
                   </li>
                 {% endif %}
               {%- endfor -%}

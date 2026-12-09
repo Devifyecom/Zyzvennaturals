@@ -3,6 +3,11 @@
         position: relative;
     }
 
+    .section-{{ section.id }} > img:not(.mobile-logo) {
+        width: 100%;
+        height: auto;
+    }
+
     @media screen and (min-width: 750px) {
         .section-{{ section.id }} > img.desktop {
             display: block;
@@ -150,9 +155,16 @@
 {% endstyle %}
 
 <div class="section-{{ section.id }}">
-    <img src="{{ section.settings.image | img_url: 'master' }}" width="100%" height="100%" alt="{{ section.settings.image.alt }}" class="desktop">
-    <img src="{{ section.settings.image_mobile1 | img_url: 'master' }}" width="100%" height="100%" alt="{{ section.settings.image_mobile1.alt }}" class="mobile" style="position: relative; z-index: -1;">
-    <img src="{{ section.settings.image_mobile2 | img_url: 'master' }}" width="100%" height="100%" alt="{{ section.settings.image_mobile2.alt }}" class="mobile" style="margin-top: -100px">
+    {%- comment -%} Decorative background art: real dimensions, responsive widths, lazy-loaded. {%- endcomment -%}
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 2000, 2400', sizes: '100vw', loading: 'lazy', alt: section.settings.image.alt, class: 'desktop' }}
+    {%- endif -%}
+    {%- if section.settings.image_mobile1 != blank -%}
+      {{ section.settings.image_mobile1 | image_url: width: 1100 | image_tag: widths: '375, 550, 750, 1100', sizes: '100vw', loading: 'lazy', alt: section.settings.image_mobile1.alt, class: 'mobile', style: 'position: relative; z-index: -1;' }}
+    {%- endif -%}
+    {%- if section.settings.image_mobile2 != blank -%}
+      {{ section.settings.image_mobile2 | image_url: width: 1100 | image_tag: widths: '375, 550, 750, 1100', sizes: '100vw', loading: 'lazy', alt: section.settings.image_mobile2.alt, class: 'mobile', style: 'margin-top: -100px' }}
+    {%- endif -%}
     <div class="home-image page-width">
         {% for block in section.blocks %}
             <div class="home-block">
@@ -165,7 +177,9 @@
         {% endfor %}
         <div class="block-line"></div>
     </div>
-    <img src="{{ section.settings.mobile_logo | img_url: 'master' }}" width="100%" height="100%" alt="{{ section.settings.mobile_logo.alt }}" class="mobile mobile-logo">
+    {%- if section.settings.mobile_logo != blank -%}
+      {{ section.settings.mobile_logo | image_url: width: 300 | image_tag: widths: '150, 300', sizes: '150px', loading: 'lazy', alt: '', class: 'mobile mobile-logo' }}
+    {%- endif -%}
 </div>
 
 {% schema %}

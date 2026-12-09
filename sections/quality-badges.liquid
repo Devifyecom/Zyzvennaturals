@@ -136,7 +136,7 @@
       <div class="badge-item">
         {% if block.settings.icon %}
           <div class="badge-icon">
-            <img src="{{ block.settings.icon | image_url }}" alt="badge icon">
+            <img width="{{ block.settings.icon.width }}" height="{{ block.settings.icon.height }}" src="{{ block.settings.icon | image_url }}" alt="badge icon">
           </div>
         {% endif %}
         <div class="badge-text">
@@ -151,7 +151,7 @@
         <div class="badge-item">
           {% if block.settings.icon %}
             <div class="badge-icon">
-              <img src="{{ block.settings.icon | image_url }}" alt="badge icon">
+              <img width="{{ block.settings.icon.width }}" height="{{ block.settings.icon.height }}" src="{{ block.settings.icon | image_url }}" alt="badge icon">
             </div>
           {% endif %}
           <div class="badge-text">

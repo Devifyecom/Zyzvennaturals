@@ -9,7 +9,7 @@
 
       <div class="newsletter-divider">
         <span></span>
-        <img src="https://cdn.shopify.com/s/files/1/0245/2422/6606/files/logozynn.png?v=1772427108" alt="Logo">
+        <img width="31" height="24" src="https://cdn.shopify.com/s/files/1/0245/2422/6606/files/logozynn.png?v=1772427108" alt="Logo">
         <span></span>
       </div>
     {% endif %}
@@ -34,7 +34,7 @@
               <!-- Normal View -->
               <div class="premium-default">
                 <div class="premium-img-box">
-                  <img
+                  <img width="{{ collection.featured_image.width | at_most: 600 }}" height="{{ collection.featured_image.width | at_most: 600 | divided_by: collection.featured_image.aspect_ratio | round }}"
                     src="{{ collection.featured_image | image_url: width: 600 }}"
                     alt="{{ collection.title }}"
                   >
@@ -57,7 +57,7 @@
               <!-- Hover View -->
               {% if hover_image %}
                 <div class="premium-hover">
-                  <img
+                  <img width="{{ hover_image.width | at_most: 900 }}" height="{{ hover_image.width | at_most: 900 | divided_by: hover_image.aspect_ratio | round }}"
                     src="{{ hover_image | image_url: width: 900 }}"
                     alt="{{ first_product.title }}"
                   >

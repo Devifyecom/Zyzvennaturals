@@ -117,7 +117,10 @@
                 </p>
               {% when 'image' %}
                 <div class="image-content">
-                  <img src="{{ block.settings.image | img_url: 'master' }}" width="100%" height="100%" alt="{{ block.settings.image.alt }}">
+                  {%- if block.settings.image != blank -%}
+                    {%- assign content_alt = block.settings.image.alt | default: product.title -%}
+                    {{ block.settings.image | image_url: width: 1200 | image_tag: widths: '400, 600, 800, 1200', sizes: '(min-width: 990px) 45vw, 100vw', loading: 'lazy', alt: content_alt, class: 'img-100' }}
+                  {%- endif -%}
                 </div>
               {%- when 'title' -%}
                 <div class="product__title" {{ block.shopify_attributes }}>
@@ -740,7 +743,10 @@
                     <div class="swiper-wrapper">
                       {% for rec_product in product.metafields.custom.related_product.value %}
                         <div class="swiper-slide">
-                          <img src="{{ rec_product.featured_image | img_url: 'master' }}" width="100%" height="auto" alt="{{ rec-product.title }}" onclick="location.href='{{ rec_product.url }}'">
+                          {%- assign rec_click = 'location.href=' | append: "'" | append: rec_product.url | append: "'" -%}
+                          {%- if rec_product.featured_image != blank -%}
+                            {{ rec_product.featured_image | image_url: width: 600 | image_tag: widths: '200, 300, 450, 600', sizes: '(min-width: 990px) 200px, 40vw', loading: 'lazy', alt: rec_product.title, style: 'width: 100%; height: auto;', onclick: rec_click }}
+                          {%- endif -%}
                           <div class="product-info">
                             <p>{{ rec_product.title }}</p>
                             <div class="product-price">
@@ -771,25 +777,25 @@
                 <div class="trust-block">
                   {% if section.settings.trust_icon1 != blank %}
                     <div>
-                      <img src="{{ section.settings.trust_icon1 | img_url: 'master' }}" width="100%" height="100%" alt="Trust Icon1">
+                      {%- if section.settings.trust_icon1 != blank -%}{{ section.settings.trust_icon1 | image_url: height: 80 | image_tag: loading: 'lazy', alt: '', class: 'img-100' }}{%- endif -%}
                       <p>{{ section.settings.trust_text1 }}</p>
                     </div>
                   {% endif %}
                   {% if section.settings.trust_icon2 != blank %}
                     <div>
-                      <img src="{{ section.settings.trust_icon2 | img_url: 'master' }}" width="100%" height="100%" alt="Trust Icon2">
+                      {%- if section.settings.trust_icon2 != blank -%}{{ section.settings.trust_icon2 | image_url: height: 80 | image_tag: loading: 'lazy', alt: '', class: 'img-100' }}{%- endif -%}
                       <p>{{ section.settings.trust_text2 }}</p>
                     </div>
                   {% endif %}
                   {% if section.settings.trust_icon3 != blank %}
                     <div>
-                      <img src="{{ section.settings.trust_icon3 | img_url: 'master' }}" width="100%" height="100%" alt="Trust Icon3">
+                      {%- if section.settings.trust_icon3 != blank -%}{{ section.settings.trust_icon3 | image_url: height: 80 | image_tag: loading: 'lazy', alt: '', class: 'img-100' }}{%- endif -%}
                       <p>{{ section.settings.trust_text3 }}</p>
                     </div>
                   {% endif %}
                   {% if section.settings.trust_icon4 != blank %}
                     <div>
-                      <img src="{{ section.settings.trust_icon4 | img_url: 'master' }}" width="100%" height="100%" alt="Trust Icon4">
+                      {%- if section.settings.trust_icon4 != blank -%}{{ section.settings.trust_icon4 | image_url: height: 80 | image_tag: loading: 'lazy', alt: '', class: 'img-100' }}{%- endif -%}
                       <p>{{ section.settings.trust_text4 }}</p>
                     </div>
                   {% endif %}
