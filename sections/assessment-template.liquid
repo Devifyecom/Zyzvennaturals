@@ -324,7 +324,7 @@
       function renderProducts(products) {
         return products.map(p => `
           <div style="text-align:center; width:150px;">
-            <img src="${p.image}" style="width:100%; height:auto;">
+            <img src="${p.image}" alt="${String(p.title || '').replace(/"/g, '&quot;')}" width="300" height="300" style="width:100%; height:auto;">
           </div>
         `).join('<div class="combo-plus">+</div>');
       }
@@ -1205,7 +1205,7 @@
           .map(
             (p) => `
         <div style="text-align:center; width:150px;">
-          <img src="${p.image}" style="width:100%; height:auto;">
+          <img src="${p.image}" alt="${String(p.title || '').replace(/"/g, '&quot;')}" width="300" height="300" style="width:100%; height:auto;">
         </div>
       `
           )

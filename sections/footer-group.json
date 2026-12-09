@@ -24,7 +24,7 @@
         "text_color": "#ffffff",
         "input_background": "#f7f9fd",
         "button_background": "#c5b19c",
-        "button_text_color": "#ffffff",
+        "button_text_color": "#1c1c1c",
         "content_width": 560,
         "padding_top": 60,
         "padding_bottom": 56,

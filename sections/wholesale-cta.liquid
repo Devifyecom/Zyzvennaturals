@@ -160,6 +160,10 @@
 <div id="WholesaleCta-{{ section.id }}" class="wsc">
   <div class="page-width">
     <div class="wsc__card">
+      {%- liquid
+        assign left_alt = s.image_left.alt | default: s.heading
+        assign right_alt = s.image_right.alt | default: s.heading
+      -%}
       <div class="wsc__media wsc__media--left">
         {%- if s.image_left != blank -%}
           {{
@@ -169,7 +173,7 @@
               loading: 'lazy',
               widths: '400, 600, 800, 1000',
               sizes: '(min-width: 990px) 30vw, (min-width: 750px) 28vw, 100vw',
-              alt: s.image_left.alt
+              alt: left_alt
           }}
         {%- else -%}
           {{ 'lifestyle-1' | placeholder_svg_tag }}
@@ -197,7 +201,7 @@
               loading: 'lazy',
               widths: '400, 600, 800, 1000',
               sizes: '(min-width: 990px) 30vw, (min-width: 750px) 28vw, 100vw',
-              alt: s.image_right.alt
+              alt: right_alt
           }}
         {%- else -%}
           {{ 'product-1' | placeholder_svg_tag }}

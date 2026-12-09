@@ -153,7 +153,7 @@
         <div class="product-grid">
           {% for product in mf.core_stack.value %}
             <div class="product-card">
-              <img src="{{ product.featured_image | image_url: width: 150 }}" width="" height="">
+              <img src="{{ product.featured_image | image_url: width: 150 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="{{ product.featured_image.width | at_most: 150 }}" height="{{ product.featured_image.width | at_most: 150 | divided_by: product.featured_image.aspect_ratio | round }}" loading="lazy">
               <div class="product-info">
                 <a class="link link--text" href="{{ product.url }}"
                   ><span class="product-title">{{ product.title }}</span></a
@@ -179,7 +179,7 @@
         <div class="product-grid">
           {% for product in mf.radio_products.value %}
             <label class="product-card">
-              <img src="{{ product.featured_image | image_url: width: 150 }}" height="" width="">
+              <img src="{{ product.featured_image | image_url: width: 150 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="{{ product.featured_image.width | at_most: 150 }}" height="{{ product.featured_image.width | at_most: 150 | divided_by: product.featured_image.aspect_ratio | round }}" loading="lazy">
 
               <div class="product-info">
                 <a class="link link--text" href="{{ product.url }}"
@@ -212,7 +212,7 @@
         <div class="product-grid">
           {% for product in mf.checkbox_products.value %}
             <label class="product-card">
-              <img src="{{ product.featured_image | image_url: width: 150 }}" height="" width="">
+              <img src="{{ product.featured_image | image_url: width: 150 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="{{ product.featured_image.width | at_most: 150 }}" height="{{ product.featured_image.width | at_most: 150 | divided_by: product.featured_image.aspect_ratio | round }}" loading="lazy">
 
               <div class="product-info">
                 <a class="link link--text" href="{{ product.url }}"

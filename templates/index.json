@@ -88,7 +88,7 @@
         "btn2_label": "Shop the System",
         "btn2_link": "shopify://pages/protocols",
         "btn2_bg": "#d1b08e",
-        "btn2_text": "#ffffff",
+        "btn2_text": "#1c1c1c",
         "show_video": true,
         "background_video_url": "",
         "background_video": "shopify://files/videos/Neutral-Vid_3a04e71f-3775-4080-817a-d002545708ef.mp4",
