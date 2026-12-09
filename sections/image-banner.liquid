@@ -206,12 +206,14 @@
       {%- for block in section.blocks -%}
         {%- case block.type -%}
           {%- when 'heading' -%}
-            <h1
+            {%- comment -%} Only the first section on a page may be the page's single <h1>. {%- endcomment -%}
+            {%- if section.index == 1 -%}{%- assign banner_tag = 'h1' -%}{%- else -%}{%- assign banner_tag = 'h2' -%}{%- endif -%}
+            <{{ banner_tag }}
               class="banner__heading inline-richtext psheadmobile {{ block.settings.heading_size }}"
               {{ block.shopify_attributes }}
             >
               {{ block.settings.heading }}
-            </h1>
+            </{{ banner_tag }}>
           {%- when 'text' -%}
             <div class="banner__text rte {{ block.settings.text_style }}" {{ block.shopify_attributes }}>
               <p>{{ block.settings.text }}</p>

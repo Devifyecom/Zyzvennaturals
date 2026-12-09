@@ -10,7 +10,11 @@
 {% endcomment %}
 
 {%- liquid
-  assign home_name = 'general.breadcrumbs.home' | t | default: 'Home'
+  comment
+    The translation key general.breadcrumbs.home does not exist in this theme, so
+    the old lookup output 'Translation missing: ...' into the BreadcrumbList.
+  endcomment
+  assign home_name = 'Home'
 -%}
 
 {%- if request.page_type == 'product' -%}
