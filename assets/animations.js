@@ -57,17 +57,23 @@ function initializeScrollZoomAnimationTrigger() {
     });
     observer.observe(element);
 
-    element.style.setProperty('--zoom-in-ratio', 1 + scaleAmount * percentageSeen(element));
-
     window.addEventListener(
       'scroll',
       throttle(() => {
         if (!elementIsVisible) return;
 
-        element.style.setProperty('--zoom-in-ratio', 1 + scaleAmount * percentageSeen(element));
+        // Read layout first, then write in the next frame (avoids forced reflow).
+        const ratio = 1 + scaleAmount * percentageSeen(element);
+        requestAnimationFrame(() => element.style.setProperty('--zoom-in-ratio', ratio));
       }),
       { passive: true }
     );
+  });
+
+  // Initial state: measure every element first, then apply all writes together.
+  requestAnimationFrame(() => {
+    const ratios = animationTriggerElements.map((element) => 1 + scaleAmount * percentageSeen(element));
+    animationTriggerElements.forEach((element, i) => element.style.setProperty('--zoom-in-ratio', ratios[i]));
   });
 }
 

@@ -11,26 +11,29 @@
       <script>window.location.replace({{ routes.root_url | append: '/pages/business-in-box' | replace: '//', '/' | json }});</script>
     {%- endif -%}
 
-<script src="https://analytics.ahrefs.com/analytics.js" data-key="NQD81YCAB3OfsETmOwoBlw" async></script>
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QYL8F3V434"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-QYL8F3V434');
-</script>
-
-
-<script>
-  var ahrefs_analytics_script = document.createElement('script');
-  ahrefs_analytics_script.async = true;
-  ahrefs_analytics_script.src = 'https://analytics.ahrefs.com/analytics.js';
-  ahrefs_analytics_script.setAttribute('data-key', 'NQD81YCAB3OfsETmOwoBlw');
-  document.getElementsByTagName('head')[0].appendChild(ahrefs_analytics_script);
-</script>
+    {%- comment -%}
+      Google tag G-QYL8F3V434 was hardcoded here, but the Google & YouTube app already
+      sends to it (its pixel config lists G-QYL8F3V434), so pages were counted twice.
+      Tracking now comes only from the app. Ahrefs was loaded twice; it now loads once,
+      after the page has loaded, so it no longer competes with the first paint.
+    {%- endcomment -%}
+    <script>
+      (function () {
+        function loadAhrefs() {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://analytics.ahrefs.com/analytics.js';
+          s.setAttribute('data-key', 'NQD81YCAB3OfsETmOwoBlw');
+          document.head.appendChild(s);
+        }
+        function idle() {
+          if ('requestIdleCallback' in window) requestIdleCallback(loadAhrefs, { timeout: 3000 });
+          else setTimeout(loadAhrefs, 1);
+        }
+        if (document.readyState === 'complete') idle();
+        else window.addEventListener('load', idle, { once: true });
+      })();
+    </script>
 
     
     <meta charset="utf-8">

@@ -1,3 +1,9 @@
+{%- comment -%}
+  Badge strip: a continuous CSS marquee (transform-only, runs on the compositor).
+  Replaces a Swiper autoplay that re-ran JS every 300 ms. The second set of badges
+  is a visual duplicate for the seamless loop and is hidden from screen readers.
+{%- endcomment -%}
+{%- assign badge_count = section.blocks.size | at_least: 1 -%}
 {% style %}
     .section-{{ section.id }} {
         padding-top: {{ section.settings.pad_top }}px;
@@ -7,17 +13,44 @@
         max-width: unset;
     }
 
-    .section-{{ section.id }} .swiper-slide {
-        width: auto !important;
+    .section-{{ section.id }} .cw-badges {
+        overflow: hidden;
+    }
+
+    .section-{{ section.id }} .cw-badges__track {
+        display: flex;
+        width: max-content;
+        animation: cw-badges-marquee-{{ section.id }} {{ badge_count | times: 1.3 }}s linear infinite;
+    }
+
+    .section-{{ section.id }} .cw-badges__set {
+        display: flex;
+        flex: 0 0 auto;
+    }
+
+    .section-{{ section.id }} .cw-badges__item {
+        flex: 0 0 auto;
+        padding-right: 30px;
         display: flex;
         align-items: center;
         flex-direction: column;
     }
 
-    .section-{{ section.id }} .swiper-slide img {
+    .section-{{ section.id }} .cw-badges__item img {
         width: auto;
         height: 120px;
         display: block;
+    }
+
+    @keyframes cw-badges-marquee-{{ section.id }} {
+        from { transform: translate3d(0, 0, 0); }
+        to { transform: translate3d(-50%, 0, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .section-{{ section.id }} .cw-badges__track {
+            animation: none;
+        }
     }
 
     @media screen and (max-width: 750px) {
@@ -26,7 +59,7 @@
             padding-bottom: {{ section.settings.pad_bottom | divided_by: 2 }}px;
         }
 
-        .section-{{ section.id }} .swiper-slide img {
+        .section-{{ section.id }} .cw-badges__item img {
             height: 70px;
         }
     }
@@ -34,41 +67,29 @@
 
 <div class="section-{{ section.id }} page-width">
     <div class="cw-badges">
-        <div class="swiper-wrapper">
-            {% for block in section.blocks %}
-                <div class="swiper-slide">
-                    {%- assign badge_alt = block.settings.badge.alt | default: block.settings.label | default: 'Zyzven Naturals quality badge' -%}
-                    {%- if block.settings.badge != blank -%}{{ block.settings.badge | image_url: height: 240 | image_tag: heights: '140, 240', sizes: '(max-width: 749px) 90px, 150px', loading: 'lazy', alt: badge_alt }}{%- endif -%}
-                    <p>{{ block.settings.label }}</p>
+        <div class="cw-badges__track">
+            {%- for pass in (1..2) -%}
+                <div class="cw-badges__set"{% if pass == 2 %} aria-hidden="true"{% endif %}>
+                    {%- for block in section.blocks -%}
+                        <div class="cw-badges__item" {% if pass == 1 %}{{ block.shopify_attributes }}{% endif %}>
+                            {%- if block.settings.badge != blank -%}
+                                {%- liquid
+                                    if pass == 1
+                                        assign badge_alt = block.settings.badge.alt | default: block.settings.label | default: 'Zyzven Naturals quality badge'
+                                    else
+                                        assign badge_alt = ''
+                                    endif
+                                -%}
+                                {{ block.settings.badge | image_url: height: 240 | image_tag: sizes: '(max-width: 750px) 120px, 200px', loading: 'lazy', alt: badge_alt }}
+                            {%- endif -%}
+                            <p>{{ block.settings.label }}</p>
+                        </div>
+                    {%- endfor -%}
                 </div>
-            {% endfor %}
-            {% for block in section.blocks %}
-                <div class="swiper-slide">
-                    {%- if block.settings.badge != blank -%}{{ block.settings.badge | image_url: height: 240 | image_tag: heights: '140, 240', sizes: '(max-width: 749px) 90px, 150px', loading: 'lazy', alt: '' }}{%- endif -%}
-                    <p>{{ block.settings.label }}</p>
-                </div>
-            {% endfor %}
+            {%- endfor -%}
         </div>
     </div>
 </div>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        var badgesEl = document.querySelector('.section-{{ section.id }} .cw-badges');
-        window.znWhenNear(badgesEl, function () { window.znLoadSwiper().then(function (Swiper) {
-        new Swiper(badgesEl, {
-            slidesPerView: 'auto',
-            spaceBetween: 30,
-            loop: true,
-            autoplay: {
-                delay: 300,
-                disableOnInteraction: false,
-            },
-            speed: 1000,
-        });
-        }); });
-    });
-</script>
 
 {% schema %}
 {

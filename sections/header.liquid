@@ -429,7 +429,11 @@
     }
 
     setHeaderHeight() {
-      document.documentElement.style.setProperty('--header-height', `${this.header.offsetHeight}px`);
+      // Measure in a frame callback instead of during element upgrade, so reading
+      // offsetHeight does not force a synchronous layout while the page is parsing.
+      requestAnimationFrame(() => {
+        document.documentElement.style.setProperty('--header-height', `${this.header.offsetHeight}px`);
+      });
     }
 
     disconnectedCallback() {
