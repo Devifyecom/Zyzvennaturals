@@ -59,13 +59,14 @@ div#predictive-search-results {
   <search-form class="header__search-form">
 {%- endif -%}
 
-<form action="{{ routes.search_url }}" method="get" role="search" class="search header__search-inner">
+<form action="{{ routes.search_url }}" method="get" role="search" class="search header__search-inner" toolname="search_products" tooldescription="Search the Zyzven Naturals store for products (herbal teas, supplements, skincare) by keyword. Opens the search results page.">
   <div class="header__search-wrapper">
   <input
     class="header__search-input search__input"
     id="{{ input_id }}"
     type="search"
     name="q"
+    toolparamdescription="Search keywords, e.g. a product name, ingredient or health goal"
     value="{{ search.terms | escape }}"
     placeholder="{{ 'general.search.search' | t }}"
     {%- if settings.predictive_search_enabled -%}
@@ -104,6 +105,7 @@ div#predictive-search-results {
       id="{{ input_id }}"
       type="search"
       name="q"
+      toolparamdescription="Search keywords, e.g. a product name, ingredient or health goal"
       value="{{ search.terms | escape }}"
       placeholder="{{ 'general.search.search' | t }}"
       {%- if settings.predictive_search_enabled -%}

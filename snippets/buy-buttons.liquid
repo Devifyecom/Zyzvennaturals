@@ -36,12 +36,21 @@
         <span class="product-form__error-message"></span>
       </div>
 
+      {%- liquid
+        comment
+          WebMCP tool name must be unique on the page (quick-add can render several forms).
+        endcomment
+        assign atc_tool_name = 'add_to_cart_' | append: product.handle | replace: '-', '_'
+        assign atc_tool_description = 'Add ' | append: product.title | append: ' to the shopping cart. Choose a variant first if the product has options.'
+      -%}
       {%- form 'product',
         product,
         id: product_form_id,
         class: 'form',
         novalidate: 'novalidate',
-        data-type: 'add-to-cart-form'
+        data-type: 'add-to-cart-form',
+        toolname: atc_tool_name,
+        tooldescription: atc_tool_description
       -%}
         {%- liquid
           assign check_against_inventory = true
@@ -55,6 +64,7 @@
         <input
           type="hidden"
           name="id"
+          toolparamdescription="Numeric Shopify variant ID to add (defaults to the selected variant)"
           value="{{ product.selected_or_first_available_variant.id }}"
           {% if product.selected_or_first_available_variant.available == false
             or quantity_rule_soldout

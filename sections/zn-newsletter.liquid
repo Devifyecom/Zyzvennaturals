@@ -227,7 +227,7 @@
       <div class="zn-newsletter__text">{{ section.settings.text }}</div>
     {%- endif -%}
 
-    {%- form 'customer', id: zn_form_id, class: 'zn-newsletter__form' -%}
+    {%- form 'customer', id: zn_form_id, class: 'zn-newsletter__form', toolname: 'subscribe_newsletter', tooldescription: 'Subscribe an email address to the Zyzven Naturals newsletter (wellness tips, offers and product news). Ask the user before submitting.' -%}
       <input type="hidden" name="contact[tags]" value="{{ section.settings.customer_tag | default: 'newsletter' | escape }}">
       <div class="zn-newsletter__row">
         <label class="visually-hidden" for="ZnNewsletterEmail-{{ section.id }}">
@@ -238,6 +238,7 @@
           class="zn-newsletter__input"
           type="email"
           name="contact[email]"
+          toolparamdescription="The subscriber's email address"
           value="{{ form.email }}"
           placeholder="{{ section.settings.placeholder | escape }}"
           autocomplete="email"

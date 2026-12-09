@@ -144,7 +144,7 @@
     <div class="localization-wrapper">
       {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
         <localization-form class="small-hide medium-hide">
-          {%- form 'localization', id: 'AnnouncementCountryForm', class: 'localization-form' -%}
+          {%- form 'localization', id: 'AnnouncementCountryForm', class: 'localization-form', toolname: 'set_country_announcement', tooldescription: 'Change the shopping country, which sets the currency, prices and shipping market for the store.' -%}
             <div>
               <h2 class="visually-hidden" id="AnnouncementCountryLabel">{{ 'localization.country_label' | t }}</h2>
               {%- render 'country-localization', localPosition: 'AnnouncementCountry' -%}
@@ -155,7 +155,7 @@
 
       {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
         <localization-form class="small-hide medium-hide">
-          {%- form 'localization', id: 'AnnouncementLanguageForm', class: 'localization-form' -%}
+          {%- form 'localization', id: 'AnnouncementLanguageForm', class: 'localization-form', toolname: 'set_language_announcement', tooldescription: 'Change the store language.' -%}
             <div>
               <h2 class="visually-hidden" id="AnnouncementLanguageLabel">{{ 'localization.language_label' | t }}</h2>
               {%- render 'language-localization', localPosition: 'AnnouncementLanguage' -%}

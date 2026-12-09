@@ -156,7 +156,7 @@
         {% endif %}
 
         {%- if switch_on -%}
-            <form method="post" action="{{ routes.root_url }}localization" accept-charset="UTF-8" class="flags-row" id="LangCurrency-{{ section.id }}">
+            <form method="post" action="{{ routes.root_url }}localization" accept-charset="UTF-8" class="flags-row" id="LangCurrency-{{ section.id }}" toolname="choose_warehouse_country" tooldescription="Pick the country (US, UK, Sweden, Canada, EU, Jamaica) whose local warehouse, currency and prices to shop with.">
             <input type="hidden" name="form_type" value="localization">
             <input type="hidden" name="utf8" value="‚úì">
             <input type="hidden" name="return_to" value="{{ request.path }}">

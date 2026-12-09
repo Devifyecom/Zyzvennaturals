@@ -29,7 +29,7 @@
         assign contact_form_class = 'isolate scroll-trigger animate--slide-in'
       endif
     -%}
-    {%- form 'contact', id: 'ContactForm', class: contact_form_class -%}
+    {%- form 'contact', id: 'ContactForm', class: contact_form_class, toolname: 'contact_store', tooldescription: 'Send a message to Zyzven Naturals customer support (name, email, phone, message). Ask the user before submitting.' -%}
       {%- if form.posted_successfully? -%}
         <h2 class="form-status form-status-list form__message" tabindex="-1" autofocus>
           {{- 'icon-success.svg' | inline_asset_content -}}
@@ -71,6 +71,7 @@
             id="ContactForm-email"
             class="field__input"
             name="contact[email]"
+            toolparamdescription="The sender's email address"
             spellcheck="false"
             autocapitalize="off"
             value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"

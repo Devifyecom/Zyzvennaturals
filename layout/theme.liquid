@@ -571,6 +571,16 @@
     {%- if settings.cart_type == 'drawer' -%}
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
+
+    <script>
+      // WebMCP tools for AI agents: loaded only in browsers that support WebMCP.
+      if ('modelContext' in navigator) {
+        var webmcp = document.createElement('script');
+        webmcp.src = {{ 'webmcp.js' | asset_url | json }};
+        webmcp.defer = true;
+        document.body.appendChild(webmcp);
+      }
+    </script>
  
 
   </body>

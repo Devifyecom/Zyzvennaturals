@@ -170,7 +170,7 @@
               <div class="menu-drawer__localization header-localization">
                 {%- if localization.available_countries and localization.available_countries.size > 1 -%}
                   <localization-form>
-                    {%- form 'localization', id: 'HeaderCountryMobileForm', class: 'localization-form' -%}
+                    {%- form 'localization', id: 'HeaderCountryMobileForm', class: 'localization-form', toolname: 'set_country_currency', tooldescription: 'Change the shopping country, which sets the currency, prices and shipping market for the store.' -%}
                       <div>
                         <h2 class="visually-hidden" id="HeaderCountryMobileLabel">
                           {{ 'localization.country_label' | t }}
@@ -183,7 +183,7 @@
 
                 {%- if localization.available_languages and localization.available_languages.size > 1 -%}
                   <localization-form>
-                    {%- form 'localization', id: 'HeaderLanguageMobileForm', class: 'localization-form' -%}
+                    {%- form 'localization', id: 'HeaderLanguageMobileForm', class: 'localization-form', toolname: 'set_language', tooldescription: 'Change the store language.' -%}
                       <div>
                         <h2 class="visually-hidden" id="HeaderLanguageMobileLabel">
                           {{ 'localization.language_label' | t }}
