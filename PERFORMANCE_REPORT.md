@@ -154,9 +154,9 @@ Both button colours are theme-editor settings and remain editable. **Visible cha
 | Hero product image: `fetchpriority="high"` + preload | 94a35ca |
 | Announcement bar on phones starts rotating on first interaction (desktop and editor settings unchanged) | b33f57c |
 | Microsoft Clarity Brand Agents ("Shop with AI" chat) app embed switched off, approved by owner; Clarity analytics stays on | ede55a4 |
+| Convert Experiences app embed switched off, approved by owner (re-enable in App embeds before running an A/B test) | eeaacf7 |
 
 Owner actions outside the theme:
 - EcomSend "Subscribe & Save" popup: delay to 15–20 s, scroll or exit intent (main cause of mobile Speed Index).
 - Two GA4 properties (G-QYL8F3V434, G-BCEWXF0PQM) plus GT-MK9452Z and AW-18553163675 all load gtag.js; consolidating in Google & YouTube / Customer events cuts mobile blocking time.
-- Convert Experiences: switch off its app embed when no test is running (~0.8 s render-blocking).
 - Hoppy Currency: ask support to send analytics to the primary domain (CORS console error, Best Practices).
