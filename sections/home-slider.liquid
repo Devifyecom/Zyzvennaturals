@@ -193,11 +193,13 @@
                 Optional per-product USD display price. Display only: cart and checkout still
                 charge the real Shopify price, so leave blank unless intentionally overriding.
               {%- endcomment -%}
-              {%- if block.settings.usd_price != blank and cart.currency.iso_code == 'USD' -%}
-                {%- assign display_price = block.settings.usd_price | times: 100 | round -%}
-              {%- endif -%}
+              {%- assign usd_display = block.settings.usd_price | strip | remove: '$' | remove: 'USD' | strip -%}
               <div class="product-price">
-                <span>{{ display_price | money_with_currency }}</span>
+                {%- if usd_display != blank -%}
+                  <span>${{ usd_display }} USD</span>
+                {%- else -%}
+                  <span>{{ display_price | money_with_currency }}</span>
+                {%- endif -%}
               </div>
               {% comment %} {% if block.settings.description != blank %}
                 <span>{{ block.settings.description }}</span>
@@ -418,7 +420,7 @@
           "type": "text",
           "id": "usd_price",
           "label": "Display price (USD)",
-          "info": "Optional. Shown on the homepage card instead of the product price when the shopper is viewing in USD. Number only, e.g. 49.99. Display only – cart and checkout still use the real Shopify price."
+          "info": "Optional. Shown on the homepage card to every visitor as $… USD instead of the product price. Number only, e.g. 49.99. Display only – cart and checkout still use the real Shopify price."
         }
       ]
     },
