@@ -274,7 +274,7 @@
     if (!els.length) return;
     function fmt(v) {
       try {
-        return new Intl.NumberFormat('en', { style: 'currency', currency: active, currencyDisplay: 'narrowSymbol' }).format(v) + ' ' + active;
+        return new Intl.NumberFormat('en', { style: 'currency', currency: active, currencyDisplay: 'narrowSymbol' }).format(v).replace(/[\s\u00a0]+(?=\d)/, '') + ' ' + active;
       } catch (e) {
         return v.toFixed(2) + ' ' + active;
       }
