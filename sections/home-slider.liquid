@@ -196,7 +196,7 @@
               {%- assign usd_display = block.settings.usd_price | strip | remove: '$' | remove: 'USD' | strip -%}
               <div class="product-price">
                 {%- if usd_display != blank -%}
-                  <span>${{ usd_display }} USD</span>
+                  <span class="zn-usd-price" data-usd="{{ usd_display | escape }}">${{ usd_display }} USD</span>
                 {%- else -%}
                   <span>{{ display_price | money_with_currency }}</span>
                 {%- endif -%}
@@ -263,6 +263,38 @@
     </div>
   </div>
 </div>
+
+<script>
+  /* Best Sellers: cards with a "Display price (USD)" show $ by default and are
+     converted to the shopper's selected currency (Shopify Markets / currency selector). */
+  (function () {
+    var active = (window.Shopify && Shopify.currency && Shopify.currency.active) || 'USD';
+    if (active === 'USD') return;
+    var els = document.querySelectorAll('#shopify-section-{{ section.id }} .zn-usd-price');
+    if (!els.length) return;
+    function fmt(v) {
+      try {
+        return new Intl.NumberFormat('en', { style: 'currency', currency: active, currencyDisplay: 'narrowSymbol' }).format(v) + ' ' + active;
+      } catch (e) {
+        return v.toFixed(2) + ' ' + active;
+      }
+    }
+    function apply() {
+      var r = window.Currency && Currency.rates;
+      if (!r || !r[active] || !r.USD) return;
+      els.forEach(function (el) {
+        var usd = parseFloat(el.dataset.usd);
+        if (!isNaN(usd)) el.textContent = fmt((usd * r.USD) / r[active]);
+      });
+    }
+    if (window.Currency && Currency.rates) return apply();
+    var s = document.createElement('script');
+    s.src = 'https://cdn.shopify.com/s/javascripts/currencies.js';
+    s.async = true;
+    s.onload = apply;
+    document.head.appendChild(s);
+  })();
+</script>
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {
@@ -420,7 +452,7 @@
           "type": "text",
           "id": "usd_price",
           "label": "Display price (USD)",
-          "info": "Optional. Shown on the homepage card to every visitor as $… USD instead of the product price. Number only, e.g. 49.99. Display only – cart and checkout still use the real Shopify price."
+          "info": "Optional. Shown on the homepage card as $… USD instead of the product price, and converted automatically when the shopper picks another currency. Number only, e.g. 49.99. Display only – cart and checkout still use the real Shopify price."
         }
       ]
     },
