@@ -98,6 +98,16 @@
   }
 {%- endstyle -%}
 
+<style>
+  /* Question headings keep the accordion's look: the h3 only adds structure. */
+  #Faq-{{ section.id }} .mrb-faq-qh {
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+</style>
+
 <div id="Faq-{{ section.id }}" class="mrb-faq-section">
   <div class="mrb-faq-wrap{% if section.settings.image_position == 'left' %} mrb-faq-wrap--img-left{% endif %}">
     <div class="mrb-faq-col">
@@ -107,10 +117,12 @@
       <div class="mrb-faq-acc">
         {%- for block in section.blocks -%}
           <div class="mrb-faq-item{% if block.settings.open %} open{% endif %}" {{ block.shopify_attributes }}>
-            <button type="button" class="mrb-faq-q" aria-expanded="{% if block.settings.open %}true{% else %}false{% endif %}" aria-controls="faq-panel-{{ block.id }}">
-              <span>{{ block.settings.question }}</span>
-              <span class="mrb-faq-ic" aria-hidden="true"></span>
-            </button>
+            <h3 class="mrb-faq-qh">
+              <button type="button" class="mrb-faq-q" aria-expanded="{% if block.settings.open %}true{% else %}false{% endif %}" aria-controls="faq-panel-{{ block.id }}">
+                <span>{{ block.settings.question }}</span>
+                <span class="mrb-faq-ic" aria-hidden="true"></span>
+              </button>
+            </h3>
             <div class="mrb-faq-panel" id="faq-panel-{{ block.id }}">
               <div class="mrb-faq-answer">{{ block.settings.answer }}</div>
             </div>
@@ -162,6 +174,36 @@
   });
 })();
 </script>
+
+{%- liquid
+  assign faq_sep = ''
+  assign faq_count = 0
+  for block in section.blocks
+    if block.settings.question != blank and block.settings.answer != blank
+      assign faq_count = faq_count | plus: 1
+    endif
+  endfor
+-%}
+{%- if faq_count > 0 -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {%- for block in section.blocks -%}
+        {%- if block.settings.question != blank and block.settings.answer != blank -%}
+          {{ faq_sep }}{
+            "@type": "Question",
+            "name": {{ block.settings.question | strip_html | strip | json }},
+            "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | strip | json }} }
+          }
+          {%- assign faq_sep = ',' -%}
+        {%- endif -%}
+      {%- endfor -%}
+    ]
+  }
+</script>
+{%- endif -%}
 
 {% schema %}
 {
