@@ -1,0 +1,68 @@
+{%- comment -%}
+  Publication and modification dates for search engines and AI assistants.
+  Real Shopify dates are used where they exist (articles, products, collections,
+  pages). The homepage has no date in Shopify, so it uses the two dates set in
+  Theme settings > Brand authorship (SEO).
+  Outputs hidden meta tags and a WebPage JSON-LD block; nothing visible changes.
+{%- endcomment -%}
+{%- liquid
+  assign date_published = blank
+  assign date_modified = blank
+
+  case request.page_type
+    when 'index'
+      assign date_published = settings.seo_home_published
+      assign date_modified = settings.seo_home_modified
+    when 'article'
+      assign date_published = article.published_at
+      assign date_modified = article.updated_at | default: article.published_at
+    when 'product'
+      assign date_published = product.published_at | default: product.created_at
+      assign date_modified = product.updated_at | default: date_published
+    when 'collection'
+      assign date_published = collection.published_at
+      assign date_modified = collection.updated_at | default: collection.published_at
+    when 'page'
+      assign date_published = page.published_at
+      assign date_modified = page.updated_at | default: page.published_at
+    when 'blog'
+      assign date_published = blog.articles.first.published_at
+      assign date_modified = blog.articles.first.updated_at | default: date_published
+  endcase
+
+  assign iso = '%Y-%m-%dT%H:%M:%S%:z'
+  assign published_iso = blank
+  assign modified_iso = blank
+  if date_published != blank
+    assign published_iso = date_published | date: iso
+  endif
+  if date_modified != blank
+    assign modified_iso = date_modified | date: iso
+  endif
+  if modified_iso == blank
+    assign modified_iso = published_iso
+  endif
+
+  assign page_url = canonical_url | default: request.origin
+-%}
+{%- if published_iso != blank -%}
+  <meta property="article:published_time" content="{{ published_iso }}">
+  <meta property="article:modified_time" content="{{ modified_iso }}">
+  <meta property="og:updated_time" content="{{ modified_iso }}">
+  {%- unless request.page_type == 'article' -%}
+    {%- comment -%} Articles already get dates from Shopify's article structured data. {%- endcomment -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": {{ page_url | append: '#webpage' | json }},
+        "url": {{ page_url | json }},
+        "name": {{ page_title | default: shop.name | strip | json }},
+        "datePublished": {{ published_iso | json }},
+        "dateModified": {{ modified_iso | json }},
+        "isPartOf": { "@id": {{ request.origin | append: '/#website' | json }} },
+        "publisher": { "@id": {{ request.origin | append: '/#organization' | json }} }
+      }
+    </script>
+  {%- endunless -%}
+{%- endif -%}

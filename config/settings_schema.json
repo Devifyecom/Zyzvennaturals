@@ -1519,6 +1519,22 @@
         "id": "seo_author_url",
         "label": "Founders / about page",
         "info": "Linked as the site's author page."
+      },
+      {
+        "type": "header",
+        "content": "Homepage dates"
+      },
+      {
+        "type": "text",
+        "id": "seo_home_published",
+        "label": "Homepage first published",
+        "info": "Format YYYY-MM-DD. Products, collections, pages and blog posts use their real Shopify dates automatically."
+      },
+      {
+        "type": "text",
+        "id": "seo_home_modified",
+        "label": "Homepage last updated",
+        "info": "Format YYYY-MM-DD. Update this when you change the homepage content."
       }
     ]
   }

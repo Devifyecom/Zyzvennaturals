@@ -574,6 +574,7 @@
     {
       "@context": "http://schema.org",
       "@type": "WebSite",
+      "@id": {{ request.origin | append: '/#website' | json }},
       "name": {{ shop.name | strip | json }},
       "author": { "@id": {{ request.origin | append: '/#organization' | json }} },
       "publisher": { "@id": {{ request.origin | append: '/#organization' | json }} },
