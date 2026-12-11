@@ -22,7 +22,7 @@
 %}
 
 {%- liquid
-  assign meta_author = settings.seo_author_name | default: shop.name
+  assign meta_author = settings.seo_author_name | default: shop.name | strip
   if request.page_type == 'article' and article.author != blank
     assign meta_author = article.author
   endif

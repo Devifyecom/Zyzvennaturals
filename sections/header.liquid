@@ -517,7 +517,7 @@
     "@context": "http://schema.org",
     "@type": "Organization",
     "@id": {{ request.origin | append: '/#organization' | json }},
-    "name": {{ settings.seo_author_name | default: shop.name | json }},
+    "name": {{ settings.seo_author_name | default: shop.name | strip | json }},
     {%- liquid
       assign org_founder_page = settings.seo_author_url
       if org_founder_page != blank
@@ -574,7 +574,7 @@
     {
       "@context": "http://schema.org",
       "@type": "WebSite",
-      "name": {{ shop.name | json }},
+      "name": {{ shop.name | strip | json }},
       "author": { "@id": {{ request.origin | append: '/#organization' | json }} },
       "publisher": { "@id": {{ request.origin | append: '/#organization' | json }} },
       "potentialAction": {
