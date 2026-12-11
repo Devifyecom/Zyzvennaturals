@@ -206,6 +206,9 @@
                             tpl.innerHTML = html;
                             var picker = tpl.content.querySelector('localization-form');
                             if (!picker || !slot.isConnected) return;
+                            // The form was rendered for the section URL: send shoppers back to this page.
+                            var back = picker.querySelector('input[name="return_to"]');
+                            if (back) back.value = window.location.pathname + window.location.search;
                             slot.replaceWith(picker);
                             state = 'done';
                             if (openWhenReady) {
