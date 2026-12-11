@@ -516,7 +516,29 @@
   {
     "@context": "http://schema.org",
     "@type": "Organization",
-    "name": {{ shop.name | json }},
+    "@id": {{ request.origin | append: '/#organization' | json }},
+    "name": {{ settings.seo_author_name | default: shop.name | json }},
+    {%- liquid
+      assign org_founder_page = settings.seo_author_url
+      if org_founder_page != blank
+        unless org_founder_page contains '://'
+          assign org_founder_page = request.origin | append: org_founder_page
+        endunless
+      endif
+      assign org_founders = settings.seo_founders | split: ','
+      assign org_founder_sep = ''
+    -%}
+    {%- if settings.seo_founders != blank %}
+    "founder": [
+      {%- for founder_name in org_founders -%}
+        {%- assign founder_clean = founder_name | strip -%}
+        {%- if founder_clean != blank -%}
+          {{ org_founder_sep }}{ "@type": "Person", "name": {{ founder_clean | json }}{% if org_founder_page != blank %}, "url": {{ org_founder_page | json }}{% endif %} }
+          {%- assign org_founder_sep = ',' -%}
+        {%- endif -%}
+      {%- endfor -%}
+    ],
+    {%- endif %}
     {% if settings.logo %}
       "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
     {% endif %}
@@ -553,6 +575,8 @@
       "@context": "http://schema.org",
       "@type": "WebSite",
       "name": {{ shop.name | json }},
+      "author": { "@id": {{ request.origin | append: '/#organization' | json }} },
+      "publisher": { "@id": {{ request.origin | append: '/#organization' | json }} },
       "potentialAction": {
         "@type": "SearchAction",
         "target": {{ potential_action_target | json }},

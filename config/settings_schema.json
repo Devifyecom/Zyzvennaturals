@@ -1493,5 +1493,33 @@
         "default": "scheme-1"
       }
     ]
+  },
+  {
+    "name": "Brand authorship (SEO)",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Author and founder details for search engines and AI assistants. Used in hidden meta tags and structured data only; nothing visible on the page changes."
+      },
+      {
+        "type": "text",
+        "id": "seo_author_name",
+        "label": "Author / publisher name",
+        "info": "Leave blank to use the store name. Blog posts always use the post's own author."
+      },
+      {
+        "type": "text",
+        "id": "seo_founders",
+        "label": "Founders",
+        "info": "Comma-separated full names.",
+        "default": "Shawnafi Dynesen, Lawrence Anderson"
+      },
+      {
+        "type": "url",
+        "id": "seo_author_url",
+        "label": "Founders / about page",
+        "info": "Linked as the site's author page."
+      }
+    ]
   }
 ]

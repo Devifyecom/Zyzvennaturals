@@ -21,6 +21,25 @@
   endif
 %}
 
+{%- liquid
+  assign meta_author = settings.seo_author_name | default: shop.name
+  if request.page_type == 'article' and article.author != blank
+    assign meta_author = article.author
+  endif
+  assign author_page = settings.seo_author_url
+  if author_page != blank
+    unless author_page contains '://'
+      assign author_page = request.origin | append: author_page
+    endunless
+  endif
+-%}
+<meta name="author" content="{{ meta_author | escape }}">
+{%- if author_page != blank %}
+{% # theme-check-disable RemoteAsset %}
+<link rel="author" href="{{ author_page }}">
+{% # theme-check-enable RemoteAsset %}
+{%- endif %}
+
 <meta property="og:site_name" content="{{ shop.name }}">
 <meta property="og:url" content="{{ og_url }}">
 <meta property="og:title" content="{{ og_title | escape }}">
