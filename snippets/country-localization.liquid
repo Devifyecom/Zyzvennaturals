@@ -25,6 +25,8 @@
   endif
 %}
 
+{%- comment -%} One line per country: the page lists ~170 of them, so markup is kept compact; only the selected country carries the checkmark icon. {%- endcomment -%}
+{%- capture zn_check_icon -%}{{ 'icon-checkmark.svg' | inline_asset_content }}{%- endcapture -%}
 <div class="disclosure">
   <button
     type="button"
@@ -94,59 +96,13 @@
           aria-label="{{ 'localization.popular_countries_regions' | t }}"
         >
           {%- for country in popular_countries -%}
-            <li class="disclosure__item" tabindex="-1">
-              <a
-                class="link link--text disclosure__link caption-large focus-inset"
-                href="#"
-                {% if country.iso_code == localization.country.iso_code %}
-                  aria-current="true"
-                {% endif %}
-                data-value="{{ country.iso_code }}"
-                id="{{ country.name }}"
-              >
-                <span
-                  {% if country.iso_code != localization.country.iso_code %}
-                    class="visibility-hidden"
-                  {% endif %}
-                >
-                  {{- 'icon-checkmark.svg' | inline_asset_content -}}
-                </span>
-                <span class="country">{{- country.name }}</span>
-                <span class="localization-form__currency motion-reduce{% unless show_currencies %} hidden{% endunless %}">
-                  {{ country.currency.iso_code }}
-                  {{ country.currency.symbol -}}
-                </span>
-              </a>
-            </li>
+            <li class="disclosure__item" tabindex="-1"><a class="link link--text disclosure__link caption-large focus-inset" href="#"{% if country.iso_code == localization.country.iso_code %} aria-current="true"{% endif %} data-value="{{ country.iso_code }}" id="{{ country.name }}">{% if country.iso_code == localization.country.iso_code %}<span>{{ zn_check_icon }}</span>{% else %}<span class="visibility-hidden zn-check-space"></span>{% endif %}<span class="country">{{ country.name }}</span><span class="localization-form__currency motion-reduce{% unless show_currencies %} hidden{% endunless %}">{{ country.currency.iso_code }} {{ country.currency.symbol }}</span></a></li>
           {%- endfor -%}
         </ul>
       {% endif %}
       <ul role="list" class="list-unstyled countries">
         {%- for country in localization.available_countries -%}
-          <li class="disclosure__item" tabindex="-1">
-            <a
-              class="link link--text disclosure__link caption-large focus-inset"
-              href="#"
-              {% if country.iso_code == localization.country.iso_code %}
-                aria-current="true"
-              {% endif %}
-              data-value="{{ country.iso_code }}"
-              id="{{ country.name }}"
-            >
-              <span
-                {% if country.iso_code != localization.country.iso_code %}
-                  class="visibility-hidden"
-                {% endif %}
-              >
-                {{- 'icon-checkmark.svg' | inline_asset_content -}}
-              </span>
-              <span class="country">{{- country.name }}</span>
-              <span class="localization-form__currency motion-reduce{% unless show_currencies %} hidden{% endunless %}">
-                {{ country.currency.iso_code }}
-                {{ country.currency.symbol -}}
-              </span>
-            </a>
-          </li>
+          <li class="disclosure__item" tabindex="-1"><a class="link link--text disclosure__link caption-large focus-inset" href="#"{% if country.iso_code == localization.country.iso_code %} aria-current="true"{% endif %} data-value="{{ country.iso_code }}" id="{{ country.name }}">{% if country.iso_code == localization.country.iso_code %}<span>{{ zn_check_icon }}</span>{% else %}<span class="visibility-hidden zn-check-space"></span>{% endif %}<span class="country">{{ country.name }}</span><span class="localization-form__currency motion-reduce{% unless show_currencies %} hidden{% endunless %}">{{ country.currency.iso_code }} {{ country.currency.symbol }}</span></a></li>
         {%- endfor -%}
       </ul>
     </div>

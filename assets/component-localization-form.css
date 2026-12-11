@@ -449,3 +449,9 @@
 .language-selector .disclosure__list {
   min-width: 200px;
 }
+
+/* Country list: unselected rows keep the checkmark's space without the icon markup */
+.disclosure__link .zn-check-space {
+  display: inline-block;
+  width: 1.2rem;
+}
