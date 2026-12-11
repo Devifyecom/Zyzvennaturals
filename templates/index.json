@@ -386,7 +386,7 @@
         "faq_UNhCUX",
         "faq_AnJiFJ"
       ],
-      "disabled": true,
+      "disabled": false,
       "name": "FAQ + Image",
       "settings": {
         "heading": "Frequently asked questions",
