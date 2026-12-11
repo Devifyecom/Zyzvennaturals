@@ -304,6 +304,7 @@
         "heading": "Shop Our Best Sellers",
         "button_label": "Add to Cart",
         "sold_out_label": "Sold Out",
+        "hide_sold_out": true,
         "pad_top": 50,
         "pad_bottom": 50
       }

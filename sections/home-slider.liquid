@@ -163,6 +163,9 @@
     <div class="swiper-wrapper">
       {% for block in section.blocks %}
         {% if block.type == 'product' %}
+          {%- if section.settings.hide_sold_out and block.settings.product != blank and block.settings.product.available == false -%}
+            {%- continue -%}
+          {%- endif -%}
           <div class="swiper-slide">
             {%- liquid
               assign card_image = block.settings.image | default: block.settings.product.featured_image
@@ -401,6 +404,13 @@
       "id": "sold_out_label",
       "label": "Sold out label",
       "default": "Sold Out"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_sold_out",
+      "label": "Hide sold-out products",
+      "info": "Only show products a shopper can buy in their market. Sold-out cards reappear automatically when back in stock.",
+      "default": false
     },
     {
       "type": "range",

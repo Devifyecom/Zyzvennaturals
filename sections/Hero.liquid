@@ -71,10 +71,43 @@
     adds another slide. With no blocks the hero renders exactly as before.
   endcomment
   assign slide_blocks = section.blocks | where: 'type', 'slide'
+
+  comment
+    Campaign scheduling: a slide with "Show from" / "Hide after" dates only
+    appears inside that window, so expired promotions take themselves down.
+    Checked when the page is rendered and again in the browser (cached pages).
+  endcomment
+  assign now_stamp = 'now' | date: '%Y%m%d%H%M' | times: 1
+  assign active_slide_ids = ','
+  assign active_count = 0
+  for block in slide_blocks
+    assign slide_on = true
+    if block.settings.show_from != blank
+      assign from_stamp = block.settings.show_from | date: '%Y%m%d%H%M' | times: 1
+      if from_stamp > now_stamp
+        assign slide_on = false
+      endif
+    endif
+    if block.settings.hide_after != blank
+      assign hide_raw = block.settings.hide_after
+      unless hide_raw contains ':'
+        assign hide_raw = hide_raw | append: ' 23:59'
+      endunless
+      assign hide_stamp = hide_raw | date: '%Y%m%d%H%M' | times: 1
+      if hide_stamp < now_stamp
+        assign slide_on = false
+      endif
+    endif
+    if slide_on
+      assign active_slide_ids = active_slide_ids | append: block.id | append: ','
+      assign active_count = active_count | plus: 1
+    endif
+  endfor
+
   assign is_slider = false
-  if slide_blocks.size > 0
+  if active_count > 0
     assign is_slider = true
-    assign slide_total = slide_blocks.size | plus: 1
+    assign slide_total = active_count | plus: 1
   endif
 -%}
 
@@ -452,16 +485,31 @@
   {%- if is_slider -%}
     </div>
 
+    {%- assign slide_number = 1 -%}
     {%- for block in slide_blocks -%}
+      {%- assign slide_key = ',' | append: block.id | append: ',' -%}
+      {%- unless active_slide_ids contains slide_key -%}{%- continue -%}{%- endunless -%}
+      {%- assign slide_number = slide_number | plus: 1 -%}
       {%- assign b = block.settings -%}
+      {%- liquid
+        assign slide_end_epoch = ''
+        if b.hide_after != blank
+          assign slide_end_raw = b.hide_after
+          unless slide_end_raw contains ':'
+            assign slide_end_raw = slide_end_raw | append: ' 23:59'
+          endunless
+          assign slide_end_epoch = slide_end_raw | date: '%s'
+        endif
+      -%}
       <div
         class="zn-slide"
         role="group"
         aria-roledescription="slide"
-        aria-label="{{ forloop.index | plus: 1 }} / {{ slide_total }}"
+        aria-label="{{ slide_number }} / {{ slide_total }}"
         aria-hidden="true"
         inert
         data-block-id="{{ block.id }}"
+        {%- if slide_end_epoch != blank %} data-hide-after="{{ slide_end_epoch }}"{% endif %}
         {{ block.shopify_attributes }}
       >
         {%- if b.background_image != blank -%}
@@ -594,8 +642,19 @@
     if (!root) return;
     var slider = root.querySelector('.zn-slider');
     var track = slider.querySelector('.zn-track');
+    // A cached page may still contain a slide whose campaign has ended: drop it.
+    Array.prototype.slice.call(track.children).forEach(function (s) {
+      var end = parseInt(s.dataset.hideAfter, 10);
+      if (end && Date.now() > end * 1000 && !(window.Shopify && Shopify.designMode)) s.remove();
+    });
     var slides = Array.prototype.slice.call(track.children);
     var dots = Array.prototype.slice.call(slider.querySelectorAll('.zn-dot'));
+    dots.slice(slides.length).forEach(function (d) { d.remove(); });
+    dots = dots.slice(0, slides.length);
+    if (slides.length < 2) {
+      slider.querySelectorAll('.zn-arrow, .zn-dots').forEach(function (el) { el.remove(); });
+      return;
+    }
     var prev = slider.querySelector('.zn-arrow--prev');
     var next = slider.querySelector('.zn-arrow--next');
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -738,6 +797,10 @@
       "name": "Slide",
       "limit": 9,
       "settings": [
+        { "type": "header", "content": "Schedule (optional)" },
+        { "type": "text", "id": "show_from", "label": "Show from", "info": "YYYY-MM-DD or YYYY-MM-DD HH:MM (store time). Leave blank to show immediately." },
+        { "type": "text", "id": "hide_after", "label": "Hide after", "info": "YYYY-MM-DD (hides at the end of that day) or YYYY-MM-DD HH:MM. Leave blank to keep showing." },
+
         { "type": "header", "content": "Headline" },
         { "type": "text", "id": "heading_line_1", "label": "Line 1 (bold)", "default": "Support Metabolism." },
         { "type": "text", "id": "heading_line_2", "label": "Line 2 (bold)", "default": "Rebalance Hormones." },
