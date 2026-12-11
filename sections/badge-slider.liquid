@@ -36,6 +36,10 @@
         flex-direction: column;
     }
 
+    .section-{{ section.id }} .cw-badges__label {
+        margin: 1em 0;
+    }
+
     .section-{{ section.id }} .cw-badges__item img {
         width: auto;
         height: 120px;
@@ -82,7 +86,7 @@
                                 -%}
                                 {{ block.settings.badge | image_url: height: 240 | image_tag: sizes: '(max-width: 750px) 120px, 200px', loading: 'lazy', alt: badge_alt }}
                             {%- endif -%}
-                            <p>{{ block.settings.label }}</p>
+                            <div class="cw-badges__label">{{ block.settings.label }}</div>
                         </div>
                     {%- endfor -%}
                 </div>

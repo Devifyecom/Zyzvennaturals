@@ -73,7 +73,7 @@
       text-align: center;
   }
 
-  .section-{{ section.id }} .product-info p {
+  .section-{{ section.id }} .product-info .zn-card-title {
       margin: 0;
       line-height: 31px;
       font-size: 18px;
@@ -135,7 +135,7 @@
       color: inherit;
   }
 
-  .section-{{ section.id }} .collection-info p {
+  .section-{{ section.id }} .collection-info .zn-collection-name {
       margin: 0;
       line-height: 41px;
       font-size: 14px;
@@ -149,7 +149,7 @@
           line-height: 30px;
       }
 
-      .section-{{ section.id }} .collection-info p {
+      .section-{{ section.id }} .collection-info .zn-collection-name {
          font-size: 14px;
          line-height: 35px;
          letter-spacing: 0;
@@ -185,7 +185,7 @@
               {% comment %} {% if block.settings.title != blank %}
                 <p>{{ block.settings.title }}</p>
               {% else %} {% endcomment %}
-                <p>{{ block.settings.product.title }}</p>
+                <div class="zn-card-title">{{ block.settings.product.title }}</div>
               {% comment %} {% endif %} {% endcomment %}
               {%- assign atc_variant = block.settings.product.selected_or_first_available_variant -%}
               {%- assign display_price = atc_variant.price | default: block.settings.product.price -%}
@@ -243,7 +243,7 @@
               }}
             {%- endif -%}
             <div class="collection-info">
-              <p>{{ block.settings.title }}</p>
+              <div class="zn-collection-name">{{ block.settings.title }}</div>
             </div>
           </div>
         {% endif %}
