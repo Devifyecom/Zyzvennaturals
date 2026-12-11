@@ -1116,8 +1116,12 @@ display:none;
   font-size: 16px;
   font-family: poppins;
 }
-.top-bar-left p {
+.top-bar-left p,
+.top-bar-left .top-bar-tagline {
   max-width: 400px;
+}
+.top-bar-left .top-bar-tagline {
+  margin: 1em 0;
 }
 .top-bar-right {
   display: flex;
