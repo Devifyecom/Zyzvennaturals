@@ -169,16 +169,66 @@
             {%- if localization.available_countries or localization.available_languages -%}
               <div class="menu-drawer__localization header-localization">
                 {%- if localization.available_countries and localization.available_countries.size > 1 -%}
-                  <localization-form>
-                    {%- form 'localization', id: 'HeaderCountryMobileForm', class: 'localization-form', toolname: 'set_country_currency', tooldescription: 'Change the shopping country, which sets the currency, prices and shipping market for the store.' -%}
+                  {%- comment -%}
+                    The full country list (~170 rows) loads after the page from
+                    sections/zn-country-picker.liquid. Until then this slot shows the
+                    same closed picker button, so nothing looks different.
+                  {%- endcomment -%}
+                  <div class="zn-country-slot" data-zn-country-slot>
+                    <div class="localization-form">
                       <div>
-                        <h2 class="visually-hidden" id="HeaderCountryMobileLabel">
-                          {{ 'localization.country_label' | t }}
-                        </h2>
-                        {%- render 'country-localization', localPosition: 'HeaderCountryMobile' -%}
+                        <div class="disclosure">
+                          <button type="button" class="disclosure__button localization-form__select localization-selector link link--text caption-large" aria-expanded="false" aria-label="{{ 'localization.country_label' | t }}">
+                            <span>
+                              {{- localization.country.name }} |
+                              {{ localization.country.currency.iso_code }}
+                              {{ localization.country.currency.symbol -}}
+                            </span>
+                            {{ 'icon-caret.svg' | inline_asset_content }}
+                          </button>
+                        </div>
                       </div>
-                    {%- endform -%}
-                  </localization-form>
+                    </div>
+                  </div>
+                  <script>
+                    (function () {
+                      var slot = document.querySelector('[data-zn-country-slot]');
+                      if (!slot) return;
+                      var state = 'idle';
+                      var openWhenReady = false;
+                      function load() {
+                        if (state !== 'idle') return;
+                        state = 'loading';
+                        fetch(window.location.pathname + '?section_id=zn-country-picker', { credentials: 'same-origin' })
+                          .then(function (r) { return r.ok ? r.text() : Promise.reject(r.status); })
+                          .then(function (html) {
+                            var tpl = document.createElement('template');
+                            tpl.innerHTML = html;
+                            var picker = tpl.content.querySelector('localization-form');
+                            if (!picker || !slot.isConnected) return;
+                            slot.replaceWith(picker);
+                            state = 'done';
+                            if (openWhenReady) {
+                              var btn = picker.querySelector('button.localization-form__select');
+                              if (btn) btn.click();
+                            }
+                          })
+                          .catch(function () { state = 'idle'; });
+                      }
+                      slot.querySelector('button').addEventListener('click', function () {
+                        openWhenReady = true;
+                        load();
+                      });
+                      var drawer = slot.closest('details');
+                      if (drawer) drawer.addEventListener('toggle', load, { once: true });
+                      function whenIdle() {
+                        if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 4000 });
+                        else setTimeout(load, 2000);
+                      }
+                      if (document.readyState === 'complete') whenIdle();
+                      else window.addEventListener('load', whenIdle, { once: true });
+                    })();
+                  </script>
                 {% endif %}
 
                 {%- if localization.available_languages and localization.available_languages.size > 1 -%}

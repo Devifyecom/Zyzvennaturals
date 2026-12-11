@@ -1,0 +1,27 @@
+{%- comment -%}
+  Mobile menu country picker, loaded after the page has rendered.
+  The picker lists every available country (~170). Fetching it with the Section
+  Rendering API (/current-path?section_id=zn-country-picker) keeps that markup
+  out of the initial HTML, so the page's real content sits early in the
+  document for search engines and AI crawlers. Markup matches the picker that
+  used to be inline in snippets/header-drawer.liquid.
+{%- endcomment -%}
+{%- if localization.available_countries and localization.available_countries.size > 1 -%}
+  <localization-form>
+    {%- form 'localization', id: 'HeaderCountryMobileForm', class: 'localization-form', toolname: 'set_country_currency', tooldescription: 'Change the shopping country, which sets the currency, prices and shipping market for the store.' -%}
+      <div>
+        <h2 class="visually-hidden" id="HeaderCountryMobileLabel">
+          {{ 'localization.country_label' | t }}
+        </h2>
+        {%- render 'country-localization', localPosition: 'HeaderCountryMobile' -%}
+      </div>
+    {%- endform -%}
+  </localization-form>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Mobile country picker",
+  "settings": []
+}
+{% endschema %}
