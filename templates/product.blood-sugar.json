@@ -1131,6 +1131,282 @@
         "card_color": "#ffffff",
         "background_color": "#ffffff"
       }
+    },
+    "product_specification": {
+      "type": "product-specification",
+      "blocks": {
+        "ingredient_1": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Organic Ginger Powder",
+            "botanical": "Zingiber officinale",
+            "origin": "India / Indonesia"
+          }
+        },
+        "ingredient_2": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Organic Amla Powder",
+            "botanical": "Phyllanthus emblica",
+            "origin": "India"
+          }
+        },
+        "ingredient_3": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Organic Ceylon Cinnamon Powder",
+            "botanical": "Cinnamomum verum",
+            "origin": "Sri Lanka"
+          }
+        },
+        "ingredient_4": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Organic Fenugreek Seed Powder",
+            "botanical": "Trigonella foenum-graecum",
+            "origin": "India / Egypt"
+          }
+        },
+        "ingredient_5": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Organic Lemon Peel Powder",
+            "botanical": "Citrus limon",
+            "origin": "Chile / Ghana / Paraguay"
+          }
+        },
+        "ingredient_6": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Organic Neem Powder",
+            "botanical": "Azadirachta indica",
+            "origin": "India"
+          }
+        },
+        "ingredient_7": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Organic Nettle Leaf Powder",
+            "botanical": "Urtica dioica",
+            "origin": "Poland"
+          }
+        },
+        "ingredient_8": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Organic Ashwagandha Powder",
+            "botanical": "Withania somnifera",
+            "origin": "India"
+          }
+        },
+        "ingredient_9": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Organic Moringa Powder",
+            "botanical": "Moringa oleifera",
+            "origin": "India"
+          }
+        },
+        "ingredient_10": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Organic Tulsi (Holy Basil) Powder",
+            "botanical": "Ocimum tenuiflorum",
+            "origin": "India"
+          }
+        },
+        "spec_1": {
+          "type": "spec",
+          "settings": {
+            "group": "fact",
+            "label": "Pack size",
+            "value": "60 capsules"
+          }
+        },
+        "spec_2": {
+          "type": "spec",
+          "settings": {
+            "group": "fact",
+            "label": "Capsule",
+            "value": "Size 0 clear HPMC"
+          }
+        },
+        "spec_3": {
+          "type": "spec",
+          "settings": {
+            "group": "fact",
+            "label": "Shelf life",
+            "value": "24 months"
+          }
+        },
+        "spec_4": {
+          "type": "spec",
+          "settings": {
+            "group": "fact",
+            "label": "Suitable for",
+            "value": "Vegetarians and vegans"
+          }
+        },
+        "spec_5": {
+          "type": "spec",
+          "settings": {
+            "group": "physical",
+            "label": "Appearance",
+            "value": "100% pulverised powder"
+          }
+        },
+        "spec_6": {
+          "type": "spec",
+          "settings": {
+            "group": "physical",
+            "label": "Texture",
+            "value": "Fine powder"
+          }
+        },
+        "spec_7": {
+          "type": "spec",
+          "settings": {
+            "group": "physical",
+            "label": "Colour",
+            "value": "Medium to dark earthy brown with a slight olive-green undertone. May vary with the origin of the ingredients."
+          }
+        },
+        "spec_8": {
+          "type": "spec",
+          "settings": {
+            "group": "physical",
+            "label": "Odour",
+            "value": "Characteristic of the ingredients"
+          }
+        },
+        "spec_9": {
+          "type": "spec",
+          "settings": {
+            "group": "physical",
+            "label": "Taste",
+            "value": "Characteristic of the ingredients"
+          }
+        },
+        "spec_10": {
+          "type": "spec",
+          "settings": {
+            "group": "safety",
+            "label": "Lead (Pb)",
+            "value": "≤ 3.00 ppm"
+          }
+        },
+        "spec_11": {
+          "type": "spec",
+          "settings": {
+            "group": "safety",
+            "label": "Cadmium (Cd)",
+            "value": "≤ 1.00 ppm"
+          }
+        },
+        "spec_12": {
+          "type": "spec",
+          "settings": {
+            "group": "quality",
+            "label": "GMO",
+            "value": "GMO free. Conforms with EU Regulations (EC) No 1829/2003 and 1830/2003."
+          }
+        },
+        "spec_13": {
+          "type": "spec",
+          "settings": {
+            "group": "quality",
+            "label": "Irradiation",
+            "value": "Non-irradiated"
+          }
+        },
+        "spec_14": {
+          "type": "spec",
+          "settings": {
+            "group": "quality",
+            "label": "Allergens",
+            "value": "No allergens declared. Allergen handling procedures are in place to reduce the likelihood of cross-contamination."
+          }
+        },
+        "spec_15": {
+          "type": "spec",
+          "settings": {
+            "group": "quality",
+            "label": "Supplier audit",
+            "value": "HACCP and GMP, per Codex General Principles of Food Hygiene (CXC 1-1969)"
+          }
+        },
+        "spec_16": {
+          "type": "spec",
+          "settings": {
+            "group": "storage",
+            "label": "Storage",
+            "value": "Store in a cool, dry area. Avoid extended exposure to direct sunlight."
+          }
+        },
+        "spec_17": {
+          "type": "spec",
+          "settings": {
+            "group": "storage",
+            "label": "Shelf life",
+            "value": "24 months under recommended storage conditions"
+          }
+        },
+        "spec_18": {
+          "type": "spec",
+          "settings": {
+            "group": "storage",
+            "label": "Traceability",
+            "value": "Production batch ID"
+          }
+        }
+      },
+      "block_order": [
+        "ingredient_1",
+        "ingredient_2",
+        "ingredient_3",
+        "ingredient_4",
+        "ingredient_5",
+        "ingredient_6",
+        "ingredient_7",
+        "ingredient_8",
+        "ingredient_9",
+        "ingredient_10",
+        "spec_1",
+        "spec_2",
+        "spec_3",
+        "spec_4",
+        "spec_5",
+        "spec_6",
+        "spec_7",
+        "spec_8",
+        "spec_9",
+        "spec_10",
+        "spec_11",
+        "spec_12",
+        "spec_13",
+        "spec_14",
+        "spec_15",
+        "spec_16",
+        "spec_17",
+        "spec_18"
+      ],
+      "name": "Product specification",
+      "settings": {
+        "eyebrow": "Full transparency",
+        "heading": "Product specification",
+        "lead": "What goes into Blood Sugar Support Capsules, where it comes from and the standards it is made to. Ingredients are listed in descending order by weight.",
+        "ingredients_title": "Ingredients",
+        "physical_title": "Physical and sensory",
+        "safety_title": "Heavy metal limits",
+        "quality_title": "Quality and dietary",
+        "storage_title": "Storage and traceability",
+        "note": "Specification values are reference values based on supplier information. Natural variation in appearance, composition, colour, flavour and odour can occur because the ingredients are of natural origin.",
+        "accent_color": "#358440",
+        "tint_color": "#fffbf4",
+        "background_color": "#ffffff",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
     }
   },
   "order": [
@@ -1147,6 +1423,7 @@
     "custom_liquid_NrNWWX",
     "ingredient_carousel_79HE9h",
     "how_it_works_CzV4dj",
+    "product_specification",
     "pdp_section_M7d6YD",
     "related-products",
     "1782873990e608c78c",
