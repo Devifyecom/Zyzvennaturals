@@ -384,6 +384,516 @@
         "pad_bottom": 40
       }
     },
+    "product_spec_certification": {
+      "type": "product-spec-certification",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "label": "Format",
+            "value": "80 g loose-leaf tea"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "label": "Made and packed",
+            "value": "UK"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "label": "Shelf life",
+            "value": "18 months"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "label": "Specification",
+            "value": "Ver. 1, Rev. 0 (26 March 2026)"
+          }
+        },
+        "ingredient_1": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Organic Raspberry Leaf",
+            "botanical": "Rubus idaeus"
+          }
+        },
+        "ingredient_2": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Organic Shatavari Root",
+            "botanical": "Asparagus racemosus"
+          }
+        },
+        "ingredient_3": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Organic Nettle Leaf",
+            "botanical": "Urtica dioica"
+          }
+        },
+        "ingredient_4": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Chaste Tree Berry",
+            "botanical": "Vitex agnus-castus"
+          }
+        },
+        "ingredient_5": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Red Clover Flowers (cut)",
+            "botanical": "Trifolium pratense"
+          }
+        },
+        "ingredient_6": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Organic Dandelion Leaf",
+            "botanical": "Taraxacum officinale"
+          }
+        },
+        "ingredient_7": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Organic Lemon Balm Leaf",
+            "botanical": "Melissa officinalis"
+          }
+        },
+        "ingredient_8": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Ashwagandha Root (cut)",
+            "botanical": "Withania somnifera"
+          }
+        },
+        "ingredient_9": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Spearmint Leaf",
+            "botanical": "Mentha spicata"
+          }
+        },
+        "ingredient_10": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Organic Ceylon Cinnamon Bark",
+            "botanical": "Cinnamomum verum"
+          }
+        },
+        "ingredient_11": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Organic Fenugreek Seed",
+            "botanical": "Trigonella foenum-graecum"
+          }
+        },
+        "ingredient_12": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Organic Liquorice Root (cut)",
+            "botanical": "Liquiritiae radix"
+          }
+        },
+        "spec_1": {
+          "type": "spec",
+          "settings": {
+            "group": "physical",
+            "label": "Appearance",
+            "value": "Blend of mixed cut leaves, roots, seeds and bark pieces"
+          }
+        },
+        "spec_2": {
+          "type": "spec",
+          "settings": {
+            "group": "physical",
+            "label": "Colour",
+            "value": "As per characteristic of the ingredients"
+          }
+        },
+        "spec_3": {
+          "type": "spec",
+          "settings": {
+            "group": "physical",
+            "label": "Aroma",
+            "value": "As per characteristic of the ingredients: herbal, earthy"
+          }
+        },
+        "spec_4": {
+          "type": "spec",
+          "settings": {
+            "group": "physical",
+            "label": "Taste",
+            "value": "As per characteristic of the ingredients: herbal, earthy"
+          }
+        },
+        "spec_5": {
+          "type": "spec",
+          "settings": {
+            "group": "metals",
+            "label": "Lead (Pb)",
+            "value": "≤ 3.00 ppm"
+          }
+        },
+        "spec_6": {
+          "type": "spec",
+          "settings": {
+            "group": "metals",
+            "label": "Cadmium (Cd)",
+            "value": "≤ 1.00 ppm"
+          }
+        },
+        "spec_7": {
+          "type": "spec",
+          "settings": {
+            "group": "metals",
+            "label": "Mercury (Hg)",
+            "value": "≤ 0.10 ppm"
+          }
+        },
+        "spec_8": {
+          "type": "spec",
+          "settings": {
+            "group": "metals",
+            "label": "Arsenic (As)",
+            "value": "≤ 3.00 ppm"
+          }
+        },
+        "spec_9": {
+          "type": "spec",
+          "settings": {
+            "group": "micro",
+            "label": "Total plate count",
+            "value": "< 5 × 10⁷ cfu/g"
+          }
+        },
+        "spec_10": {
+          "type": "spec",
+          "settings": {
+            "group": "micro",
+            "label": "Yeast and mould",
+            "value": "< 5 × 10⁵ cfu/g"
+          }
+        },
+        "spec_11": {
+          "type": "spec",
+          "settings": {
+            "group": "micro",
+            "label": "E. coli",
+            "value": "< 10³ cfu/g"
+          }
+        },
+        "spec_12": {
+          "type": "spec",
+          "settings": {
+            "group": "micro",
+            "label": "Salmonella",
+            "value": "Negative in 25 g"
+          }
+        },
+        "spec_13": {
+          "type": "spec",
+          "settings": {
+            "group": "declarations",
+            "label": "Pesticides",
+            "value": "Complies with Regulation (EC) No 396/2005 on maximum residue levels of pesticides and conforms to European Union and UK regulations and consecutive amendments."
+          }
+        },
+        "spec_14": {
+          "type": "spec",
+          "settings": {
+            "group": "declarations",
+            "label": "GMO",
+            "value": "GMO free. Conforms with EU Regulations (EC) No 1829/2003 and 1830/2003."
+          }
+        },
+        "spec_15": {
+          "type": "spec",
+          "settings": {
+            "group": "declarations",
+            "label": "Irradiation",
+            "value": "Non-irradiated. Does not contain any hazardous ingredients."
+          }
+        },
+        "spec_16": {
+          "type": "spec",
+          "settings": {
+            "group": "declarations",
+            "label": "Basis",
+            "value": "Based on information provided by the supplier of the ingredients."
+          }
+        },
+        "spec_17": {
+          "type": "spec",
+          "settings": {
+            "group": "storage",
+            "label": "Storage",
+            "value": "Store in a cool, dry place. Avoid extended exposure to direct sunlight and moisture."
+          }
+        },
+        "spec_18": {
+          "type": "spec",
+          "settings": {
+            "group": "storage",
+            "label": "Shelf life",
+            "value": "18 months under recommended storage conditions"
+          }
+        },
+        "spec_19": {
+          "type": "spec",
+          "settings": {
+            "group": "storage",
+            "label": "Traceability",
+            "value": "Production batch ID"
+          }
+        },
+        "spec_20": {
+          "type": "spec",
+          "settings": {
+            "group": "storage",
+            "label": "Made and packed",
+            "value": "UK"
+          }
+        },
+        "allergen_1": {
+          "type": "allergen",
+          "settings": {
+            "text": "Cereals containing gluten (wheat, rye, barley, oats, spelt, kamut and their hybrid strains)"
+          }
+        },
+        "allergen_2": {
+          "type": "allergen",
+          "settings": {
+            "text": "Nuts"
+          }
+        },
+        "allergen_3": {
+          "type": "allergen",
+          "settings": {
+            "text": "Peanuts"
+          }
+        },
+        "allergen_4": {
+          "type": "allergen",
+          "settings": {
+            "text": "Sesame seeds"
+          }
+        },
+        "allergen_5": {
+          "type": "allergen",
+          "settings": {
+            "text": "Soyabeans"
+          }
+        },
+        "allergen_6": {
+          "type": "allergen",
+          "settings": {
+            "text": "Celery"
+          }
+        },
+        "allergen_7": {
+          "type": "allergen",
+          "settings": {
+            "text": "Mustard"
+          }
+        },
+        "allergen_8": {
+          "type": "allergen",
+          "settings": {
+            "text": "Milk and milk products"
+          }
+        },
+        "allergen_9": {
+          "type": "allergen",
+          "settings": {
+            "text": "Sulphur dioxide (below 10 ppm)"
+          }
+        },
+        "result_1": {
+          "type": "result",
+          "settings": {
+            "group": "organoleptic",
+            "parameter": "Appearance",
+            "specification": "Mixed cut leaves, roots, seeds and bark pieces",
+            "result": "Conforms"
+          }
+        },
+        "result_2": {
+          "type": "result",
+          "settings": {
+            "group": "organoleptic",
+            "parameter": "Colour",
+            "specification": "As per characteristic of the ingredients",
+            "result": "Conforms"
+          }
+        },
+        "result_3": {
+          "type": "result",
+          "settings": {
+            "group": "organoleptic",
+            "parameter": "Odour / aroma",
+            "specification": "As per characteristic of the ingredients",
+            "result": "Conforms"
+          }
+        },
+        "result_4": {
+          "type": "result",
+          "settings": {
+            "group": "organoleptic",
+            "parameter": "Taste / flavour",
+            "specification": "As per characteristic of the ingredients",
+            "result": "Conforms"
+          }
+        },
+        "result_5": {
+          "type": "result",
+          "settings": {
+            "group": "micro",
+            "parameter": "Total plate count",
+            "specification": "< 5 × 10⁷ cfu/g",
+            "result": "Conforms"
+          }
+        },
+        "result_6": {
+          "type": "result",
+          "settings": {
+            "group": "micro",
+            "parameter": "Yeast and mould",
+            "specification": "< 5 × 10⁵ cfu/g",
+            "result": "Conforms"
+          }
+        },
+        "result_7": {
+          "type": "result",
+          "settings": {
+            "group": "micro",
+            "parameter": "Escherichia coli",
+            "specification": "< 10³ cfu/g",
+            "result": "Conforms"
+          }
+        },
+        "result_8": {
+          "type": "result",
+          "settings": {
+            "group": "micro",
+            "parameter": "Salmonella",
+            "specification": "Negative in 25 g",
+            "result": "Conforms"
+          }
+        },
+        "result_9": {
+          "type": "result",
+          "settings": {
+            "group": "other",
+            "parameter": "Pesticides",
+            "specification": "Complies with Regulation (EC) No 396/2005 on maximum residue levels of pesticides and conforms to European Union and UK regulations and consecutive amendments.",
+            "result": ""
+          }
+        },
+        "result_10": {
+          "type": "result",
+          "settings": {
+            "group": "other",
+            "parameter": "Heavy metals",
+            "specification": "In accordance with Commission Regulation (EU) No 2023/915.",
+            "result": ""
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4",
+        "ingredient_1",
+        "ingredient_2",
+        "ingredient_3",
+        "ingredient_4",
+        "ingredient_5",
+        "ingredient_6",
+        "ingredient_7",
+        "ingredient_8",
+        "ingredient_9",
+        "ingredient_10",
+        "ingredient_11",
+        "ingredient_12",
+        "spec_1",
+        "spec_2",
+        "spec_3",
+        "spec_4",
+        "spec_5",
+        "spec_6",
+        "spec_7",
+        "spec_8",
+        "spec_9",
+        "spec_10",
+        "spec_11",
+        "spec_12",
+        "spec_13",
+        "spec_14",
+        "spec_15",
+        "spec_16",
+        "spec_17",
+        "spec_18",
+        "spec_19",
+        "spec_20",
+        "allergen_1",
+        "allergen_2",
+        "allergen_3",
+        "allergen_4",
+        "allergen_5",
+        "allergen_6",
+        "allergen_7",
+        "allergen_8",
+        "allergen_9",
+        "result_1",
+        "result_2",
+        "result_3",
+        "result_4",
+        "result_5",
+        "result_6",
+        "result_7",
+        "result_8",
+        "result_9",
+        "result_10"
+      ],
+      "settings": {
+        "eyebrow": "Full transparency",
+        "heading": "Product specification and certificate",
+        "lead": "Freja Balance is an 80 g loose-leaf herbal tea, manufactured and packed in the UK. Here is what is in it, the limits it is made to, and the manufacturer's certificate for the current batch.",
+        "ingredients_title": "Ingredients",
+        "physical_title": "Appearance, aroma and taste",
+        "metals_title": "Heavy metal limits",
+        "micro_title": "Microbiological limits",
+        "micro_note": "Microbiological limits are based on EU pharmacopoeia standards for herbal infusions, Category A.",
+        "declarations_title": "Declarations",
+        "allergens_title": "Allergen information",
+        "allergens_intro": "Allergens are handled by approved suppliers, with handling procedures, policy and risk assessment in place to reduce the likelihood of cross-contamination. The supplier cannot guarantee the product is free of traces of:",
+        "storage_title": "Storage and shelf life",
+        "cert_title": "Certificate of Conformance",
+        "cert_meta": "Batch | 26047G\nBest before | August 2027\nDated | 26 March 2026\nSigned by | Quality Manager, on behalf of the manufacturer",
+        "cert_statement": "The manufacturer certifies that, to the best of their knowledge, this batch of Freja Balance complies with and meets all current relevant UK legal food requirements, and that the ingredients used conform to the established product specification.",
+        "organoleptic_title": "Organoleptic analysis",
+        "cert_micro_title": "Microbiological analysis",
+        "other_title": "Other contaminants",
+        "spec_pdf_url": "",
+        "spec_pdf_asset": "freja-balance-product-specification-redacted.pdf",
+        "spec_pdf_label": "View Product Specification (PDF)",
+        "coc_pdf_url": "",
+        "coc_pdf_asset": "freja-balance-certificate-of-conformance-redacted.pdf",
+        "coc_pdf_label": "View Certificate of Conformance (PDF)",
+        "note": "Manufacturer details have been redacted for commercial confidentiality. Specification values are reference values based on supplier information. Natural variation in appearance, composition, colour, flavour and aroma can occur because the ingredients are of natural origin.",
+        "accent_color": "#358440",
+        "tint_color": "#fffbf4",
+        "background_color": "#ffffff",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
     "image_banner_LJPezc": {
       "type": "image-banner",
       "name": "t:sections.image-banner.presets.name",
@@ -1127,522 +1637,13 @@
         "card_color": "#ffffff",
         "background_color": "#ffffff"
       }
-    },
-    "product_spec_certification": {
-      "type": "product-spec-certification",
-      "blocks": {
-        "fact_1": {
-          "type": "fact",
-          "settings": {
-            "label": "Format",
-            "value": "80 g loose-leaf tea"
-          }
-        },
-        "fact_2": {
-          "type": "fact",
-          "settings": {
-            "label": "Made and packed",
-            "value": "UK"
-          }
-        },
-        "fact_3": {
-          "type": "fact",
-          "settings": {
-            "label": "Shelf life",
-            "value": "18 months"
-          }
-        },
-        "fact_4": {
-          "type": "fact",
-          "settings": {
-            "label": "Specification",
-            "value": "Ver. 1, Rev. 0 (26 March 2026)"
-          }
-        },
-        "ingredient_1": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Organic Raspberry Leaf",
-            "botanical": "Rubus idaeus"
-          }
-        },
-        "ingredient_2": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Organic Shatavari Root",
-            "botanical": "Asparagus racemosus"
-          }
-        },
-        "ingredient_3": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Organic Nettle Leaf",
-            "botanical": "Urtica dioica"
-          }
-        },
-        "ingredient_4": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Chaste Tree Berry",
-            "botanical": "Vitex agnus-castus"
-          }
-        },
-        "ingredient_5": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Red Clover Flowers (cut)",
-            "botanical": "Trifolium pratense"
-          }
-        },
-        "ingredient_6": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Organic Dandelion Leaf",
-            "botanical": "Taraxacum officinale"
-          }
-        },
-        "ingredient_7": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Organic Lemon Balm Leaf",
-            "botanical": "Melissa officinalis"
-          }
-        },
-        "ingredient_8": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Ashwagandha Root (cut)",
-            "botanical": "Withania somnifera"
-          }
-        },
-        "ingredient_9": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Spearmint Leaf",
-            "botanical": "Mentha spicata"
-          }
-        },
-        "ingredient_10": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Organic Ceylon Cinnamon Bark",
-            "botanical": "Cinnamomum verum"
-          }
-        },
-        "ingredient_11": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Organic Fenugreek Seed",
-            "botanical": "Trigonella foenum-graecum"
-          }
-        },
-        "ingredient_12": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Organic Liquorice Root (cut)",
-            "botanical": "Liquiritiae radix"
-          }
-        },
-        "spec_1": {
-          "type": "spec",
-          "settings": {
-            "group": "physical",
-            "label": "Appearance",
-            "value": "Blend of mixed cut leaves, roots, seeds and bark pieces"
-          }
-        },
-        "spec_2": {
-          "type": "spec",
-          "settings": {
-            "group": "physical",
-            "label": "Colour",
-            "value": "As per characteristic of the ingredients"
-          }
-        },
-        "spec_3": {
-          "type": "spec",
-          "settings": {
-            "group": "physical",
-            "label": "Aroma",
-            "value": "As per characteristic of the ingredients: herbal, earthy"
-          }
-        },
-        "spec_4": {
-          "type": "spec",
-          "settings": {
-            "group": "physical",
-            "label": "Taste",
-            "value": "As per characteristic of the ingredients: herbal, earthy"
-          }
-        },
-        "spec_5": {
-          "type": "spec",
-          "settings": {
-            "group": "metals",
-            "label": "Lead (Pb)",
-            "value": "≤ 3.00 ppm"
-          }
-        },
-        "spec_6": {
-          "type": "spec",
-          "settings": {
-            "group": "metals",
-            "label": "Cadmium (Cd)",
-            "value": "≤ 1.00 ppm"
-          }
-        },
-        "spec_7": {
-          "type": "spec",
-          "settings": {
-            "group": "metals",
-            "label": "Mercury (Hg)",
-            "value": "≤ 0.10 ppm"
-          }
-        },
-        "spec_8": {
-          "type": "spec",
-          "settings": {
-            "group": "metals",
-            "label": "Arsenic (As)",
-            "value": "≤ 3.00 ppm"
-          }
-        },
-        "spec_9": {
-          "type": "spec",
-          "settings": {
-            "group": "micro",
-            "label": "Total plate count",
-            "value": "< 5 × 10⁷ cfu/g"
-          }
-        },
-        "spec_10": {
-          "type": "spec",
-          "settings": {
-            "group": "micro",
-            "label": "Yeast and mould",
-            "value": "< 5 × 10⁵ cfu/g"
-          }
-        },
-        "spec_11": {
-          "type": "spec",
-          "settings": {
-            "group": "micro",
-            "label": "E. coli",
-            "value": "< 10³ cfu/g"
-          }
-        },
-        "spec_12": {
-          "type": "spec",
-          "settings": {
-            "group": "micro",
-            "label": "Salmonella",
-            "value": "Negative in 25 g"
-          }
-        },
-        "spec_13": {
-          "type": "spec",
-          "settings": {
-            "group": "declarations",
-            "label": "Pesticides",
-            "value": "Complies with Regulation (EC) No 396/2005 on maximum residue levels of pesticides and conforms to European Union and UK regulations and consecutive amendments."
-          }
-        },
-        "spec_14": {
-          "type": "spec",
-          "settings": {
-            "group": "declarations",
-            "label": "GMO",
-            "value": "GMO free. Conforms with EU Regulations (EC) No 1829/2003 and 1830/2003."
-          }
-        },
-        "spec_15": {
-          "type": "spec",
-          "settings": {
-            "group": "declarations",
-            "label": "Irradiation",
-            "value": "Non-irradiated. Does not contain any hazardous ingredients."
-          }
-        },
-        "spec_16": {
-          "type": "spec",
-          "settings": {
-            "group": "declarations",
-            "label": "Basis",
-            "value": "Based on information provided by the supplier of the ingredients."
-          }
-        },
-        "spec_17": {
-          "type": "spec",
-          "settings": {
-            "group": "storage",
-            "label": "Storage",
-            "value": "Store in a cool, dry place. Avoid extended exposure to direct sunlight and moisture."
-          }
-        },
-        "spec_18": {
-          "type": "spec",
-          "settings": {
-            "group": "storage",
-            "label": "Shelf life",
-            "value": "18 months under recommended storage conditions"
-          }
-        },
-        "spec_19": {
-          "type": "spec",
-          "settings": {
-            "group": "storage",
-            "label": "Traceability",
-            "value": "Production batch ID"
-          }
-        },
-        "spec_20": {
-          "type": "spec",
-          "settings": {
-            "group": "storage",
-            "label": "Made and packed",
-            "value": "UK"
-          }
-        },
-        "allergen_1": {
-          "type": "allergen",
-          "settings": {
-            "text": "Cereals containing gluten (wheat, rye, barley, oats, spelt, kamut and their hybrid strains)"
-          }
-        },
-        "allergen_2": {
-          "type": "allergen",
-          "settings": {
-            "text": "Nuts"
-          }
-        },
-        "allergen_3": {
-          "type": "allergen",
-          "settings": {
-            "text": "Peanuts"
-          }
-        },
-        "allergen_4": {
-          "type": "allergen",
-          "settings": {
-            "text": "Sesame seeds"
-          }
-        },
-        "allergen_5": {
-          "type": "allergen",
-          "settings": {
-            "text": "Soyabeans"
-          }
-        },
-        "allergen_6": {
-          "type": "allergen",
-          "settings": {
-            "text": "Celery"
-          }
-        },
-        "allergen_7": {
-          "type": "allergen",
-          "settings": {
-            "text": "Mustard"
-          }
-        },
-        "allergen_8": {
-          "type": "allergen",
-          "settings": {
-            "text": "Milk and milk products"
-          }
-        },
-        "allergen_9": {
-          "type": "allergen",
-          "settings": {
-            "text": "Sulphur dioxide (below 10 ppm)"
-          }
-        },
-        "result_1": {
-          "type": "result",
-          "settings": {
-            "group": "organoleptic",
-            "parameter": "Appearance",
-            "specification": "Mixed cut leaves, roots, seeds and bark pieces",
-            "result": "Conforms"
-          }
-        },
-        "result_2": {
-          "type": "result",
-          "settings": {
-            "group": "organoleptic",
-            "parameter": "Colour",
-            "specification": "As per characteristic of the ingredients",
-            "result": "Conforms"
-          }
-        },
-        "result_3": {
-          "type": "result",
-          "settings": {
-            "group": "organoleptic",
-            "parameter": "Odour / aroma",
-            "specification": "As per characteristic of the ingredients",
-            "result": "Conforms"
-          }
-        },
-        "result_4": {
-          "type": "result",
-          "settings": {
-            "group": "organoleptic",
-            "parameter": "Taste / flavour",
-            "specification": "As per characteristic of the ingredients",
-            "result": "Conforms"
-          }
-        },
-        "result_5": {
-          "type": "result",
-          "settings": {
-            "group": "micro",
-            "parameter": "Total plate count",
-            "specification": "< 5 × 10⁷ cfu/g",
-            "result": "Conforms"
-          }
-        },
-        "result_6": {
-          "type": "result",
-          "settings": {
-            "group": "micro",
-            "parameter": "Yeast and mould",
-            "specification": "< 5 × 10⁵ cfu/g",
-            "result": "Conforms"
-          }
-        },
-        "result_7": {
-          "type": "result",
-          "settings": {
-            "group": "micro",
-            "parameter": "Escherichia coli",
-            "specification": "< 10³ cfu/g",
-            "result": "Conforms"
-          }
-        },
-        "result_8": {
-          "type": "result",
-          "settings": {
-            "group": "micro",
-            "parameter": "Salmonella",
-            "specification": "Negative in 25 g",
-            "result": "Conforms"
-          }
-        },
-        "result_9": {
-          "type": "result",
-          "settings": {
-            "group": "other",
-            "parameter": "Pesticides",
-            "specification": "Complies with Regulation (EC) No 396/2005 on maximum residue levels of pesticides and conforms to European Union and UK regulations and consecutive amendments.",
-            "result": ""
-          }
-        },
-        "result_10": {
-          "type": "result",
-          "settings": {
-            "group": "other",
-            "parameter": "Heavy metals",
-            "specification": "In accordance with Commission Regulation (EU) No 2023/915.",
-            "result": ""
-          }
-        }
-      },
-      "block_order": [
-        "fact_1",
-        "fact_2",
-        "fact_3",
-        "fact_4",
-        "ingredient_1",
-        "ingredient_2",
-        "ingredient_3",
-        "ingredient_4",
-        "ingredient_5",
-        "ingredient_6",
-        "ingredient_7",
-        "ingredient_8",
-        "ingredient_9",
-        "ingredient_10",
-        "ingredient_11",
-        "ingredient_12",
-        "spec_1",
-        "spec_2",
-        "spec_3",
-        "spec_4",
-        "spec_5",
-        "spec_6",
-        "spec_7",
-        "spec_8",
-        "spec_9",
-        "spec_10",
-        "spec_11",
-        "spec_12",
-        "spec_13",
-        "spec_14",
-        "spec_15",
-        "spec_16",
-        "spec_17",
-        "spec_18",
-        "spec_19",
-        "spec_20",
-        "allergen_1",
-        "allergen_2",
-        "allergen_3",
-        "allergen_4",
-        "allergen_5",
-        "allergen_6",
-        "allergen_7",
-        "allergen_8",
-        "allergen_9",
-        "result_1",
-        "result_2",
-        "result_3",
-        "result_4",
-        "result_5",
-        "result_6",
-        "result_7",
-        "result_8",
-        "result_9",
-        "result_10"
-      ],
-      "settings": {
-        "eyebrow": "Full transparency",
-        "heading": "Product specification and certificate",
-        "lead": "Freja Balance is an 80 g loose-leaf herbal tea, manufactured and packed in the UK. Here is what is in it, the limits it is made to, and the manufacturer's certificate for the current batch.",
-        "ingredients_title": "Ingredients",
-        "physical_title": "Appearance, aroma and taste",
-        "metals_title": "Heavy metal limits",
-        "micro_title": "Microbiological limits",
-        "micro_note": "Microbiological limits are based on EU pharmacopoeia standards for herbal infusions, Category A.",
-        "declarations_title": "Declarations",
-        "allergens_title": "Allergen information",
-        "allergens_intro": "Allergens are handled by approved suppliers, with handling procedures, policy and risk assessment in place to reduce the likelihood of cross-contamination. The supplier cannot guarantee the product is free of traces of:",
-        "storage_title": "Storage and shelf life",
-        "cert_title": "Certificate of Conformance",
-        "cert_meta": "Batch | 26047G\nBest before | August 2027\nDated | 26 March 2026\nSigned by | Quality Manager, on behalf of the manufacturer",
-        "cert_statement": "The manufacturer certifies that, to the best of their knowledge, this batch of Freja Balance complies with and meets all current relevant UK legal food requirements, and that the ingredients used conform to the established product specification.",
-        "organoleptic_title": "Organoleptic analysis",
-        "cert_micro_title": "Microbiological analysis",
-        "other_title": "Other contaminants",
-        "spec_pdf_url": "",
-        "spec_pdf_asset": "freja-balance-product-specification-redacted.pdf",
-        "spec_pdf_label": "View Product Specification (PDF)",
-        "coc_pdf_url": "",
-        "coc_pdf_asset": "freja-balance-certificate-of-conformance-redacted.pdf",
-        "coc_pdf_label": "View Certificate of Conformance (PDF)",
-        "note": "Manufacturer details have been redacted for commercial confidentiality. Specification values are reference values based on supplier information. Natural variation in appearance, composition, colour, flavour and aroma can occur because the ingredients are of natural origin.",
-        "accent_color": "#358440",
-        "tint_color": "#fffbf4",
-        "background_color": "#ffffff",
-        "padding_top": 72,
-        "padding_bottom": 72
-      }
     }
   },
   "order": [
     "main",
     "country_flag_rxbgdi",
     "country_flag_WCwtwG",
+    "product_spec_certification",
     "image_banner_LJPezc",
     "badge_slider_3beUiF",
     "zn_problem_qrpzwU",
@@ -1654,7 +1655,6 @@
     "custom_liquid_NrNWWX",
     "ingredient_carousel_79HE9h",
     "how_it_works_CzV4dj",
-    "product_spec_certification",
     "pdp_section_M7d6YD",
     "related-products",
     "1782873990e608c78c",
