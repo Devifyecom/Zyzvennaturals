@@ -1,0 +1,158 @@
+{%- comment -%} Trust page: manufacturing quality certifications. Content is editable as blocks. {%- endcomment -%}
+{%- assign sid = section.id -%}
+{% style %}
+  #zn-trust-{{ sid }} { background: {{ section.settings.background_color }}; padding: {{ section.settings.padding_top | times: 0.65 | round }}px 0 {{ section.settings.padding_bottom | times: 0.65 | round }}px; color: #1f241f; }
+  #zn-trust-{{ sid }} .zn-trust__wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  #zn-trust-{{ sid }} .zn-trust__head { text-align: center; max-width: 720px; margin: 0 auto 36px; }
+  #zn-trust-{{ sid }} .zn-trust__eyebrow { margin: 0 0 8px; font-size: 1.2rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: {{ section.settings.accent_color }}; }
+  #zn-trust-{{ sid }} h1 { margin: 0 0 12px; font-size: clamp(2.8rem, 4.4vw, 4rem); line-height: 1.2; color: #121212; }
+  #zn-trust-{{ sid }} .zn-trust__lead { margin: 0; font-size: 1.6rem; line-height: 1.65; color: #5c5c6b; }
+  #zn-trust-{{ sid }} .zn-trust__highlights { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0 0 32px; padding: 0; list-style: none; }
+  #zn-trust-{{ sid }} .zn-trust__highlight { background: {{ section.settings.tint_color }}; border-radius: 14px; padding: 16px 14px; text-align: center; }
+  #zn-trust-{{ sid }} .zn-trust__highlight strong { display: block; font-size: 1.6rem; line-height: 1.3; }
+  #zn-trust-{{ sid }} .zn-trust__highlight span { display: block; margin-top: 4px; font-size: 1.2rem; line-height: 1.4; color: #6b6b6b; }
+  #zn-trust-{{ sid }} .zn-trust__card { border: 1px solid #e4e8e1; border-radius: 18px; overflow: hidden; background: #fff; margin-bottom: 24px; }
+  #zn-trust-{{ sid }} .zn-trust__card-head { background: {{ section.settings.accent_color }}; color: #fff; padding: 22px 26px; }
+  #zn-trust-{{ sid }} .zn-trust__tag { margin: 0 0 6px; font-size: 1.1rem; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+  #zn-trust-{{ sid }} h2 { margin: 0; font-size: clamp(2rem, 2.6vw, 2.5rem); line-height: 1.25; color: #fff; }
+  #zn-trust-{{ sid }} .zn-trust__sub { margin: 8px 0 0; font-size: 1.4rem; line-height: 1.5; opacity: .92; }
+  #zn-trust-{{ sid }} .zn-trust__body { display: grid; gap: 28px; padding: 26px; }
+  #zn-trust-{{ sid }} .zn-trust__details { margin: 0; padding: 0; }
+  #zn-trust-{{ sid }} .zn-trust__row { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 11px 0; border-bottom: 1px solid #edf0ea; font-size: 1.4rem; line-height: 1.5; }
+  #zn-trust-{{ sid }} .zn-trust__row:first-child { padding-top: 0; }
+  #zn-trust-{{ sid }} .zn-trust__row:last-child { border-bottom: 0; }
+  #zn-trust-{{ sid }} .zn-trust__row dt { font-weight: 700; }
+  #zn-trust-{{ sid }} .zn-trust__row dd { margin: 0; color: #4a4f4a; }
+  #zn-trust-{{ sid }} h3 { margin: 0 0 10px; font-size: 1.2rem; letter-spacing: .1em; text-transform: uppercase; color: #6b6b6b; }
+  #zn-trust-{{ sid }} .zn-trust__group + .zn-trust__group { margin-top: 20px; }
+  #zn-trust-{{ sid }} .zn-trust__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  #zn-trust-{{ sid }} .zn-trust__chips li { background: {{ section.settings.tint_color }}; border: 1px solid #efe6d4; border-radius: 999px; padding: 6px 14px; font-size: 1.3rem; line-height: 1.4; }
+  #zn-trust-{{ sid }} .zn-trust__foot { padding: 16px 26px; background: #fafbf9; border-top: 1px solid #edf0ea; font-size: 1.3rem; line-height: 1.55; color: #4a4f4a; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
+  #zn-trust-{{ sid }} .zn-trust__foot a { color: {{ section.settings.accent_color }}; font-weight: 700; }
+  #zn-trust-{{ sid }} .zn-trust__notice { border-left: 4px solid {{ section.settings.accent_color }}; background: {{ section.settings.tint_color }}; border-radius: 0 12px 12px 0; padding: 18px 22px; font-size: 1.4rem; line-height: 1.65; color: #3a3f3a; }
+  #zn-trust-{{ sid }} .zn-trust__notice p { margin: 0; }
+  #zn-trust-{{ sid }} .zn-trust__notice p + p { margin-top: 8px; }
+  @media screen and (min-width: 750px) {
+    #zn-trust-{{ sid }} { padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px; }
+    #zn-trust-{{ sid }} .zn-trust__highlights { grid-template-columns: repeat(4, 1fr); }
+    #zn-trust-{{ sid }} .zn-trust__body { grid-template-columns: 5fr 7fr; gap: 40px; padding: 30px 32px; }
+    #zn-trust-{{ sid }} .zn-trust__card-head { padding: 26px 32px; }
+    #zn-trust-{{ sid }} .zn-trust__foot { padding: 16px 32px; }
+  }
+{% endstyle %}
+
+<div id="zn-trust-{{ sid }}">
+  <div class="zn-trust__wrap">
+    <div class="zn-trust__head">
+      {%- if section.settings.eyebrow != blank -%}<p class="zn-trust__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h1>{{ section.settings.heading }}</h1>
+      {%- if section.settings.lead != blank -%}<p class="zn-trust__lead">{{ section.settings.lead }}</p>{%- endif -%}
+    </div>
+
+    <ul class="zn-trust__highlights">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'highlight' -%}
+          <li class="zn-trust__highlight" {{ block.shopify_attributes }}><strong>{{ block.settings.title }}</strong><span>{{ block.settings.text }}</span></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'certificate' -%}
+        <article class="zn-trust__card" {{ block.shopify_attributes }}>
+          <header class="zn-trust__card-head">
+            <p class="zn-trust__tag">{{ block.settings.tag }}</p>
+            <h2>{{ block.settings.title }}</h2>
+            {%- if block.settings.subtitle != blank -%}<p class="zn-trust__sub">{{ block.settings.subtitle }}</p>{%- endif -%}
+          </header>
+          <div class="zn-trust__body">
+            <dl class="zn-trust__details">
+              {%- assign lines = block.settings.details | newline_to_br | split: '<br />' -%}
+              {%- for line in lines -%}
+                {%- assign parts = line | strip_newlines | split: '|' -%}
+                {%- if parts.size == 2 -%}
+                  <div class="zn-trust__row"><dt>{{ parts[0] | strip }}</dt><dd>{{ parts[1] | strip }}</dd></div>
+                {%- endif -%}
+              {%- endfor -%}
+            </dl>
+            <div>
+              {%- for i in (1..3) -%}
+                {%- assign title_key = 'scope_' | append: i | append: '_title' -%}
+                {%- assign items_key = 'scope_' | append: i | append: '_items' -%}
+                {%- assign items = block.settings[items_key] -%}
+                {%- if items != blank -%}
+                  <div class="zn-trust__group">
+                    <h3>{{ block.settings[title_key] }}</h3>
+                    <ul class="zn-trust__chips">
+                      {%- assign item_list = items | newline_to_br | split: '<br />' -%}
+                      {%- for item in item_list -%}
+                        {%- assign clean = item | strip_newlines | strip -%}
+                        {%- if clean != blank -%}<li>{{ clean }}</li>{%- endif -%}
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+          <footer class="zn-trust__foot">
+            <span>{{ block.settings.footer }}</span>
+            {%- if block.settings.image != blank -%}
+              <a href="{{ block.settings.image | image_url: width: 2000 }}" target="_blank" rel="noopener">View redacted certificate<span class="visually-hidden"> (opens in a new tab)</span></a>
+            {%- endif -%}
+          </footer>
+        </article>
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if section.settings.notice != blank -%}
+      <div class="zn-trust__notice">{{ section.settings.notice }}</div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Trust: certifications",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Manufacturing quality" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Trust and quality" },
+    { "type": "textarea", "id": "lead", "label": "Intro text" },
+    { "type": "richtext", "id": "notice", "label": "Notice (below the certificates)" },
+    { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#358440" },
+    { "type": "color", "id": "tint_color", "label": "Tint color", "default": "#fffbf4" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#ffffff" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 72 }
+  ],
+  "blocks": [
+    {
+      "type": "highlight",
+      "name": "Highlight",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "certificate",
+      "name": "Certificate",
+      "settings": [
+        { "type": "text", "id": "tag", "label": "Tag" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle" },
+        { "type": "textarea", "id": "details", "label": "Details", "info": "One per line, as Label | Value" },
+        { "type": "text", "id": "scope_1_title", "label": "Group 1 title" },
+        { "type": "textarea", "id": "scope_1_items", "label": "Group 1 items", "info": "One per line" },
+        { "type": "text", "id": "scope_2_title", "label": "Group 2 title" },
+        { "type": "textarea", "id": "scope_2_items", "label": "Group 2 items", "info": "One per line" },
+        { "type": "text", "id": "scope_3_title", "label": "Group 3 title" },
+        { "type": "textarea", "id": "scope_3_items", "label": "Group 3 items", "info": "One per line" },
+        { "type": "text", "id": "footer", "label": "Footer text" },
+        { "type": "image_picker", "id": "image", "label": "Redacted certificate image", "info": "Optional. Adds a 'View redacted certificate' link." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Trust: certifications" }]
+}
+{% endschema %}
