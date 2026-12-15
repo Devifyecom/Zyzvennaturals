@@ -1048,6 +1048,137 @@
         "card_color": "#ffffff",
         "background_color": "#ffffff"
       }
+    },
+    "product_certificate": {
+      "type": "product-certificate",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "label": "Product",
+            "value": "Sweet Balance Tea"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "label": "Processed in",
+            "value": "Great Britain"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "label": "Best before (current stock)",
+            "value": "October 2028"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "label": "Certificate dated",
+            "value": "23 June 2025 (historical)"
+          }
+        },
+        "result_1": {
+          "type": "result",
+          "settings": {
+            "group": "physical",
+            "parameter": "Appearance",
+            "specification": "Very small green leaf cut with beige, orange lemon skin and brown details with fenugreek seed details.",
+            "result": "Conforms"
+          }
+        },
+        "result_2": {
+          "type": "result",
+          "settings": {
+            "group": "physical",
+            "parameter": "Flavour and aroma",
+            "specification": "Cinnamon and ginger taste with light citrus, fruity notes.",
+            "result": "Conforms"
+          }
+        },
+        "result_3": {
+          "type": "result",
+          "settings": {
+            "group": "physical",
+            "parameter": "Moisture",
+            "specification": "",
+            "result": "< 12%"
+          }
+        },
+        "result_4": {
+          "type": "result",
+          "settings": {
+            "group": "micro",
+            "parameter": "Total plate count",
+            "specification": "< 5 × 10⁷ cfu/g",
+            "result": "Conforms"
+          }
+        },
+        "result_5": {
+          "type": "result",
+          "settings": {
+            "group": "micro",
+            "parameter": "Salmonella",
+            "specification": "Absent in 25 g",
+            "result": "Conforms"
+          }
+        },
+        "result_6": {
+          "type": "result",
+          "settings": {
+            "group": "micro",
+            "parameter": "E. coli",
+            "specification": "10³ cfu/g",
+            "result": "Conforms"
+          }
+        },
+        "result_7": {
+          "type": "result",
+          "settings": {
+            "group": "micro",
+            "parameter": "Yeast and mould",
+            "specification": "< 5 × 10⁵ cfu/g",
+            "result": "Conforms"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4",
+        "result_1",
+        "result_2",
+        "result_3",
+        "result_4",
+        "result_5",
+        "result_6",
+        "result_7"
+      ],
+      "settings": {
+        "eyebrow": "Quality documentation",
+        "heading": "Historical Certificate of Conformity",
+        "lead": "Processed in Great Britain. The historical manufacturer's certificate reports conformity for the listed appearance, flavour, aroma and microbiological criteria, with moisture below 12%. It states that the formulation contains no berberine. Best before for current stock: October 2028.",
+        "physical_title": "Physical and chemical analysis",
+        "micro_title": "Microbiological analysis",
+        "statement_title": "Berberine statement",
+        "statement": "<p>The manufacturer confirms the following:</p><ul><li>The Sweet Balance Tea formulation does not contain berberine.</li><li>No ingredients used are known sources of berberine, including:<ul><li><em>Berberis</em> spp. (Barberry)</li><li><em>Hydrastis canadensis</em> (Goldenseal)</li><li><em>Coptis chinensis</em> (Chinese Goldthread)</li><li><em>Mahonia</em> spp. (Oregon Grape)</li></ul></li></ul>",
+        "confirmation_title": "Manufacturer's confirmation",
+        "confirmation": "The manufacturer confirms that Sweet Balance Tea complies with organic standards and its product specification, as well as regulatory requirements including the Food Safety Act (1990) and all applicable UK and EU food legislation.",
+        "notes_title": "About this certificate",
+        "certificate_notes": "<p>Due to the nature of this product it is not completely homogenous, so the level of microorganisms may vary. Test results may not be entirely representative of the product throughout the batch. In addition, these results do not, on their own, ensure that the product is safe for all intended uses, for example, ready to eat.</p><p>This certificate does not relieve the customer of their responsibilities to check that the goods supplied are suitable and considered safe for their intended use. The data provided is for information only.</p>",
+        "pdf_url": "",
+        "pdf_asset": "sweet-balance-certificate-of-conformity-historical-redacted.pdf",
+        "pdf_label": "View historical Certificate of Conformity (PDF)",
+        "note": "This is a historical certificate. Current stock dates are shown on the packaging. Manufacturer details have been redacted for commercial confidentiality.",
+        "accent_color": "#358440",
+        "tint_color": "#fffbf4",
+        "background_color": "#ffffff",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
     }
   },
   "order": [
@@ -1064,6 +1195,7 @@
     "custom_liquid_NrNWWX",
     "ingredient_carousel_79HE9h",
     "how_it_works_CzV4dj",
+    "product_certificate",
     "pdp_section_M7d6YD",
     "related-products",
     "1782873990e608c78c",

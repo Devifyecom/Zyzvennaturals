@@ -28,6 +28,10 @@
   #zn-pc-{{ sid }} .zn-pc__pad { padding: 18px 22px; font-size: 1.5rem; line-height: 1.65; color: #3a3f3a; }
   #zn-pc-{{ sid }} .zn-pc__pad p { margin: 0; }
   #zn-pc-{{ sid }} .zn-pc__pad p + p { margin-top: 10px; }
+  #zn-pc-{{ sid }} .zn-pc__statement ul { margin: 8px 0 0; padding-left: 20px; }
+  #zn-pc-{{ sid }} .zn-pc__statement li { margin: 4px 0; }
+  #zn-pc-{{ sid }} .zn-pc__statement ul ul { margin-top: 4px; }
+  #zn-pc-{{ sid }} .zn-pc__statement em { color: #4a4f4a; }
   #zn-pc-{{ sid }} .zn-pc__small { font-size: 1.3rem; line-height: 1.6; color: #5c5c6b; }
   #zn-pc-{{ sid }} .zn-pc__actions { display: flex; justify-content: center; margin-top: 24px; }
   #zn-pc-{{ sid }} .zn-pc__btn { display: inline-block; padding: 13px 26px; border-radius: 999px; background: {{ section.settings.accent_color }}; border: 2px solid {{ section.settings.accent_color }}; color: #fff; font-weight: 700; font-size: 1.4rem; text-decoration: none; text-align: center; }
@@ -84,6 +88,13 @@
       </div>
     {%- endfor -%}
 
+    {%- if section.settings.statement != blank -%}
+      <div class="zn-pc__card">
+        <h3>{{ section.settings.statement_title }}</h3>
+        <div class="zn-pc__pad zn-pc__statement">{{ section.settings.statement }}</div>
+      </div>
+    {%- endif -%}
+
     {%- if section.settings.confirmation != blank -%}
       <div class="zn-pc__card">
         <h3>{{ section.settings.confirmation_title }}</h3>
@@ -117,6 +128,8 @@
     { "type": "textarea", "id": "lead", "label": "Intro text" },
     { "type": "text", "id": "physical_title", "label": "Results table 1 title", "default": "Physical analysis" },
     { "type": "text", "id": "micro_title", "label": "Results table 2 title", "default": "Microbiological analysis" },
+    { "type": "text", "id": "statement_title", "label": "Statement title", "info": "Optional extra card, shown before the manufacturer's confirmation." },
+    { "type": "richtext", "id": "statement", "label": "Statement text" },
     { "type": "text", "id": "confirmation_title", "label": "Confirmation title", "default": "Manufacturer's confirmation" },
     { "type": "textarea", "id": "confirmation", "label": "Confirmation text" },
     { "type": "text", "id": "notes_title", "label": "Notes title", "default": "About this certificate" },
