@@ -1,0 +1,150 @@
+{%- comment -%} Product quality documentation: certificate summary and results tables. All content is editable as blocks. {%- endcomment -%}
+{%- assign sid = section.id -%}
+{%- if section.settings.pdf_url != blank -%}
+  {%- assign pdf_href = section.settings.pdf_url -%}
+{%- elsif section.settings.pdf_asset != blank -%}
+  {%- assign pdf_href = section.settings.pdf_asset | asset_url -%}
+{%- endif -%}
+{% style %}
+  #zn-pc-{{ sid }} { background: {{ section.settings.background_color }}; padding: {{ section.settings.padding_top | times: 0.65 | round }}px 0 {{ section.settings.padding_bottom | times: 0.65 | round }}px; color: #1f241f; }
+  #zn-pc-{{ sid }} .zn-pc__wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  #zn-pc-{{ sid }} .zn-pc__head { text-align: center; max-width: 700px; margin: 0 auto 32px; }
+  #zn-pc-{{ sid }} .zn-pc__eyebrow { margin: 0 0 8px; font-size: 1.2rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: {{ section.settings.accent_color }}; }
+  #zn-pc-{{ sid }} h2 { margin: 0 0 10px; font-size: clamp(2.6rem, 4vw, 3.6rem); line-height: 1.2; color: #121212; }
+  #zn-pc-{{ sid }} .zn-pc__lead { margin: 0; font-size: 1.5rem; line-height: 1.6; color: #5c5c6b; }
+  #zn-pc-{{ sid }} .zn-pc__facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0 0 20px; padding: 0; }
+  #zn-pc-{{ sid }} .zn-pc__fact { background: {{ section.settings.tint_color }}; border-radius: 14px; padding: 16px 18px; text-align: center; }
+  #zn-pc-{{ sid }} .zn-pc__fact dt { font-size: 1.1rem; letter-spacing: .1em; text-transform: uppercase; color: #6b6b6b; }
+  #zn-pc-{{ sid }} .zn-pc__fact dd { margin: 4px 0 0; font-size: 1.6rem; font-weight: 700; line-height: 1.35; }
+  #zn-pc-{{ sid }} .zn-pc__card { border: 1px solid #e4e8e1; border-radius: 16px; overflow: hidden; background: #fff; margin-bottom: 20px; }
+  #zn-pc-{{ sid }} h3 { margin: 0; padding: 14px 20px; font-size: 1.6rem; line-height: 1.3; background: {{ section.settings.accent_color }}; color: #fff; }
+  #zn-pc-{{ sid }} table { width: 100%; margin: 0; border: 0; border-collapse: collapse; box-shadow: none; font-size: 1.4rem; line-height: 1.5; }
+  #zn-pc-{{ sid }} th, #zn-pc-{{ sid }} td { border: 0; border-bottom: 1px solid #edf0ea; padding: 12px 20px; text-align: left; vertical-align: top; letter-spacing: normal; }
+  #zn-pc-{{ sid }} tbody tr:last-child > * { border-bottom: 0; }
+  #zn-pc-{{ sid }} thead th { font-size: 1.1rem; letter-spacing: .1em; text-transform: uppercase; color: #6b6b6b; background: {{ section.settings.tint_color }}; }
+  #zn-pc-{{ sid }} tbody th { font-weight: 700; width: 22%; }
+  #zn-pc-{{ sid }} td:last-child { width: 18%; }
+  #zn-pc-{{ sid }} .zn-pc__result { display: inline-block; padding: 3px 12px; border-radius: 999px; background: #e8f3ea; color: #25622f; font-weight: 700; font-size: 1.2rem; }
+  #zn-pc-{{ sid }} .zn-pc__pad { padding: 18px 22px; font-size: 1.5rem; line-height: 1.65; color: #3a3f3a; }
+  #zn-pc-{{ sid }} .zn-pc__pad p { margin: 0; }
+  #zn-pc-{{ sid }} .zn-pc__pad p + p { margin-top: 10px; }
+  #zn-pc-{{ sid }} .zn-pc__small { font-size: 1.3rem; line-height: 1.6; color: #5c5c6b; }
+  #zn-pc-{{ sid }} .zn-pc__actions { display: flex; justify-content: center; margin-top: 24px; }
+  #zn-pc-{{ sid }} .zn-pc__btn { display: inline-block; padding: 13px 26px; border-radius: 999px; background: {{ section.settings.accent_color }}; border: 2px solid {{ section.settings.accent_color }}; color: #fff; font-weight: 700; font-size: 1.4rem; text-decoration: none; text-align: center; }
+  #zn-pc-{{ sid }} .zn-pc__btn:hover, #zn-pc-{{ sid }} .zn-pc__btn:focus-visible { opacity: .85; }
+  #zn-pc-{{ sid }} .zn-pc__note { margin: 18px auto 0; max-width: 820px; text-align: center; font-size: 1.2rem; line-height: 1.6; color: #6b6b6b; }
+  @media screen and (max-width: 749px) {
+    #zn-pc-{{ sid }} thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    #zn-pc-{{ sid }} tr { display: grid; gap: 4px; padding: 12px 16px; border-bottom: 1px solid #edf0ea; }
+    #zn-pc-{{ sid }} tbody tr:last-child { border-bottom: 0; }
+    #zn-pc-{{ sid }} th, #zn-pc-{{ sid }} td, #zn-pc-{{ sid }} tbody th, #zn-pc-{{ sid }} td:last-child { padding: 0; border: 0; width: auto; }
+    #zn-pc-{{ sid }} td { color: #4a4f4a; }
+  }
+  @media screen and (min-width: 750px) {
+    #zn-pc-{{ sid }} { padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px; }
+    #zn-pc-{{ sid }} .zn-pc__facts { grid-template-columns: repeat(4, 1fr); }
+  }
+{% endstyle %}
+
+<div id="zn-pc-{{ sid }}">
+  <div class="zn-pc__wrap">
+    <div class="zn-pc__head">
+      {%- if section.settings.eyebrow != blank -%}<p class="zn-pc__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2>{{ section.settings.heading }}</h2>
+      {%- if section.settings.lead != blank -%}<p class="zn-pc__lead">{{ section.settings.lead }}</p>{%- endif -%}
+    </div>
+
+    <dl class="zn-pc__facts">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'fact' -%}
+          <div class="zn-pc__fact" {{ block.shopify_attributes }}><dt>{{ block.settings.label }}</dt><dd>{{ block.settings.value }}</dd></div>
+        {%- endif -%}
+      {%- endfor -%}
+    </dl>
+
+    {%- assign groups = 'physical,micro' | split: ',' -%}
+    {%- for group in groups -%}
+      {%- if group == 'physical' -%}{%- assign title = section.settings.physical_title -%}{%- else -%}{%- assign title = section.settings.micro_title -%}{%- endif -%}
+      <div class="zn-pc__card">
+        <h3>{{ title }}</h3>
+        <table>
+          <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'result' and block.settings.group == group -%}
+                <tr {{ block.shopify_attributes }}>
+                  <th scope="row">{{ block.settings.parameter }}</th>
+                  <td>{{ block.settings.specification | default: '-' }}</td>
+                  <td><span class="zn-pc__result">{{ block.settings.result }}</span></td>
+                </tr>
+              {%- endif -%}
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+    {%- endfor -%}
+
+    {%- if section.settings.confirmation != blank -%}
+      <div class="zn-pc__card">
+        <h3>{{ section.settings.confirmation_title }}</h3>
+        <div class="zn-pc__pad"><p>{{ section.settings.confirmation }}</p></div>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.certificate_notes != blank -%}
+      <div class="zn-pc__card">
+        <h3>{{ section.settings.notes_title }}</h3>
+        <div class="zn-pc__pad zn-pc__small">{{ section.settings.certificate_notes }}</div>
+      </div>
+    {%- endif -%}
+
+    {%- if pdf_href != blank -%}
+      <div class="zn-pc__actions">
+        <a class="zn-pc__btn" href="{{ pdf_href }}" target="_blank" rel="noopener">{{ section.settings.pdf_label }}<span class="visually-hidden"> (PDF, opens in a new tab)</span></a>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.note != blank -%}<p class="zn-pc__note">{{ section.settings.note }}</p>{%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Certificate summary",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Quality documentation" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Certificate of Conformity" },
+    { "type": "textarea", "id": "lead", "label": "Intro text" },
+    { "type": "text", "id": "physical_title", "label": "Results table 1 title", "default": "Physical analysis" },
+    { "type": "text", "id": "micro_title", "label": "Results table 2 title", "default": "Microbiological analysis" },
+    { "type": "text", "id": "confirmation_title", "label": "Confirmation title", "default": "Manufacturer's confirmation" },
+    { "type": "textarea", "id": "confirmation", "label": "Confirmation text" },
+    { "type": "text", "id": "notes_title", "label": "Notes title", "default": "About this certificate" },
+    { "type": "richtext", "id": "certificate_notes", "label": "Certificate notes" },
+    { "type": "header", "content": "PDF download" },
+    { "type": "url", "id": "pdf_url", "label": "PDF link", "info": "Overrides the theme asset file name below." },
+    { "type": "text", "id": "pdf_asset", "label": "PDF theme asset file name" },
+    { "type": "text", "id": "pdf_label", "label": "Button label", "default": "View redacted Certificate of Conformity (PDF)" },
+    { "type": "textarea", "id": "note", "label": "Footnote" },
+    { "type": "header", "content": "Style" },
+    { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#358440" },
+    { "type": "color", "id": "tint_color", "label": "Tint color", "default": "#fffbf4" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#ffffff" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 72 }
+  ],
+  "blocks": [
+    { "type": "fact", "name": "Quick fact", "settings": [
+      { "type": "text", "id": "label", "label": "Label" },
+      { "type": "text", "id": "value", "label": "Value" } ] },
+    { "type": "result", "name": "Certificate result", "settings": [
+      { "type": "select", "id": "group", "label": "Show in", "default": "physical", "options": [
+        { "value": "physical", "label": "Results table 1" },
+        { "value": "micro", "label": "Results table 2" } ] },
+      { "type": "text", "id": "parameter", "label": "Parameter" },
+      { "type": "textarea", "id": "specification", "label": "Specification" },
+      { "type": "text", "id": "result", "label": "Result" } ] }
+  ],
+  "presets": [{ "name": "Certificate summary" }]
+}
+{% endschema %}
