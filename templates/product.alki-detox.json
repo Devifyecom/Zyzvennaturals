@@ -389,6 +389,145 @@
         "pad_bottom": 40
       }
     },
+    "product_certificate": {
+      "type": "product-certificate",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "label": "Product",
+            "value": "Organic Alki Detox"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "label": "Processed in",
+            "value": "Great Britain"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "label": "Best before",
+            "value": "April 2028"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "label": "Certificate dated",
+            "value": "1 May 2025"
+          }
+        },
+        "result_1": {
+          "type": "result",
+          "settings": {
+            "group": "physical",
+            "parameter": "Appearance",
+            "specification": "Loose green leaf cut with seed and brown, yellow root cut fragments. The brew has a dark yellow colour.",
+            "result": "Conforms"
+          }
+        },
+        "result_2": {
+          "type": "result",
+          "settings": {
+            "group": "physical",
+            "parameter": "Flavour",
+            "specification": "Sweet mint, fennel aroma. Herbaceous, mint flavour followed by sweet fennel and liquorice notes.",
+            "result": "Conforms"
+          }
+        },
+        "result_3": {
+          "type": "result",
+          "settings": {
+            "group": "physical",
+            "parameter": "Odour",
+            "specification": "Sweet mint, fennel aroma. Herbaceous, mint flavour followed by sweet fennel and liquorice notes.",
+            "result": "Conforms"
+          }
+        },
+        "result_4": {
+          "type": "result",
+          "settings": {
+            "group": "physical",
+            "parameter": "Moisture",
+            "specification": "",
+            "result": "< 12%"
+          }
+        },
+        "result_5": {
+          "type": "result",
+          "settings": {
+            "group": "micro",
+            "parameter": "Total plate count",
+            "specification": "< 5 × 10⁷ cfu/g",
+            "result": "Conforms"
+          }
+        },
+        "result_6": {
+          "type": "result",
+          "settings": {
+            "group": "micro",
+            "parameter": "Salmonella",
+            "specification": "Absent in 25 g",
+            "result": "Conforms"
+          }
+        },
+        "result_7": {
+          "type": "result",
+          "settings": {
+            "group": "micro",
+            "parameter": "E. coli",
+            "specification": "10³ cfu/g",
+            "result": "Conforms"
+          }
+        },
+        "result_8": {
+          "type": "result",
+          "settings": {
+            "group": "micro",
+            "parameter": "Yeast and mould",
+            "specification": "< 5 × 10⁵ cfu/g",
+            "result": "Conforms"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4",
+        "result_1",
+        "result_2",
+        "result_3",
+        "result_4",
+        "result_5",
+        "result_6",
+        "result_7",
+        "result_8"
+      ],
+      "settings": {
+        "eyebrow": "Quality documentation",
+        "heading": "Certificate of Conformity",
+        "lead": "Processed in Great Britain. The manufacturer's certificate records conformity for the listed appearance, flavour, odour and microbiological criteria, with moisture reported below 12%. The documented best-before date is April 2028.",
+        "physical_title": "Physical analysis",
+        "micro_title": "Microbiological analysis",
+        "confirmation_title": "Manufacturer's confirmation",
+        "confirmation": "The manufacturer confirms that Organic Alki Detox complies with organic standards and its product specification, as well as regulatory requirements including the Food Safety Act (1990) and all applicable UK and EU food legislation.",
+        "notes_title": "About this certificate",
+        "certificate_notes": "<p>Due to the nature of this product it is not completely homogenous, so the level of microorganisms may vary. Test results may not be entirely representative of the product throughout the batch. In addition, these results do not, on their own, ensure that the product is safe for all intended uses, for example, ready to eat.</p><p>This certificate does not relieve the customer of their responsibilities to check that the goods supplied are suitable and considered safe for their intended use. The data provided is for information only.</p>",
+        "pdf_url": "",
+        "pdf_asset": "alki-detox-certificate-of-conformity-redacted.pdf",
+        "pdf_label": "View redacted Certificate of Conformity (PDF)",
+        "note": "",
+        "accent_color": "#358440",
+        "tint_color": "#fffbf4",
+        "background_color": "#ffffff",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
     "badge_slider_3beUiF": {
       "type": "badge-slider",
       "blocks": {
@@ -1049,151 +1188,13 @@
         "card_color": "#ffffff",
         "background_color": "#ffffff"
       }
-    },
-    "product_certificate": {
-      "type": "product-certificate",
-      "blocks": {
-        "fact_1": {
-          "type": "fact",
-          "settings": {
-            "label": "Product",
-            "value": "Organic Alki Detox"
-          }
-        },
-        "fact_2": {
-          "type": "fact",
-          "settings": {
-            "label": "Processed in",
-            "value": "Great Britain"
-          }
-        },
-        "fact_3": {
-          "type": "fact",
-          "settings": {
-            "label": "Best before",
-            "value": "April 2028"
-          }
-        },
-        "fact_4": {
-          "type": "fact",
-          "settings": {
-            "label": "Certificate dated",
-            "value": "1 May 2025"
-          }
-        },
-        "result_1": {
-          "type": "result",
-          "settings": {
-            "group": "physical",
-            "parameter": "Appearance",
-            "specification": "Loose green leaf cut with seed and brown, yellow root cut fragments. The brew has a dark yellow colour.",
-            "result": "Conforms"
-          }
-        },
-        "result_2": {
-          "type": "result",
-          "settings": {
-            "group": "physical",
-            "parameter": "Flavour",
-            "specification": "Sweet mint, fennel aroma. Herbaceous, mint flavour followed by sweet fennel and liquorice notes.",
-            "result": "Conforms"
-          }
-        },
-        "result_3": {
-          "type": "result",
-          "settings": {
-            "group": "physical",
-            "parameter": "Odour",
-            "specification": "Sweet mint, fennel aroma. Herbaceous, mint flavour followed by sweet fennel and liquorice notes.",
-            "result": "Conforms"
-          }
-        },
-        "result_4": {
-          "type": "result",
-          "settings": {
-            "group": "physical",
-            "parameter": "Moisture",
-            "specification": "",
-            "result": "< 12%"
-          }
-        },
-        "result_5": {
-          "type": "result",
-          "settings": {
-            "group": "micro",
-            "parameter": "Total plate count",
-            "specification": "< 5 × 10⁷ cfu/g",
-            "result": "Conforms"
-          }
-        },
-        "result_6": {
-          "type": "result",
-          "settings": {
-            "group": "micro",
-            "parameter": "Salmonella",
-            "specification": "Absent in 25 g",
-            "result": "Conforms"
-          }
-        },
-        "result_7": {
-          "type": "result",
-          "settings": {
-            "group": "micro",
-            "parameter": "E. coli",
-            "specification": "10³ cfu/g",
-            "result": "Conforms"
-          }
-        },
-        "result_8": {
-          "type": "result",
-          "settings": {
-            "group": "micro",
-            "parameter": "Yeast and mould",
-            "specification": "< 5 × 10⁵ cfu/g",
-            "result": "Conforms"
-          }
-        }
-      },
-      "block_order": [
-        "fact_1",
-        "fact_2",
-        "fact_3",
-        "fact_4",
-        "result_1",
-        "result_2",
-        "result_3",
-        "result_4",
-        "result_5",
-        "result_6",
-        "result_7",
-        "result_8"
-      ],
-      "settings": {
-        "eyebrow": "Quality documentation",
-        "heading": "Certificate of Conformity",
-        "lead": "Processed in Great Britain. The manufacturer's certificate records conformity for the listed appearance, flavour, odour and microbiological criteria, with moisture reported below 12%. The documented best-before date is April 2028.",
-        "physical_title": "Physical analysis",
-        "micro_title": "Microbiological analysis",
-        "confirmation_title": "Manufacturer's confirmation",
-        "confirmation": "The manufacturer confirms that Organic Alki Detox complies with organic standards and its product specification, as well as regulatory requirements including the Food Safety Act (1990) and all applicable UK and EU food legislation.",
-        "notes_title": "About this certificate",
-        "certificate_notes": "<p>Due to the nature of this product it is not completely homogenous, so the level of microorganisms may vary. Test results may not be entirely representative of the product throughout the batch. In addition, these results do not, on their own, ensure that the product is safe for all intended uses, for example, ready to eat.</p><p>This certificate does not relieve the customer of their responsibilities to check that the goods supplied are suitable and considered safe for their intended use. The data provided is for information only.</p>",
-        "pdf_url": "",
-        "pdf_asset": "alki-detox-certificate-of-conformity-redacted.pdf",
-        "pdf_label": "View redacted Certificate of Conformity (PDF)",
-        "note": "Manufacturer details have been redacted for commercial confidentiality.",
-        "accent_color": "#358440",
-        "tint_color": "#fffbf4",
-        "background_color": "#ffffff",
-        "padding_top": 72,
-        "padding_bottom": 72
-      }
     }
   },
   "order": [
     "main",
     "country_flag_rxbgdi",
     "country_flag_WCwtwG",
+    "product_certificate",
     "badge_slider_3beUiF",
     "zn_problem_qrpzwU",
     "zn_how_PJG4fY",
@@ -1201,7 +1202,6 @@
     "custom_liquid_YfBRhU",
     "real_transformations_gBRGrd",
     "how_it_works_CzV4dj",
-    "product_certificate",
     "ingredient_carousel_JXCKAH",
     "custom_liquid_NrNWWX",
     "pdp_section_M7d6YD",
