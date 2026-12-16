@@ -1,0 +1,23 @@
+{%- comment -%}
+  Mount point for Shopify's "Shop Promise" delivery estimate ("Arrives as soon as ...").
+
+  Shopify's script looks for .delivery-promise__promise-container and renders the
+  estimate inside it. Without it, the estimate is appended into the Add to Cart form,
+  which on mobile shares a fixed-height row with the quantity selector, so the card
+  spills over the Benefits text below.
+
+  Mobile only: on desktop the slot is removed and Shopify picks its default position.
+{%- endcomment -%}
+<div class="delivery-promise__promise-container quick-add-hidden"></div>
+<style>
+  .delivery-promise__promise-container:empty { display: none; }
+  .delivery-promise__promise-container { margin-bottom: 1.5rem; }
+  .delivery-promise__promise-container delivery-promise-wc { max-width: 100%; }
+</style>
+<script>
+  if (!window.matchMedia('(max-width: 749px)').matches) {
+    document.currentScript.parentElement
+      .querySelectorAll('.delivery-promise__promise-container')
+      .forEach(function (el) { el.remove(); });
+  }
+</script>

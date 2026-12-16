@@ -223,7 +223,7 @@
         "gallery_layout": "thumbnail_slider",
         "mobile_thumbnails": "hide",
         "media_position": "left",
-        "image_zoom": "none",
+        "image_zoom": "lightbox",
         "hide_variants": false,
         "enable_video_looping": false,
         "trust_icon1": "shopify://shop_images/Group_770.png",
