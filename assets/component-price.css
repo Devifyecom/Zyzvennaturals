@@ -76,6 +76,12 @@
   margin-left: 0.5rem;
 }
 
+/* A sold-out item must never show a "Sale" badge next to "Sold out". */
+.price--sold-out .price__badge-sale,
+.price--sold-out.price--on-sale .price__badge-sale {
+  display: none;
+}
+
 .price--on-sale .price__sale {
   display: initial;
   flex-direction: row;

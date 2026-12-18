@@ -1,0 +1,12 @@
+{%- comment -%}
+  Holiday dispatch notice for the cart and cart drawer.
+  Edit the text below. It hides itself after 5 January 2027.
+{%- endcomment -%}
+{%- assign dn_now = 'now' | date: '%s' | plus: 0 -%}
+{%- assign dn_expires = '2027-01-05' | date: '%s' | plus: 0 -%}
+{%- if dn_now < dn_expires -%}
+  <p class="dispatch-notice" style="margin:0 0 1.2rem;padding:1rem 1.2rem;border:1px solid #c4922b;background:#f7f2e8;color:#1a3d2b;font-size:1.3rem;line-height:1.5;border-radius:4px;text-align:left;">
+    <strong>UK holiday dispatch:</strong> orders placed after 12:00 on 18 December ship after the holiday pause.
+    EU, USA &amp; Canada hubs still dispatch where available.
+  </p>
+{%- endif -%}

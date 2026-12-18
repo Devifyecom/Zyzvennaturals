@@ -120,6 +120,24 @@
         </button>
       </div>
     </div>
+
+    {%- form 'contact', id: 'NotifyForm-' | append: section_id, class: 'notify-me' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="notify-me__done" role="status" style="margin:1rem 0 0;color:#1a3d2b;font-weight:600;">Thanks! We'll email you when {{ product.title | escape }} is back in stock.</p>
+      {%- else -%}
+        <input type="hidden" name="contact[tags]" value="back-in-stock">
+        <input type="hidden" name="contact[product]" value="{{ product.title | escape }}">
+        <input type="hidden" name="contact[body]" value="Back-in-stock request: {{ product.title | escape }} ({{ shop.url }}{{ product.url }})">
+        <label for="NotifyEmail-{{ section_id }}" style="display:block;margin:1rem 0 .4rem;font-size:1.4rem;">Notify me when it's back</label>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
+          <input id="NotifyEmail-{{ section_id }}" type="email" name="contact[email]" required autocomplete="email" placeholder="Your email" class="field__input" style="flex:1 1 200px;min-width:0;padding:1rem 1.2rem;">
+          <button type="submit" class="button button--secondary">Notify me</button>
+        </div>
+        {%- if form.errors -%}
+          <p role="alert" style="color:#b3261e;margin:.6rem 0 0;">Please enter a valid email address.</p>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endform -%}
   {%- endif -%}
 
   {%- if show_pickup_availability -%}
