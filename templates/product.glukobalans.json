@@ -1117,6 +1117,213 @@
         "card_color": "#ffffff",
         "background_color": "#ffffff"
       }
+    },
+    "product_batch_testing": {
+      "type": "product-batch-testing",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "label": "Batch",
+            "value": "0626226"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "label": "Manufactured",
+            "value": "June 2026"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "label": "Expiry",
+            "value": "May 2028"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "label": "Serving size",
+            "value": "3 capsules"
+          }
+        },
+        "doc_1": {
+          "type": "document",
+          "settings": {
+            "number": "1",
+            "tag": "Document 1",
+            "title": "Manufacturer's Certificate of Analysis",
+            "subtitle": "Batch 0626226. Manufacturer identity, contact details, internal commercial information, signatures and stamps are redacted.",
+            "meta": "Product | Glukobalans Capsules\nDosage form | Capsule\nServing size | 3 capsules\nBatch | 0626226\nManufactured | June 2026\nExpiry | May 2028\nCountry of origin | India\nTested by | QC Department",
+            "footer": ""
+          }
+        },
+        "t1_1": {
+          "type": "table",
+          "settings": {
+            "document": "1",
+            "title": "Physical and chemical analysis",
+            "header": "Parameter | Specification | Result",
+            "rows": "Appearance | As per standard (colour, texture, clarity) | +Complies\nOdour | Characteristic | +Complies\nTaste | Characteristic | +Complies\nMoisture content | Not more than 5% | 3.63%\nWeight variation | ±5% | +Complies\nLoss on drying | Not more than 5% | 2.62%",
+            "note": ""
+          }
+        },
+        "t1_2": {
+          "type": "table",
+          "settings": {
+            "document": "1",
+            "title": "Active ingredients",
+            "header": "Ingredient | Specification | Result",
+            "rows": "Berberine HCl | 90–110% | +Complies\nGlucomannan | 90–110% | +Complies\nFenugreek seed extract | 90–110% | +Complies\nGymnema sylvestre extract | 90–110% | +Complies\nInulin | 90–110% | +Complies\nSaffron extract | 90–110% | +Complies\nCeylon cinnamon extract | 90–110% | +Complies\nBlack pepper extract (95% piperine) | 90–110% | +Complies\nChromium | 90–110% | +Complies",
+            "note": ""
+          }
+        },
+        "t1_3": {
+          "type": "table",
+          "settings": {
+            "document": "1",
+            "title": "Microbiological analysis",
+            "header": "Parameter | Method | Limit | Result",
+            "rows": "Total plate count | USP 61:2025 | Not more than 10⁴ CFU/g | < 1000 CFU/g\nYeast and mould | USP 2021:2025 | Not more than 10³ CFU/g | < 100 CFU/g\nEscherichia coli | USP 2022:2025 | Absent in 1 g | +Not detected\nSalmonella | USP 2022:2025 | Absent in 25 g | +Not detected\nStaphylococcus aureus | USP 2022:2025 | Absent in 1 g | +Not detected\nPseudomonas aeruginosa | USP 62:2025 | Absent in 1 g | +Not detected",
+            "note": ""
+          }
+        },
+        "t1_4": {
+          "type": "table",
+          "settings": {
+            "document": "1",
+            "title": "Heavy metals analysis",
+            "header": "Parameter | Method | Result (mg/kg)",
+            "rows": "Lead (Pb) | EASI-CHE-SOP-44 | 0.07\nArsenic (As) | EASI-CHE-SOP-44 | 0.08\nCadmium (Cd) | EASI-CHE-SOP-44 | 0.05\nMercury (Hg) | EASI-CHE-SOP-44 | < 0.01",
+            "note": ""
+          }
+        },
+        "x1_1": {
+          "type": "text",
+          "settings": {
+            "document": "1",
+            "title": "Storage conditions",
+            "content": "<p>Store in a cool, dry place below 25°C. Protect from light and moisture.</p>"
+          }
+        },
+        "x1_2": {
+          "type": "text",
+          "settings": {
+            "document": "1",
+            "title": "Manufacturer's conclusion",
+            "content": "<p>The above batch complies with the specified standards and is approved for release.</p>"
+          }
+        },
+        "doc_2": {
+          "type": "document",
+          "settings": {
+            "number": "2",
+            "tag": "Document 2",
+            "title": "Eurofins heavy metals report",
+            "subtitle": "Eurofins Analytical Services India Private Limited. Report date 15 June 2026.",
+            "meta": "Sample | Glukobalans capsules, batch 0626226\nReceived | 12 June 2026\nAnalysis | 12 to 13 June 2026\nReport date | 15 June 2026\nSampling | Not sampled by Eurofins\nMethod | EASI-CHE-SOP-44\nReport header | Page 1/1 of Accredited tests\nGroup | Residues and contaminants in food and agricultural products",
+            "footer": "The redacted report retains the four measured results, units and limits of quantification. The results relate only to the sample analysed."
+          }
+        },
+        "t2_1": {
+          "type": "table",
+          "settings": {
+            "document": "2",
+            "title": "Metal contaminants",
+            "header": "Test | Result | Unit | Limit of quantification",
+            "rows": "Arsenic (As) | 0.08 | mg/kg | 0.05\nCadmium (Cd) | 0.05 | mg/kg | 0.02\nLead (Pb) | 0.07 | mg/kg | 0.05\nMercury (Hg) | < 0.01 | mg/kg | 0.01",
+            "note": ""
+          }
+        },
+        "doc_3": {
+          "type": "document",
+          "settings": {
+            "number": "3",
+            "tag": "Document 3",
+            "title": "Eurofins Certificate of Analysis (excerpt)",
+            "subtitle": "Eurofins Food Integrity & Innovation. Report date 17 September 2026. Status: Final.",
+            "meta": "Sample | Zyzven Naturals Glukobalans herbal supplement 120c\nLot | 0626226\nServing size | 3 capsules\nManufactured / expiry | 06-2026 / 05-2028\nReceived | 27 August 2026, ambient temperature\nAnalysis started | 27 August 2026\nSampled | Sample results apply as received\nNumber composited | 20",
+            "footer": "Publication note: this excerpt contains the Eurofins results relevant to our website. Confidential information has been redacted, and sections outside the scope of this publication have been omitted."
+          }
+        },
+        "t3_1": {
+          "type": "table",
+          "settings": {
+            "document": "3",
+            "title": "Microbiological testing",
+            "header": "Test | Result | Specification | Pass/fail",
+            "rows": "Total aerobic microbial count | < 100 CFU/g | ≤ 1000 CFU/g | +Pass\nEscherichia coli | Absent in 10 g | – | –\nBile-tolerant Gram-negative bacteria | < 10 MPN/g | ≤ 100/g | –\nSalmonella | Absent in 10 g | – | –\nStaphylococcus aureus | Absent in 10 g | – | –\nCombined yeast and mould count | < 100 CFU/g | ≤ 1000 CFU/g | +Pass",
+            "note": "The original report states that these analyses are not ISO accredited."
+          }
+        },
+        "x3_1": {
+          "type": "text",
+          "settings": {
+            "document": "3",
+            "title": "Preparatory (suitability) testing",
+            "content": "<p>Bile-tolerant Gram-negative bacteria suitability result: Pass.</p><p>For the Staphylococcus, E. coli, Salmonella, total aerobic count and yeast and mould suitability results, the laboratory reported that neutralisation of the product is not applicable because of the product's microbicidal activity, and that it is therefore not likely to contain the specified microorganism.</p>"
+          }
+        },
+        "l3_1": {
+          "type": "list",
+          "settings": {
+            "document": "3",
+            "title": "Targeted analysis of weight management adulterants: 34 substances, all not detected",
+            "intro": "All 34 substances listed in this screening were reported as Not detected at the applicable reporting limits. The original report states that this analysis is not ISO accredited.",
+            "items": "Atorvastatin\nBuformin\nCarbutamide\nCerivastatin\nDapoxetine\nDesmethylsibutramine\nDeterenol\nDidesmethylsibutramine\nN,α-Diethylphenylethylamine (N,α-DEPEA)\nSum of 1,3-Dimethylamylamine (1,3-DMAA) and 1,4-Dimethylamylamine (1,4-DMAA)\n1,3-Dimethylbutylamine (1,3-DMBA)\nFluoxetine\nGlibenclamide\nLorcaserin\nLovastatin\nMetformin\nβ-Methylphenethylamine (β-MPEA)\nMevastatin\nNateglinide\nOctodrine (2-amino-6-methylheptane)\nOmeprazole\nOxilofrine (4-hydroxyephedrine)\nPhenformin\nPhenolphthalein\nPhenpromethamine (N,β-DMPEA)\nPioglitazone\nPitavastatin\nPravastatin\nRosiglitazone\nRosuvastatin\nSibutramine\nSimvastatin\nTolazamide\nTolbutamide",
+            "collapsed": true
+          }
+        },
+        "x3_2": {
+          "type": "text",
+          "settings": {
+            "document": "3",
+            "title": "Reporting limits",
+            "content": "<p>Reporting limits for the listed substances: 5.0 mcg/g for buformin, dapoxetine, deterenol, N,α-DEPEA, lorcaserin, metformin, β-methylphenethylamine, omeprazole, oxilofrine, phenformin, phenpromethamine, pioglitazone, rosiglitazone and sibutramine. 20 mcg/g for the sum of 1,3-DMAA and 1,4-DMAA, fluoxetine, pravastatin and rosuvastatin. 50 mcg/g for octodrine. 10 mcg/g for all other listed substances.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4",
+        "doc_1",
+        "t1_1",
+        "t1_2",
+        "t1_3",
+        "t1_4",
+        "x1_1",
+        "x1_2",
+        "doc_2",
+        "t2_1",
+        "doc_3",
+        "t3_1",
+        "x3_1",
+        "l3_1",
+        "x3_2"
+      ],
+      "settings": {
+        "eyebrow": "Batch testing",
+        "heading": "Glukobalans batch 0626226: public testing documents",
+        "lead": "The manufacturer's certificate of analysis, a Eurofins heavy metals report and a Eurofins microbiological and screening excerpt for this batch. Manufacturer details, internal commercial information, signatures and stamps have been redacted.",
+        "reading_title": "How to read the ingredient results",
+        "reading": "<p>The manufacturer's certificate records compliance for berberine HCl, black pepper extract (95% piperine) and chromium. The separate September Eurofins report recorded results below its stated specifications for berberine, piperine and chromium. Those quantitative results are outside the scope of the attached September excerpt.</p>",
+        "pdf_1_url": "",
+        "pdf_1_asset": "glukobalans-batch-0626226-public-testing.pdf",
+        "pdf_1_label": "View public batch testing documents (PDF)",
+        "pdf_2_url": "",
+        "pdf_2_asset": "glukobalans-eurofins-testing-excerpt-2026-09-17.pdf",
+        "pdf_2_label": "View Eurofins testing excerpt (PDF)",
+        "note": "Results relate only to the batch and samples tested. Redacted for commercial confidentiality.",
+        "accent_color": "#358440",
+        "tint_color": "#fffbf4",
+        "background_color": "#ffffff",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
     }
   },
   "order": [
@@ -1130,6 +1337,7 @@
     "real_transformations_gBRGrd",
     "where_it_works_UgDkqP",
     "how_it_works_CzV4dj",
+    "product_batch_testing",
     "ingredient_carousel_7tFPYz",
     "custom_liquid_NrNWWX",
     "pdp_section_M7d6YD",
