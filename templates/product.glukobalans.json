@@ -248,6 +248,153 @@
         "padding_bottom": 12
       }
     },
+    "country_flag_rxbgdi": {
+      "type": "country-flag",
+      "blocks": {
+        "country_7cUtDj": {
+          "type": "country",
+          "settings": {
+            "country": "us",
+            "custom_code": "",
+            "label": ""
+          }
+        },
+        "country_Td66H9": {
+          "type": "country",
+          "settings": {
+            "country": "gb",
+            "custom_code": "",
+            "label": ""
+          }
+        },
+        "country_wHUfER": {
+          "type": "country",
+          "settings": {
+            "country": "se",
+            "custom_code": "",
+            "label": ""
+          }
+        },
+        "country_UzHGJz": {
+          "type": "country",
+          "settings": {
+            "country": "ca",
+            "custom_code": "",
+            "label": ""
+          }
+        },
+        "country_4RKpAQ": {
+          "type": "country",
+          "settings": {
+            "country": "eu",
+            "custom_code": "",
+            "label": ""
+          }
+        },
+        "country_EareEh": {
+          "type": "country",
+          "settings": {
+            "country": "jm",
+            "custom_code": "",
+            "label": ""
+          }
+        }
+      },
+      "block_order": [
+        "country_7cUtDj",
+        "country_Td66H9",
+        "country_wHUfER",
+        "country_UzHGJz",
+        "country_4RKpAQ",
+        "country_EareEh"
+      ],
+      "disabled": true,
+      "name": "Country Flags",
+      "settings": {
+        "heading": "Our Products are Fulfilled by Local Warehouses",
+        "flag_style": "rounded",
+        "show_labels": true,
+        "enable_switch": false,
+        "color": "",
+        "text_color": "#283613",
+        "hover_color": "#31853c",
+        "pad_top": 40,
+        "pad_bottom": 40
+      }
+    },
+    "country_flag_WCwtwG": {
+      "type": "country-flag",
+      "blocks": {
+        "country_MDLCdP": {
+          "type": "country",
+          "settings": {
+            "country": "us",
+            "custom_code": "",
+            "label": ""
+          }
+        },
+        "country_cr9rWf": {
+          "type": "country",
+          "settings": {
+            "country": "gb",
+            "custom_code": "",
+            "label": ""
+          }
+        },
+        "country_bAmg8c": {
+          "type": "country",
+          "settings": {
+            "country": "se",
+            "custom_code": "",
+            "label": ""
+          }
+        },
+        "country_LQgzHD": {
+          "type": "country",
+          "settings": {
+            "country": "ca",
+            "custom_code": "",
+            "label": ""
+          }
+        },
+        "country_zCpmWB": {
+          "type": "country",
+          "settings": {
+            "country": "eu",
+            "custom_code": "",
+            "label": ""
+          }
+        },
+        "country_Lr9rGk": {
+          "type": "country",
+          "settings": {
+            "country": "jm",
+            "custom_code": "",
+            "label": ""
+          }
+        }
+      },
+      "block_order": [
+        "country_MDLCdP",
+        "country_cr9rWf",
+        "country_bAmg8c",
+        "country_LQgzHD",
+        "country_zCpmWB",
+        "country_Lr9rGk"
+      ],
+      "name": "Country Flags",
+      "settings": {
+        "heading": "Our Products are Fulfilled by Local Warehouses",
+        "flag_style": "rounded",
+        "show_labels": true,
+        "enable_switch": false,
+        "color": "#fffbf4",
+        "text_color": "#283613",
+        "hover_color": "#31853c",
+        "pad_top": 40,
+        "pad_bottom": 40
+      }
+    },
     "product_batch_testing": {
       "type": "product-batch-testing",
       "blocks": {
@@ -442,164 +589,17 @@
         "reading_title": "How to read the ingredient results",
         "reading": "<p>The manufacturer's certificate records compliance for berberine HCl, black pepper extract (95% piperine) and chromium. The separate September Eurofins report recorded results below its stated specifications for berberine, piperine and chromium. Those quantitative results are outside the scope of the attached September excerpt.</p>",
         "pdf_1_url": "",
-        "pdf_1_asset": "glukobalans-batch-0626226-public-testing.pdf",
-        "pdf_1_label": "View public batch testing documents (PDF)",
+        "pdf_1_asset": "",
+        "pdf_1_label": "",
         "pdf_2_url": "",
-        "pdf_2_asset": "glukobalans-eurofins-testing-excerpt-2026-09-17.pdf",
-        "pdf_2_label": "View Eurofins testing excerpt (PDF)",
-        "note": "Results relate only to the batch and samples tested. Redacted for commercial confidentiality.",
+        "pdf_2_asset": "",
+        "pdf_2_label": "",
+        "note": "",
         "accent_color": "#358440",
         "tint_color": "#fffbf4",
         "background_color": "#ffffff",
         "padding_top": 72,
         "padding_bottom": 72
-      }
-    },
-    "country_flag_rxbgdi": {
-      "type": "country-flag",
-      "blocks": {
-        "country_7cUtDj": {
-          "type": "country",
-          "settings": {
-            "country": "us",
-            "custom_code": "",
-            "label": ""
-          }
-        },
-        "country_Td66H9": {
-          "type": "country",
-          "settings": {
-            "country": "gb",
-            "custom_code": "",
-            "label": ""
-          }
-        },
-        "country_wHUfER": {
-          "type": "country",
-          "settings": {
-            "country": "se",
-            "custom_code": "",
-            "label": ""
-          }
-        },
-        "country_UzHGJz": {
-          "type": "country",
-          "settings": {
-            "country": "ca",
-            "custom_code": "",
-            "label": ""
-          }
-        },
-        "country_4RKpAQ": {
-          "type": "country",
-          "settings": {
-            "country": "eu",
-            "custom_code": "",
-            "label": ""
-          }
-        },
-        "country_EareEh": {
-          "type": "country",
-          "settings": {
-            "country": "jm",
-            "custom_code": "",
-            "label": ""
-          }
-        }
-      },
-      "block_order": [
-        "country_7cUtDj",
-        "country_Td66H9",
-        "country_wHUfER",
-        "country_UzHGJz",
-        "country_4RKpAQ",
-        "country_EareEh"
-      ],
-      "disabled": true,
-      "name": "Country Flags",
-      "settings": {
-        "heading": "Our Products are Fulfilled by Local Warehouses",
-        "flag_style": "rounded",
-        "show_labels": true,
-        "enable_switch": false,
-        "color": "",
-        "text_color": "#283613",
-        "hover_color": "#31853c",
-        "pad_top": 40,
-        "pad_bottom": 40
-      }
-    },
-    "country_flag_WCwtwG": {
-      "type": "country-flag",
-      "blocks": {
-        "country_MDLCdP": {
-          "type": "country",
-          "settings": {
-            "country": "us",
-            "custom_code": "",
-            "label": ""
-          }
-        },
-        "country_cr9rWf": {
-          "type": "country",
-          "settings": {
-            "country": "gb",
-            "custom_code": "",
-            "label": ""
-          }
-        },
-        "country_bAmg8c": {
-          "type": "country",
-          "settings": {
-            "country": "se",
-            "custom_code": "",
-            "label": ""
-          }
-        },
-        "country_LQgzHD": {
-          "type": "country",
-          "settings": {
-            "country": "ca",
-            "custom_code": "",
-            "label": ""
-          }
-        },
-        "country_zCpmWB": {
-          "type": "country",
-          "settings": {
-            "country": "eu",
-            "custom_code": "",
-            "label": ""
-          }
-        },
-        "country_Lr9rGk": {
-          "type": "country",
-          "settings": {
-            "country": "jm",
-            "custom_code": "",
-            "label": ""
-          }
-        }
-      },
-      "block_order": [
-        "country_MDLCdP",
-        "country_cr9rWf",
-        "country_bAmg8c",
-        "country_LQgzHD",
-        "country_zCpmWB",
-        "country_Lr9rGk"
-      ],
-      "name": "Country Flags",
-      "settings": {
-        "heading": "Our Products are Fulfilled by Local Warehouses",
-        "flag_style": "rounded",
-        "show_labels": true,
-        "enable_switch": false,
-        "color": "#fffbf4",
-        "text_color": "#283613",
-        "hover_color": "#31853c",
-        "pad_top": 40,
-        "pad_bottom": 40
       }
     },
     "badge_slider_3beUiF": {
