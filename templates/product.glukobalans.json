@@ -1287,6 +1287,20 @@
             "answer": "<p>Berberine can interact with some medications, including glucose-lowering and blood pressure medicines. If you take any prescription medication or have a medical condition, talk to your doctor before starting Glukobalans. It isn't suitable during pregnancy or breastfeeding, or for children.</p>"
           }
         },
+        "question_sleep01": {
+          "type": "question",
+          "settings": {
+            "question": "Will Glukobalans affect my sleep?",
+            "answer": "<p>Glukobalans contains no caffeine or stimulants. It is not a sleep aid, and everyone responds differently. If you notice changes to your sleep after starting it, stop taking it and speak to your doctor or pharmacist.<\/p>"
+          }
+        },
+        "question_stomach01": {
+          "type": "question",
+          "settings": {
+            "question": "Can it upset my stomach?",
+            "answer": "<p>Some people notice digestive changes such as bloating, wind or loose stools, as the formula contains berberine and plant fibres. Take each capsule before a meal with a full glass of water, and don't exceed 3 a day. If you experience digestive discomfort, stop use and seek advice.<\/p>"
+          }
+        },
         "question_who01": {
           "type": "question",
           "settings": {
@@ -1303,6 +1317,8 @@
         "question_JmN4pK",
         "question_tqcgny",
         "question_med01",
+        "question_sleep01",
+        "question_stomach01",
         "question_who01"
       ],
       "name": "FAQ accordion",
