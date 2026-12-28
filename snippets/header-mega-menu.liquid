@@ -85,13 +85,13 @@ aria-current="page"
 <img
 src="{{ linked_object.images[1] | image_url: width: 300 }}"
 alt="{{ linked_object.title | escape }}"
-loading="lazy" height="" width=""
+loading="lazy" width="300" height="{{ 300 | divided_by: linked_object.images[1].aspect_ratio | round }}"
 >
 {% else %}
 <img
 src="{{ linked_object.images[0] | image_url: width: 300 }}"
 alt="{{ linked_object.title | escape }}"
-loading="lazy" height="" width=""
+loading="lazy" width="300" height="{{ 300 | divided_by: linked_object.images[0].aspect_ratio | round }}"
 >
 {% endif %}
 </div>

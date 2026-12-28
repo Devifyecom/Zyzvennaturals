@@ -1624,3 +1624,7 @@ a.psbtn:hover {
     height: 30px;
   }
 }
+
+/* Judge.me review product names: readable contrast (WCAG AA). */
+.jdgm-product-name,
+.jdgm-product-name--unlinked { color: #4a4a4a !important; }

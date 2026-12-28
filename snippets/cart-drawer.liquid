@@ -5,7 +5,9 @@
   {% render 'cart-drawer' %}
 {% endcomment %}
 
-{{ 'quantity-popover.css' | asset_url | stylesheet_tag }}
+{%- comment -%} Keeps the closed drawer hidden and out of the layout while its CSS loads without blocking. {%- endcomment -%}
+<style>.drawer { position: fixed; visibility: hidden; }</style>
+<link rel="stylesheet" href="{{ 'quantity-popover.css' | asset_url }}" media="print" onload="this.media='all'">
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 
 <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
