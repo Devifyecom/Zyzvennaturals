@@ -61,6 +61,8 @@
     <title>
       {%- if bib_page -%}
         Business in a Box | 40-Product Reseller Starter Kit | Zyzven Naturals
+      {%- elsif request.page_type == 'index' -%}
+        Herbal Teas, Supplements &amp; Natural Skincare | Zyzven Naturals
       {%- else -%}
         {{ page_title | replace: 'Fibroad', 'Fibroid' | replace: 'fibroad', 'fibroid' }}
         {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}

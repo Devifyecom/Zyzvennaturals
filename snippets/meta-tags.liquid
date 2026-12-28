@@ -13,9 +13,10 @@
   endif
 
   comment
-    Homepage description: keep in sync with layout/theme.liquid.
+    Homepage title and description: keep in sync with layout/theme.liquid.
   endcomment
   if request.page_type == 'index'
+    assign og_title = 'Herbal Teas, Supplements & Natural Skincare | Zyzven Naturals'
     assign og_description = 'Skin and hair care made with melanin in mind, plus herbal teas and supplements. Premium, tradition-inspired ingredients from Zyzven Naturals.'
   endif
 
