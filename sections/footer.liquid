@@ -127,6 +127,7 @@
                           class="footer-block__image-wrapper"
                           style="max-width: min(100%, {{ settings.brand_image_width }}px);"
                         >
+                          {%- assign brand_image_alt = settings.brand_image.alt | default: shop.name | strip -%}
                           {{
                             settings.brand_image
                             | image_url: width: 1100
@@ -134,7 +135,8 @@
                               loading: 'lazy',
                               widths: '50, 100, 150, 200, 300, 400, 550, 800, 1100',
                               height: brand_image_height,
-                              width: settings.brand_image_width
+                              width: settings.brand_image_width,
+                              alt: brand_image_alt
                           }}
                         </div>
                       {%- endif -%}
@@ -387,6 +389,7 @@
       class="footer-block__image-wrapper"
       style="max-width: min(100%, {{ settings.brand_image_width }}px);"
     >
+      {%- assign brand_image_alt = settings.brand_image.alt | default: shop.name | strip -%}
       {{
         settings.brand_image
         | image_url: width: 1100
@@ -394,7 +397,8 @@
           loading: 'lazy',
           widths: '220',
           height: brand_image_height,
-          width: settings.brand_image_width
+          width: settings.brand_image_width,
+          alt: brand_image_alt
       }}
     </div>
     {%- if section.settings.mobile_menu != blank -%}

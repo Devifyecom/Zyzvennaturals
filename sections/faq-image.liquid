@@ -136,7 +136,7 @@
             loading: 'lazy',
             widths: '600,800,1000,1200,1400',
             sizes: '(max-width: 749px) 100vw, 640px',
-            alt: section.settings.image.alt | default: section.settings.heading }}
+            alt: section.settings.image.alt | default: section.settings.heading | default: 'Zyzven Naturals wellness products' }}
       {%- else -%}
         {{ 'lifestyle-2' | placeholder_svg_tag: 'mrb-faq-placeholder' }}
       {%- endif -%}
