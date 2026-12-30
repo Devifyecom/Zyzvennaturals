@@ -1072,6 +1072,13 @@
             "question": "Can I use it during pregnancy or while breastfeeding?",
             "answer": "<p>Do not use during pregnancy or while breastfeeding unless approved by a qualified healthcare professional.</p>"
           }
+        },
+        "question_teabag": {
+          "type": "question",
+          "settings": {
+            "question": "hormone balancing brew - tea bags product info and reviews",
+            "answer": "<p>Women's Brew is a caffeine-free loose-leaf tea rather than tea bags, created for adult women who want everyday support for hormonal wellness and cycle comfort. Each 60g pouch provides about 30 servings at 2g per cup.</p>"
+          }
         }
       },
       "block_order": [
@@ -1086,7 +1093,8 @@
         "question_cHCqHm",
         "question_G4EJNg",
         "question_bqfDCn",
-        "question_BGAyMp"
+        "question_BGAyMp",
+        "question_teabag"
       ],
       "name": "FAQ accordion",
       "settings": {
